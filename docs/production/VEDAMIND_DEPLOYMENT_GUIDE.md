@@ -66,4 +66,4 @@ both services. They contain no messages, medicines or coordinates.
 
 ## Not tested
 
-The images have not been built and this guide has not been followed on a real server. Do staging first.
+GitHub builds and starts the stack on every change, but this guide has not been followed on a real server. Do staging first.

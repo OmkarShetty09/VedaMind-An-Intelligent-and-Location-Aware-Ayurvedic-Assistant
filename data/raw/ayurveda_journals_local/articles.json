@@ -1,0 +1,194 @@
+{
+ "_comment": "Articles that may be read but not passed on in changed form. See ADDING_DATA.md.",
+ "local_only": true,
+ "articles": [
+  {
+   "pmcid": "PMC10953754",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC5607383",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC9676147",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC8514395",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC13420488",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC4890095",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC11458543",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC7772479",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC4910291",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC12166776",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC5198827",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC12464546",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC5747511",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC6938838",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC6599167",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC5496992",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC8185963",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC10828817",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC8642641",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC6033724",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC9034458",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC6033737",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC12269270",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC7527847",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC9259475",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC12969825",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC6148064",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC8039343",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC9168505",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC11298630",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC7772482",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC9978619",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC11166873",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC6470311",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC10307686",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC11647617",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC6314241",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC10749233",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC6822152",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC11773014",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC11016906",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC5747507",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC9254627",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC7329719",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC10785243",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC4624353",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC7329708",
+   "kind": "clinical"
+  }
+ ]
+}

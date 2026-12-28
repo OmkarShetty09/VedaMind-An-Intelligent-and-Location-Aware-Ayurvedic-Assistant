@@ -51,3 +51,10 @@ infra/monitoring/alert_webhook_url
 
 # Embeddings kept between ingestion runs
 data/processed/embeddings.sqlite3*
+
+# Articles that may be used privately but not passed on; python -m app.ingestion.pmc ayurveda_journals_local
+data/raw/ayurveda_journals_local/source.md
+data/raw/ayurveda_journals_local/chapters.json
+
+# Redis snapshots from local runs
+*.rdb

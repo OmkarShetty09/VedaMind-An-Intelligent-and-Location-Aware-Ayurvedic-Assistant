@@ -7,6 +7,10 @@ refuses it unless its licence allows reuse with changes, it has not been retract
 writes source.md (one chapter per article) and chapters.json (the citation, link and licence of each chapter).
 Nothing is indexed until `python -m app.ingestion` runs. --check only reports what would change.
 
+A corpus whose articles.json says "local_only": true takes articles that may be read and used privately, but whose
+text may not be passed on in changed form or that state no licence. Its source.md and chapters.json are ignored by
+git: only the list of articles is shared, and everyone builds the text for themselves.
+
 https://registry.opendata.aws/ncbi-pmc. Source: NIH/NLM; NLM does not endorse this product.
 """
 
@@ -25,6 +29,7 @@ from app.config import get_settings
 ARCHIVE = "https://pmc-oa-opendata.s3.amazonaws.com"
 # Chunks are changed copies, so NoDerivatives (ND) articles are out, and so are ones released for text mining only.
 ALLOWED_LICENSES = {"CC0", "CC BY", "CC BY-SA", "CC BY-NC", "CC BY-NC-SA"}
+LOCAL_ONLY_LICENSES = {"CC BY-ND", "CC BY-NC-ND", None}
 KINDS = {
     "review": "journal review",
     "concept": "journal article on classical concepts",
@@ -38,6 +43,11 @@ _SKIPPED_SECTIONS = re.compile(
 )
 # Protocols list doses and preparations that nobody should copy from a chat.
 _TRIAL_DETAIL = re.compile(r"method|material|treatment|intervention|posology|dose|dosage|schedule|criteria|assessment|observation|result", re.I)
+_AMOUNT = r"\d[\d.,\u2013-]*\s?(?:mg|g|gm|gms|grams?|ml|m[lL]|drops|tablets?|capsules?|tolas?|ratti|masha)\b"
+_DOSE = re.compile(
+    rf"\b(?:dos(?:e|age|es)|administ\w+)\b.*{_AMOUNT}|{_AMOUNT}\)?\s?/\s?day|{_AMOUNT}.*\b(?:daily|twice|thrice|times|a day|per day|/day|morning|evening|bedtime|"
+    rf"night|b\.?d|t\.?d\.?s|q\.?i\.?d|for \w+ (?:days|weeks|months))\b", re.I
+)
 _SMALL = {"a", "an", "and", "as", "at", "by", "for", "from", "in", "of", "on", "or", "the", "to", "vis", "with"}
 
 
@@ -56,6 +66,11 @@ def text_of(node) -> str:
         parts.append(child.tail or "")
     text = re.sub(r"\s+", " ", "".join(parts)).strip()
     return re.sub(r"\s*\[\s*(?:[,;\u2013-]\s*)*\]", "", text)  # brackets left behind by removed references
+
+
+def without_doses(line: str) -> str:
+    """The paragraph without the sentences that say how much of a preparation was taken."""
+    return " ".join(x for x in re.split(r"(?<=[a-z)\]][.;]) (?=[A-Z])", line) if not _DOSE.search(x))
 
 
 def tidy_title(title: str) -> str:
@@ -87,11 +102,11 @@ def _paragraphs(section, skip) -> list[str]:
     return out
 
 
-def article(xml: bytes, meta: dict, kind: str) -> tuple[str, str, dict]:
+def article(xml: bytes, meta: dict, kind: str, *, local_only: bool = False) -> tuple[str, str, dict]:
     """(chapter title, chapter text, chapter information) of one article."""
     if meta.get("is_retracted"):
         raise Unusable("retracted")
-    if meta.get("license_code") not in ALLOWED_LICENSES:
+    if meta.get("license_code") not in (ALLOWED_LICENSES | LOCAL_ONLY_LICENSES if local_only else ALLOWED_LICENSES):
         raise Unusable(f"licence {meta.get('license_code')} does not allow changed copies")
     root = ElementTree.fromstring(xml)
     if re.search(r"retract", root.get("article-type", ""), re.I):
@@ -106,6 +121,8 @@ def article(xml: bytes, meta: dict, kind: str) -> tuple[str, str, dict]:
         full = _paragraphs(body, skip)
         # Scanned articles have their whole text directly in <body>, without paragraphs.
         lines += full or [text_of(body)]
+    if kind != "medical":  # there an amount is a warning, such as how much liquorice is too much
+        lines = [without_doses(line) for line in lines]
     text = "\n\n".join(line for line in lines if line)
     words = text.split()
     if len(words) < 250:
@@ -126,7 +143,7 @@ def article(xml: bytes, meta: dict, kind: str) -> tuple[str, str, dict]:
         "url": f"https://pmc.ncbi.nlm.nih.gov/articles/{meta['pmcid']}/",
         "citation": meta["citation"],
         "authors": authors,
-        "license": meta["license_code"],
+        "license": meta.get("license_code") or "No licence stated: private use only",
         "evidence_level": KINDS[kind],
     }
 
@@ -143,12 +160,13 @@ def fetch(http: httpx.Client, pmcid: str) -> tuple[bytes, dict]:
 
 def build(corpus_dir: Path, *, check: bool = False) -> tuple[int, list[str]]:
     """Returns (articles kept, reasons for the ones left out). Writes nothing if a download fails."""
-    wanted = json.loads((corpus_dir / "articles.json").read_text(encoding="utf-8"))["articles"]
+    selection = json.loads((corpus_dir / "articles.json").read_text(encoding="utf-8"))
+    wanted, local_only = selection["articles"], selection.get("local_only", False)
 
     def one(item):
         try:
             xml, meta = fetch(http, item["pmcid"])
-            return article(xml, meta, item["kind"])
+            return article(xml, meta, item["kind"], local_only=local_only)
         except Unusable as exc:
             return f"{item['pmcid']}: {exc}"
 

@@ -1,6 +1,7 @@
 """Journal articles: only ones that may be reused and can be read get in, without trial protocols."""
 
 import json
+from pathlib import Path
 
 import pytest
 
@@ -79,3 +80,40 @@ def test_a_failed_download_leaves_the_corpus_alone(tmp_path, monkeypatch):
     with pytest.raises(pmc.httpx.ConnectError):
         pmc.build(tmp_path)
     assert (tmp_path / "source.md").read_text() == "old"
+
+
+def test_articles_that_may_not_be_passed_on_need_a_local_corpus():
+    for code in ("CC BY-NC-ND", None):
+        meta = META | {"license_code": code}
+        with pytest.raises(pmc.Unusable, match="licence"):
+            pmc.article(xml(), meta, "review")
+        assert pmc.article(xml(), meta, "review", local_only=True)[2]["license"] == (
+            code or "No licence stated: private use only"
+        )
+    with pytest.raises(pmc.Unusable, match="retracted"):
+        pmc.article(xml(), META | {"is_retracted": True}, "review", local_only=True)
+
+
+def test_the_text_of_a_local_corpus_is_never_committed():
+    root = Path(__file__).parents[2]
+    ignored = (root / ".gitignore").read_text().splitlines()
+    for listing in (root / "data/raw").glob("*/articles.json"):
+        if json.loads(listing.read_text()).get("local_only"):
+            for name in ("source.md", "chapters.json"):
+                assert f"data/raw/{listing.parent.name}/{name}" in ignored
+
+
+@pytest.mark.parametrize(
+    "sentence",
+    [
+        "Weakness: 15 ml each of honey and juice twice a day before meals.",
+        "Brahmi was given at a dose of 2 g with milk.",
+        "They took 500 mg for three months.",
+        "Half to one Ratti (125 mg)/day.",
+    ],
+)
+def test_amounts_to_take_are_left_out_except_as_medical_warnings(sentence):
+    body = f"<p>{TEXT}{sentence} Vata moves the body.</p>"
+    text = pmc.article(xml(body), META, "review")[1]
+    assert sentence not in text and "Vata moves the body." in text
+    assert sentence in pmc.article(xml(body), META, "medical")[1]
