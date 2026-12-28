@@ -172,7 +172,9 @@ def test_context_bundle_carries_chat_medicines_and_a_do_not_recommend_list(monke
     first = sse_events(client.post("/api/v1/chat/", {"message": "I take warfarin 5mg daily"}, format="json"))
     session_id = dict(first)["done"]["session_id"]
     sse_events(
-        client.post("/api/v1/chat/", {"message": "is turmeric good for joints?", "session_id": session_id}, format="json")
+        client.post(
+            "/api/v1/chat/", {"message": "is turmeric good for joints?", "session_id": session_id}, format="json"
+        )
     )
 
     context = captured["context"]
