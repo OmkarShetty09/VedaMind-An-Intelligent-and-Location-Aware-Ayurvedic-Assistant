@@ -17,10 +17,10 @@ $pyVersion = & $py.Exe @($py.Args + @("--version"))
 Write-Ok "Using $pyVersion ($($py.Exe) $($py.Args -join ' '))"
 
 if (-not (Get-Command node -ErrorAction SilentlyContinue)) {
-    throw "Node.js 20 or newer is required: https://nodejs.org/ (LTS installer)."
+    throw "Node.js 22 or newer is required: https://nodejs.org/ (LTS installer)."
 }
 $nodeMajor = [int]((node --version).TrimStart("v").Split(".")[0])
-if ($nodeMajor -lt 20) { throw "Node.js 20+ is required (found $(node --version))." }
+if ($nodeMajor -lt 22) { throw "Node.js 22+ is required (found $(node --version))." }
 Write-Ok "Using Node.js $(node --version)"
 
 foreach ($service in @("backend", "rag")) {

@@ -48,3 +48,6 @@ Thumbs.db
 infra/backups/
 infra/nginx/certs/
 infra/monitoring/alert_webhook_url
+
+# Embeddings kept between ingestion runs
+data/processed/embeddings.sqlite3*

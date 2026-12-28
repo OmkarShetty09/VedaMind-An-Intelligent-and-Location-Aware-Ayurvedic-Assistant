@@ -13,7 +13,8 @@ from app.config import get_settings
 from app.core.taxonomy import topics_of
 
 from .chunker import chunk_document, clean_chunks
-from .embeddings import EmbeddingUnavailable, embed_texts, embedding_model_name
+from .embedding_cache import embed_documents
+from .embeddings import EmbeddingUnavailable, embedding_model_name
 from .manifest import write_manifest
 from .metadata import searchable_text
 from .verifier import verify_source, verify_metadata, get_corpus_status
@@ -105,9 +106,12 @@ def run_ingestion(
 
     # 5. Embed
     try:
-        embeddings = embed_texts([searchable_text(c) for c in chunks])
+        embeddings = embed_documents([searchable_text(c) for c in chunks], chunks_dir.parent / "embeddings.sqlite3")
     except EmbeddingUnavailable:
-        logger.error("Embedding unavailable; nothing written. Set GEMINI_API_KEY (or OPENAI_API_KEY) in .env and re-run.")
+        logger.error(
+            "Embedding stopped; the knowledge base was not changed. What was embedded so far is saved: check "
+            "GEMINI_API_KEY, or wait if the daily limit is used up, and run the same command again."
+        )
         raise
 
     if len(embeddings) != len(chunks):
