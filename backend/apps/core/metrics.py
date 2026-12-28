@@ -33,6 +33,9 @@ DEPENDENCY_UP = Gauge(
 
 
 def metrics_view(_request):
+    from .middleware.health_check import check_dependencies
+
+    check_dependencies()  # otherwise vedamind_dependency_up would show the last time someone opened /healthz
     registry = REGISTRY
     if os.environ.get("PROMETHEUS_MULTIPROC_DIR"):  # several gunicorn workers: add their counters up
         registry = CollectorRegistry()

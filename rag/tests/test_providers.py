@@ -101,3 +101,35 @@ def test_question_embedding_never_waits_out_a_rate_limit(monkeypatch):
     with pytest.raises(embeddings.EmbeddingUnavailable):
         embeddings.embed_query("What is vata?")
     assert calls == [8.0]
+
+
+def test_ollama_works_over_real_http_without_a_key():
+    """The keyless header was only ever tested with httpx replaced, which hid that httpx rejects it."""
+    import json
+    import threading
+    from http.server import BaseHTTPRequestHandler, HTTPServer
+
+    from app.llm.providers.ollama_provider import OllamaProvider
+
+    seen = []
+
+    class Handler(BaseHTTPRequestHandler):
+        def do_POST(self):
+            self.rfile.read(int(self.headers["Content-Length"]))
+            seen.append(self.headers.get("Authorization"))
+            chunk = {"choices": [{"delta": {"content": "Agni is digestive fire."}, "finish_reason": "stop"}]}
+            self.send_response(200)
+            self.end_headers()
+            self.wfile.write(f"data: {json.dumps(chunk)}\n\ndata: [DONE]\n\n".encode())
+
+        def log_message(self, *args):
+            pass
+
+    server = HTTPServer(("127.0.0.1", 0), Handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    try:
+        provider = OllamaProvider(base_url=f"http://127.0.0.1:{server.server_port}/v1")
+        assert "".join(provider.generate([{"role": "user", "content": "What is agni?"}])) == "Agni is digestive fire."
+    finally:
+        server.shutdown()
+    assert seen == [None]

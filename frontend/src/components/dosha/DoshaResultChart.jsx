@@ -27,12 +27,12 @@ export function DoshaResultChart({ result, doshas = [] }) {
             <p className="text-xs font-medium uppercase tracking-wider text-text-faint">
               {CLASSIFICATION_LABELS[classification] || "Your constitution"}
             </p>
-            <h3 className="mt-1.5 text-2xl font-bold capitalize text-text">
+            <h2 className="mt-1.5 text-2xl font-bold capitalize text-text">
               {primary}
               {secondary && (
                 <span className="text-lg font-normal text-text-muted">-{secondary}</span>
               )}
-            </h3>
+            </h2>
             <p className="mt-1 text-sm text-text-muted">{primaryInfo.tagline}</p>
           </div>
           <div className="flex gap-1.5">

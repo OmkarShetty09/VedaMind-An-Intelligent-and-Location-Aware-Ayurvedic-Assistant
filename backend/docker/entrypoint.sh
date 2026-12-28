@@ -39,6 +39,11 @@ elif [ "$1" = "runserver" ]; then
     exec python manage.py runserver 0.0.0.0:8000
 elif [ -z "$1" ] || [ "$1" = "gunicorn" ]; then
     migrate_and_collect
+    if [ -n "$PROMETHEUS_MULTIPROC_DIR" ]; then
+        # Counts left by worker processes of an earlier start would be added to the new ones.
+        rm -rf "${PROMETHEUS_MULTIPROC_DIR:?}"
+        mkdir -p "$PROMETHEUS_MULTIPROC_DIR"
+    fi
     if [ "$1" = "gunicorn" ]; then
         exec "$@"
     fi

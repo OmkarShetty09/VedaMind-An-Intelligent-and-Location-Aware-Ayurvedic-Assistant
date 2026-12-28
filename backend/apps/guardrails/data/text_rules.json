@@ -10,6 +10,7 @@
   "not_drugs": ["april"],
   "dose_words": ["mg", "mcg", "ml", "tab", "tabs", "cap", "caps", "units", "unit", "drops", "syrup", "injection"],
   "filler_words": [
+    "ama", "aama", "sharira", "जरा",
     "and", "the", "with", "for", "from", "take", "taking", "taken", "give", "dose", "dosage",
     "mg", "g", "gram", "grams", "tablet", "tablets", "capsule", "capsules", "tea", "spoon",
     "every", "daily", "once", "twice", "before", "after", "meal", "food", "herb", "herbs", "drug",

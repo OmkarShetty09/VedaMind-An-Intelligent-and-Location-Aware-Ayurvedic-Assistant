@@ -167,8 +167,8 @@ export function DoshaAssessmentPage() {
       </div>
 
       <fieldset className="card p-6">
-        <legend className="text-base font-semibold text-text">{current.prompt}</legend>
-        <div className="mt-5 space-y-3">
+        <legend className="float-left w-full text-base font-semibold text-text">{current.prompt}</legend>
+        <div className="clear-both space-y-3 pt-5">
           {current.options.map((opt, idx) => (
             <button
               key={idx}

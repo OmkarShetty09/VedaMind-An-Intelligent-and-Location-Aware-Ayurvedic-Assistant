@@ -1,12 +1,15 @@
 """The safety check must recognise a herb and a medicine however the user writes them, and never read
 "I don't recognise this" as "this is safe"."""
 
+import json
+
 import pytest
 from django.conf import settings
 from rest_framework.test import APIClient
 
 from apps.conversations.models import Conversation
 from apps.guardrails.chat_disclosures import child_in_chat, kidney_disease_in_chat
+from apps.guardrails.entity_extraction import extract_entities
 from apps.guardrails.models import InteractionRule
 from apps.guardrails.rules_engine import evaluate
 from apps.interactions_log.models import GuardrailDecision
@@ -124,3 +127,22 @@ def test_audit_row_names_the_chat_user_and_nobody_can_file_under_another_convers
     client.post(URL, {"text": "turmeric", "conversation_id": str(conversation.id)}, format="json")
     row = GuardrailDecision.objects.latest("created_at")
     assert (row.user, row.conversation) == (other, None)
+
+
+def test_ayurvedic_concepts_are_not_read_as_misspelt_herbs():
+    """"What is ama?" was stopped for anyone taking warfarin, because "ama" looked like "amla"."""
+    assert check("What is ama?", ["warfarin"])["decision"] == "pass"
+    topics = json.loads((settings.BASE_DIR.parent / "data" / "taxonomy.json").read_text(encoding="utf-8"))
+    terms = {
+        term
+        for domain in topics["domains"]
+        for topic in domain["topics"]
+        for spelling, others in topic["terms"].items()
+        for term in (spelling, *others)
+    }
+    misread = {t: found.herbs + found.drugs for t in terms if (found := extract_entities(t)).herbs or found.drugs}
+    assert set(misread) == {"taila bindu"}  # taila does mean sesame oil
+
+
+def test_a_misspelt_amla_is_still_recognised():
+    assert "amla" in check("Is aamla safe with warfarin?")["entities"]["herbs"]

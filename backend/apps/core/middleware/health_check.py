@@ -18,11 +18,16 @@ def healthz(_request):
     Redis has an in-process fallback, and accounts, quiz and routine work without the RAG service,
     so those two report "degraded" but keep the backend in service.
     """
+    checks = check_dependencies()
+    status = "ok" if all(checks.values()) else "degraded" if checks["database"] else "unavailable"
+    return JsonResponse({"status": status, "checks": checks}, status=200 if checks["database"] else 503)
+
+
+def check_dependencies() -> dict[str, bool]:
     checks = {"database": _database_ok(), "redis": _redis_ok(), "rag": _rag_ok()}
     for name, ok in checks.items():
         DEPENDENCY_UP.labels(name).set(int(ok))
-    status = "ok" if all(checks.values()) else "degraded" if checks["database"] else "unavailable"
-    return JsonResponse({"status": status, "checks": checks}, status=200 if checks["database"] else 503)
+    return checks
 
 
 def _database_ok() -> bool:
