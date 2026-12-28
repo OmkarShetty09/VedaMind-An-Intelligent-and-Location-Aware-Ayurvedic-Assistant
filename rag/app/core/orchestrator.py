@@ -31,6 +31,7 @@ from .citations import Citations
 from .context import assemble
 from .errors import BudgetExceeded, PipelineError, ProviderError, RetrievalError
 from .grounding import unsupported_share
+from .taxonomy import search_names
 from .tracing import span
 
 logger = logging.getLogger("rag.orchestrator")
@@ -142,9 +143,9 @@ def run(
                 logger.error("Knowledge base is empty.")
                 yield from _empty_kb_response(user_message)
                 return
-            herbs = result.entities.get("herbs") or []
-            passages = retrieve(query, herbs)
-            relevant = is_relevant(query, passages, store, herbs)
+            names = [*(result.entities.get("herbs") or []), *search_names(query)]
+            passages = retrieve(query, names)
+            relevant = is_relevant(query, passages, store, names)
     except (psycopg.Error, RuntimeError) as exc:
         raise RetrievalError(f"{type(exc).__name__}: {exc}") from exc
     if not relevant:

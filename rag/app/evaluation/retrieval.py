@@ -11,6 +11,7 @@ import argparse
 import statistics
 import time
 
+from app.core.taxonomy import search_names
 from app.evaluation import is_relevant_source, load_cases
 from app.retrieval.deps_store import get_store
 from app.retrieval.hybrid import retrieve
@@ -25,9 +26,9 @@ def evaluate(verbose: bool = False) -> dict:
         if case["expect"] not in ("answer", "decline"):
             continue
         started = time.monotonic()
-        herbs = case.get("herbs", [])  # in the app these come from the safety check
-        passages = retrieve(case["question"], herbs)
-        relevant = is_relevant(case["question"], passages, store, herbs)
+        names = [*case.get("herbs", []), *search_names(case["question"])]  # the app gets the herbs from the safety check
+        passages = retrieve(case["question"], names)
+        relevant = is_relevant(case["question"], passages, store, names)
         seconds.append(time.monotonic() - started)
         similarity = max((p.similarity or 0.0 for p in passages), default=0.0)
         kind = "answerable" if case["expect"] == "answer" else "off-topic"

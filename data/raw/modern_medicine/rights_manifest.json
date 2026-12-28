@@ -1,0 +1,11 @@
+{
+  "rights_status": "LICENSED",
+  "verification_status": "VERIFIED",
+  "license": "Creative Commons licences that allow changed copies; the exact one per article is in chapters.json",
+  "attribution_required": true,
+  "non_commercial": true,
+  "attribution_text": "Articles from PubMed Central (NIH/NLM). NLM does not endorse VedaMind.",
+  "source": "PubMed Central open-access archive on AWS",
+  "retrieved": "2026-12-28",
+  "verified_by": "python -m app.ingestion.pmc reads the licence and retraction status of every article"
+}

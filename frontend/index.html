@@ -6,14 +6,10 @@
     <meta name="theme-color" content="#2c5f2d" />
     <meta name="description" content="VedaMind - evidence-grounded, location-aware Ayurvedic wellness guidance" />
     <link rel="icon" href="/favicon.svg" />
+    <script src="/theme.js"></script>
     <title>VedaMind</title>
   </head>
   <body>
-    <script>
-      if (localStorage.getItem("vedamind_theme") === "dark") {
-        document.documentElement.classList.add("dark");
-      }
-    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

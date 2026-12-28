@@ -1,0 +1,640 @@
+{
+ "articles": [
+  {
+   "pmcid": "PMC10468022",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC3336640",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC3336677",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC3336679",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC3336620",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC3336593",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC3336732",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC3336726",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC3336700",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC3336673",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC3336701",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC3215359",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC3296333",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC3336454",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC3336465",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC3336546",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC3336558",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC3336706",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC3336561",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC3336694",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC3336553",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC3611658",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC3136561",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC3705695",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC3215358",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC3146221",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC3705698",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC5688840",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC7763202",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC3398688",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC13723274",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC11527508",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC5512402",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC12436499",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC4127824",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC3215411",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC3296331",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC10468017",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC3665091",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC3336539",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC3665206",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC3611628",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC4342643",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC3336271",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC3336349",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC3336294",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC3215330",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC3215404",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC3336341",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC3336342",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC3336337",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC3665203",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC10468021",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC5382821",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC13454749",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC13075593",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC3336658",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC3336610",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC3611654",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC3336651",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3336287",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3336691",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3665105",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3336518",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3336690",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3336505",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3336491",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC4719490",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3336495",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3215312",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3215360",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3215408",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3296341",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3336724",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3336707",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3296332",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3336516",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3336442",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3336697",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3336705",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3336531",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3336644",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3336277",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3336681",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3336401",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3336657",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3336606",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3336527",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3296356",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3336338",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3336340",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3336346",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3336348",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3336421",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3336480",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC4850780",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3215361",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3336272",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3336635",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3336656",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3336517",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3336655",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3336555",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3336683",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3336696",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3611657",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3336613",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3215423",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3665087",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3336430",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3336510",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3336528",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3336678",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3336729",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3336483",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3215310",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3336646",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3456859",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3336293",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC5382817",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC5382819",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3336588",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3336492",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3336649",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3665101",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3611650",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3665190",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3611651",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3336652",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3336532",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3336728",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3336614",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3336352",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3665106",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3296337",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3215415",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3296345",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3336315",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3215372",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3456867",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3215324",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3215368",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3456873",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3215325",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3456870",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3215371",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3296334",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3611641",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3665085",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3296335",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3487241",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC4719489",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3215320",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3215365",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC7685256",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3336541",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3296347",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3665194",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3336680",
+   "kind": "clinical"
+  }
+ ]
+}

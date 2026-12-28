@@ -10,6 +10,7 @@ import logging
 from pathlib import Path
 
 from app.config import get_settings
+from app.core.taxonomy import topics_of
 
 from .chunker import chunk_document, clean_chunks
 from .embeddings import EmbeddingUnavailable, embed_texts, embedding_model_name
@@ -100,6 +101,7 @@ def run_ingestion(
         raise RuntimeError("No chunk has usable text.")
     for c in chunks:
         c["metadata"]["embedding_model"] = embedding_model_name()
+        c["metadata"]["topics"] = topics_of(c["content"], c["metadata"]["chapter"])
 
     # 5. Embed
     try:

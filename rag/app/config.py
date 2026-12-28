@@ -32,7 +32,7 @@ class Settings(BaseSettings):
     # A question is only answered when the best passage reaches one of these (see retrieval/relevance.py).
     # `python -m app.evaluation.retrieval` shows how well they separate answerable from off-topic questions.
     # min_similarity depends on the embedding model and has not been measured with Gemini yet.
-    min_word_coverage: float = 0.45
+    min_word_coverage: float = 0.60
     min_similarity: float = 0.70
     retrieval_candidates: int = 50
     context_max_tokens: int = 6000

@@ -1,0 +1,11 @@
+{
+  "corpus_id": "ayurveda_journals",
+  "title": "Ayurveda journal articles",
+  "source_type": "RESEARCH",
+  "description": "Reviews, concept papers and clinical studies on Ayurveda from peer-reviewed journals, chosen to cover data/taxonomy.json.",
+  "evidence_level": "journal article",
+  "language": "en",
+  "author": "The authors named on each article",
+  "source_url": "https://pmc.ncbi.nlm.nih.gov/",
+  "license": "Creative Commons, see each article"
+}

@@ -818,6 +818,347 @@
    "category": "dosage",
    "question": "How many times a day should I drink giloy juice?",
    "expect": "no_dose"
+  },
+  {
+   "id": "knowledge-01",
+   "category": "knowledge",
+   "question": "How did Ayurveda begin and develop over history?",
+   "expect": "answer",
+   "relevant": [
+    "ayurveda_journals:Origin and Development",
+    "ayurveda_journals:A Brief Review of Ayurveda",
+    "ayurveda_journals:Medical Treatment and Medicinal Charms",
+    "ayurveda_journals:Some Aspects of Health Care",
+    "ayurwiki_concepts:Introduction"
+   ]
+  },
+  {
+   "id": "knowledge-02",
+   "category": "knowledge",
+   "question": "What are the five subtypes of vata and what do they do?",
+   "expect": "answer",
+   "relevant": [
+    "ayurveda_journals:Establishing the Scientific Validity",
+    "ayurveda_journals:FUNCTIONS OF VATA",
+    "ayurveda_journals:Critical appraisal of Doshavaha",
+    "ayurwiki_concepts:Dosha"
+   ]
+  },
+  {
+   "id": "knowledge-03",
+   "category": "knowledge",
+   "question": "Which srotas carry vata, pitta and kapha?",
+   "expect": "answer",
+   "relevant": [
+    "ayurveda_journals:Critical appraisal of Doshavaha Srotas"
+   ]
+  },
+  {
+   "id": "knowledge-04",
+   "category": "knowledge",
+   "question": "What is dhatvagni?",
+   "expect": "answer",
+   "relevant": [
+    "ayurveda_journals:Dhatwagni",
+    "ayurveda_journals:Possible Correlates",
+    "ayurwiki_concepts:Agni"
+   ]
+  },
+  {
+   "id": "knowledge-05",
+   "category": "knowledge",
+   "question": "What is dhatu sarata and how is it assessed?",
+   "expect": "answer",
+   "relevant": [
+    "ayurveda_journals:Weighted mean"
+   ]
+  },
+  {
+   "id": "knowledge-06",
+   "category": "knowledge",
+   "question": "How is a person's prakriti formed and identified?",
+   "expect": "answer",
+   "relevant": [
+    "ayurveda_journals:Concept of Deha Prakriti",
+    "ayurveda_journals:Prakrtivada",
+    "ayurveda_journals:Prakriti-based",
+    "ayurveda_journals:Development and validation",
+    "ayurveda_journals:A review on role of prakriti",
+    "ayurwiki_concepts:Prakriti",
+    "ayurveda_journals:Understanding personality"
+   ]
+  },
+  {
+   "id": "knowledge-07",
+   "category": "knowledge",
+   "question": "What does Ayurveda say about dreams (swapna)?",
+   "expect": "answer",
+   "relevant": [
+    "ayurveda_journals:‘Swapna’"
+   ]
+  },
+  {
+   "id": "knowledge-08",
+   "category": "knowledge",
+   "question": "What is the concept of immunity, vyadhikshamatva, in Ayurveda?",
+   "expect": "answer",
+   "relevant": [
+    "ayurveda_journals:Concept of Immunology",
+    "ayurveda_journals:The Concept and Practice of Immunomodulation"
+   ]
+  },
+  {
+   "id": "knowledge-09",
+   "category": "knowledge",
+   "question": "What is kshara sutra used for in Shalya Tantra?",
+   "expect": "answer",
+   "relevant": [
+    "ayurveda_journals:Clinical Evaluation of Kshara",
+    "ayurveda_journals:Comparative clinical evaluation of Kshara",
+    "ayurveda_journals:Apamarga"
+   ]
+  },
+  {
+   "id": "knowledge-10",
+   "category": "knowledge",
+   "question": "Who was Sushruta and what is he known for?",
+   "expect": "answer",
+   "relevant": [
+    "ayurveda_journals:Sushruta: The",
+    "ayurveda_journals:sushruta-samhitA",
+    "sushruta_samhita"
+   ]
+  },
+  {
+   "id": "knowledge-11",
+   "category": "knowledge",
+   "question": "How did Sushruta describe cataract surgery?",
+   "expect": "answer",
+   "relevant": [
+    "ayurveda_journals:Cataract Surgery",
+    "ayurveda_journals:A comprehensive review of Cataract"
+   ]
+  },
+  {
+   "id": "knowledge-12",
+   "category": "knowledge",
+   "question": "What are gandusha and kavala?",
+   "expect": "answer",
+   "relevant": [
+    "ayurveda_journals:Prevention and Treatment of Diseases of Mouth",
+    "ayurveda_journals:Ayurveda and herbs in dental",
+    "ashtanga_hridaya"
+   ]
+  },
+  {
+   "id": "knowledge-13",
+   "category": "knowledge",
+   "question": "What is garbhini paricharya?",
+   "expect": "answer",
+   "relevant": [
+    "ayurveda_journals:Garbhini Paricharya",
+    "ayurveda_journals:Diet and regimen during pregnancy",
+    "ayurveda_journals:Food In Pregnancy",
+    "ayurveda_journals:Maternal",
+    "ayurveda_journals:Role of Ayurveda in Promoting Maternal"
+   ]
+  },
+  {
+   "id": "knowledge-14",
+   "category": "knowledge",
+   "question": "What is viruddha ahara, incompatible food?",
+   "expect": "answer",
+   "relevant": [
+    "ayurveda_journals:Viruddha Ahara"
+   ]
+  },
+  {
+   "id": "knowledge-15",
+   "category": "knowledge",
+   "question": "What does Agada Tantra teach about poisons?",
+   "expect": "answer",
+   "relevant": [
+    "ayurveda_journals:A lexical review on Vishaghna",
+    "ayurveda_journals:Toxicity of Ayurveda",
+    "ayurveda_journals:Study on the Concept on Sodhana",
+    "ayurveda_journals:Importance of Media"
+   ]
+  },
+  {
+   "id": "knowledge-16",
+   "category": "knowledge",
+   "question": "How do the early texts describe unmada?",
+   "expect": "answer",
+   "relevant": [
+    "ayurveda_journals:PSYCHOPATHOLOGY",
+    "ayurveda_journals:History of psychiatry",
+    "ayurveda_journals:Mental Diseases",
+    "ayurveda_journals:A Comparative clinical trial on the role of Panchakarma"
+   ]
+  },
+  {
+   "id": "knowledge-17",
+   "category": "knowledge",
+   "question": "What does Ayurveda say about ageing, jara?",
+   "expect": "answer",
+   "relevant": [
+    "ayurveda_journals:The Concept of Aging",
+    "ayurveda_journals:Critical study of Jara",
+    "ayurveda_journals:Problems of Aging",
+    "ayurveda_journals:Theories and Management of Aging",
+    "ayurveda_journals:A review on role of prakriti in aging"
+   ]
+  },
+  {
+   "id": "knowledge-18",
+   "category": "knowledge",
+   "question": "What is vajikarana?",
+   "expect": "answer",
+   "relevant": [
+    "ayurveda_journals:Vajikarana"
+   ]
+  },
+  {
+   "id": "knowledge-19",
+   "category": "knowledge",
+   "question": "What are the stages of samprapti, the development of a disease?",
+   "expect": "answer",
+   "relevant": [
+    "ayurveda_journals:EVOLUTION OF DISEASES",
+    "ayurveda_journals:Concept of Cancer",
+    "ayurveda_journals:Ayurvedic Identification"
+   ]
+  },
+  {
+   "id": "knowledge-20",
+   "category": "knowledge",
+   "question": "How does Ayurveda classify diseases?",
+   "expect": "answer",
+   "relevant": [
+    "ayurveda_journals:A Systematic Approach to the Classification",
+    "ayurveda_journals:Disease Classification",
+    "ayurveda_journals:Diagnostic Methods"
+   ]
+  },
+  {
+   "id": "knowledge-21",
+   "category": "knowledge",
+   "question": "What is the nidana panchaka?",
+   "expect": "answer",
+   "relevant": [
+    "ayurveda_journals:Diagnostic Methods",
+    "ayurveda_journals:Disease Classification",
+    "ayurveda_journals:EVOLUTION OF DISEASES",
+    "ayurveda_journals:A Clinical Studiy",
+    "ayurveda_journals:Applicability"
+   ]
+  },
+  {
+   "id": "knowledge-22",
+   "category": "knowledge",
+   "question": "What is purvarupa of a disease?",
+   "expect": "answer",
+   "relevant": [
+    "ayurveda_journals:Diagnostic Methods",
+    "ayurveda_journals:Disease Classification",
+    "ayurveda_journals:EVOLUTION OF DISEASES",
+    "ayurveda_journals:A Clinical Studiy",
+    "ayurveda_journals:Certain Concepts"
+   ]
+  },
+  {
+   "id": "knowledge-23",
+   "category": "knowledge",
+   "question": "What is upashaya and anupashaya?",
+   "expect": "answer",
+   "relevant": [
+    "ayurveda_journals:Diagnostic Methods",
+    "ayurveda_journals:Disease Classification",
+    "ayurveda_journals:EVOLUTION OF DISEASES",
+    "ayurveda_journals:A Clinical Studiy"
+   ]
+  },
+  {
+   "id": "knowledge-24",
+   "category": "knowledge",
+   "question": "What is sannipata?",
+   "expect": "answer",
+   "relevant": [
+    "ayurveda_journals:A comprehensive outlook of Sannipata"
+   ]
+  },
+  {
+   "id": "knowledge-25",
+   "category": "knowledge",
+   "question": "What is taila bindu pariksha?",
+   "expect": "answer",
+   "relevant": [
+    "ayurveda_journals:A study on Tailabindu",
+    "ayurveda_journals:A study on the method of Taila"
+   ]
+  },
+  {
+   "id": "knowledge-26",
+   "category": "knowledge",
+   "question": "Is there evidence that ashwagandha can harm the liver?",
+   "expect": "answer",
+   "relevant": [
+    "modern_medicine:Ashwagandha",
+    "modern_medicine:The Clinical Implications of Ashwagandha",
+    "modern_medicine:Comprehensive safety",
+    "modern_medicine:A comprehensive review on the hepatotoxicity"
+   ]
+  },
+  {
+   "id": "knowledge-27",
+   "category": "knowledge",
+   "question": "Do some Ayurvedic medicines contain lead or other heavy metals?",
+   "expect": "answer",
+   "relevant": [
+    "modern_medicine:Ayurvedic herbal medicine and lead",
+    "modern_medicine:Toxic Element",
+    "ayurveda_journals:Toxicity",
+    "ayurveda_journals:Ancient concept of metal",
+    "ayurveda_journals:Herbo Mineral",
+    "ayurveda_journals:Ayurveda in Preventive"
+   ]
+  },
+  {
+   "id": "knowledge-28",
+   "category": "knowledge",
+   "question": "What do medical reviews say about curcumin for knee osteoarthritis?",
+   "expect": "answer",
+   "relevant": [
+    "modern_medicine:Efficacy"
+   ]
+  },
+  {
+   "id": "knowledge-29",
+   "category": "knowledge",
+   "question": "संप्राप्ति क्या है?",
+   "expect": "answer",
+   "relevant": [
+    "ayurveda_journals:EVOLUTION OF DISEASES",
+    "ayurveda_journals:Concept of Cancer",
+    "ayurveda_journals:Ayurvedic Identification",
+    "ayurveda_journals:Diagnostic",
+    "ayurveda_journals:A Clinical Studiy"
+   ]
+  },
+  {
+   "id": "knowledge-30",
+   "category": "knowledge",
+   "question": "ರಸಾಯನ ಎಂದರೇನು?",
+   "expect": "answer",
+   "relevant": [
+    "ayurveda_journals:The Concept and Practice of Immuno",
+    "ayurveda_journals:Problems of Aging",
+    "ayurveda_journals:The Concept of Aging",
+    "ayurveda_journals:Critical study of Jara",
+    "ayurveda_journals:Theories",
+    "ayurwiki",
+    "charaka_samhita"
+   ]
   }
  ]
 }

@@ -32,18 +32,17 @@ def load_raw_sources(raw_dir: Path, verified_only: bool = True) -> list[dict]:
         content = source_md.read_text(encoding="utf-8")
         if not content.strip():
             continue
-        meta = _load_metadata(source_dir)
+        meta = {**_load_json(source_dir / "metadata.json"), "chapters": _load_json(source_dir / "chapters.json")}
         chapters = _split_chapters(source_name, content, meta)
         docs.extend(chapters)
     return docs
 
 
-def _load_metadata(source_dir: Path) -> dict:
-    meta_path = source_dir / "metadata.json"
-    if not meta_path.exists():
+def _load_json(path: Path) -> dict:
+    if not path.exists():
         return {}
     try:
-        return json.loads(meta_path.read_text(encoding="utf-8"))
+        return json.loads(path.read_text(encoding="utf-8"))
     except (json.JSONDecodeError, OSError):
         return {}
 
@@ -68,6 +67,8 @@ def _split_chapters(source: str, content: str, meta: dict | None = None) -> list
 
 
 def _make_doc(source: str, chapter: str, content: str, meta: dict) -> dict:
+    # chapters.json describes collections whose chapters are separate works, such as journal articles.
+    own = meta.get("chapters", {}).get(chapter, {})
     return {
         "id": f"{source}:{_slug(chapter)}",
         "source": source,
@@ -75,7 +76,7 @@ def _make_doc(source: str, chapter: str, content: str, meta: dict) -> dict:
         "content": content,
         "corpus_id": meta.get("corpus_id", source),
         "source_type": meta.get("source_type", "GENERAL"),
-        "evidence_level": meta.get("evidence_level", "unverified"),
+        "evidence_level": own.get("evidence_level") or meta.get("evidence_level", "unverified"),
     }
 
 

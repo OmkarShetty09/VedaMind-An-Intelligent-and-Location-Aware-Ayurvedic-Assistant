@@ -29,11 +29,11 @@ def coverage(query: str, passages: list[Passage], store: VectorStore) -> float:
     return max((sum(weights[t] for t in terms) for terms in found.values()), default=0.0) / total
 
 
-def is_relevant(query: str, passages: list[Passage], store: VectorStore, herbs: list[str] = ()) -> bool:
-    """`herbs`: standard names of the herbs in the question, whatever language they were written in."""
+def is_relevant(query: str, passages: list[Passage], store: VectorStore, names: list[str] = ()) -> bool:
+    """`names`: standard names of the herbs and Ayurvedic terms in the question, whatever language they were written in."""
     settings = get_settings()
     if max((p.similarity or 0.0 for p in passages), default=0.0) >= settings.min_similarity:
         return True
     return any(
-        coverage(text, passages, store) >= settings.min_word_coverage for text in (query, " ".join(herbs)) if text
+        coverage(text, passages, store) >= settings.min_word_coverage for text in (query, " ".join(names)) if text
     )

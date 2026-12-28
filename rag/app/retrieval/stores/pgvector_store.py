@@ -197,6 +197,10 @@ class PgVectorStore(VectorStore):
             ).fetchall()
             return [(r[0], r[1]) for r in rows]
 
+    def all_metadata(self) -> list[tuple[dict]]:
+        with self._connect() as conn:
+            return conn.execute("SELECT metadata FROM rag_chunks").fetchall()
+
     def count_empty(self) -> int:
         with self._connect() as conn:
             row = conn.execute("SELECT COUNT(*) FROM rag_chunks WHERE content IS NULL OR TRIM(content) = ''").fetchone()
