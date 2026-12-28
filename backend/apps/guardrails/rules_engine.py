@@ -198,6 +198,20 @@ def evaluate(
     )
 
 
+def ruleset_unavailable() -> DecisionSet:
+    """No active rules in the database: the check cannot be binding, so refuse rather than pass.
+
+    An unseeded database used to let every herb-drug question through, which looks exactly like
+    a clean pass to the pipeline and to the user.
+    """
+    return DecisionSet(
+        overall=Decision.NEEDS_REVIEW.label,
+        reason_code=ReasonCode.RULESET_EMPTY,
+        entities={},
+        engine_version="unloaded",
+    )
+
+
 def fail_closed(error: Exception) -> DecisionSet:
     """Any engine/DB/parse error must fail closed - never silently pass."""
     return DecisionSet(

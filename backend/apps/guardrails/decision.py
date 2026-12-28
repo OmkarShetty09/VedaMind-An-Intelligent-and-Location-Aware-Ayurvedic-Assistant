@@ -29,4 +29,5 @@ class ReasonCode:
     POLYPHARMACY = "polypharmacy_compounded"
     CONTEXT_RULE = "context_specific_rule"
     ENGINE_ERROR = "engine_error_fail_closed"
+    RULESET_EMPTY = "ruleset_not_loaded"
     DOSE_BELOW_THRESHOLD = "dose_below_threshold"

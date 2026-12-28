@@ -8,6 +8,7 @@ matching on answer prose would flag ordinary words as herbs).
 """
 
 from .alias_graph import get_default_graph
+from .constants import SEVERITY_BLOCK
 from .drug_lexicon import get_default_lexicon
 from .entity_extraction import _tokenize, extract_entities
 from .models import InteractionRule
@@ -37,7 +38,7 @@ _MAX_EXAMPLES = 3
 def herbs_mentioned(text: str, graph=None) -> list[str]:
     """Canonical herbs named in `text` (exact alias hits on 1-3 word windows), in order of mention."""
     graph = graph or get_default_graph()
-    tokens = _tokenize(text or "")
+    tokens = _tokenize((text or "").replace("-", " "))  # "turmeric-based" names turmeric
     found: list[str] = []
     consumed: set[int] = set()
     for size in (3, 2, 1):
@@ -102,6 +103,41 @@ def cautions_for(text: str, medications: list[str] | None = None) -> dict:
         "general": GENERAL_NOTE,
         "note": NO_RULES_NOTE.format(herbs=_join(uncovered)) if uncovered else "",
     }
+
+
+def herbs_to_avoid(medications: list[str], conditions: list[str] | None = None) -> list[dict]:
+    """[{herb, because}] for every herb a block-level rule forbids with this user's medicines.
+
+    Used to tell the model which herbs it must not recommend to this user. Only severities that
+    the engine would block on are listed, so a mild theoretical caution does not silence a herb.
+    """
+    from .views_utils import context_flags
+
+    flags = context_flags({"conditions": list(conditions or [])})
+    user_drugs = _user_drug_names(medications or [], get_default_lexicon())
+    blocking = {s.name for s in SEVERITY_BLOCK}
+
+    found: dict[str, str] = {}
+    for rule in InteractionRule.objects.filter(active=True):
+        if rule.severity.upper() not in blocking or not rule.recommendation:
+            continue
+        if _evidence_is_classical(rule.evidence):
+            continue  # classical/anecdotal evidence never blocks (see rules_engine._evaluate_rule)
+        target = (rule.herb_b_or_drug or "").strip().lower()
+        if target:
+            if target not in user_drugs:
+                continue
+            because = f"interacts with your {_humanize(target).lower()}"
+        else:
+            if not flags.get(rule.context_tag):
+                continue
+            because = f"not advised with {_CONTEXT_LABELS.get(rule.context_tag, rule.context_tag).lower()}"
+        found.setdefault(rule.herb_a, because)
+    return [{"herb": herb, "because": because} for herb, because in sorted(found.items())]
+
+
+def _evidence_is_classical(evidence: str) -> bool:
+    return evidence.upper() in ("CLASSICAL", "ANECDOTAL")
 
 
 def _user_drug_names(medications: list[str], lexicon) -> set[str]:

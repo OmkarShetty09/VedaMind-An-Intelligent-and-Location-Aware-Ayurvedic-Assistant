@@ -5,6 +5,10 @@ from .severity import Severity
 ALIAS_MATCH_THRESHOLD = 0.85  # below this, the entity is ambiguous -> NEEDS_REVIEW
 HERB_MIN_LENGTH = 3
 DRUG_MIN_LENGTH = 2
+# A misspelled medicine must not read as "no medicine": "warfrin" resolves to warfarin. Only names
+# this long are matched loosely, so that ordinary words are not mistaken for medicines.
+DRUG_FUZZY_MIN_LENGTH = 7
+DRUG_FUZZY_THRESHOLD = 0.86
 
 # --- dose awareness ---
 DOSE_AWARE = True  # culinary vs therapeutic dose distinction is enabled

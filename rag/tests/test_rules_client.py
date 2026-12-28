@@ -51,3 +51,22 @@ def test_payload_built_with_context_flags(monkeypatch):
     assert captured["conversation_id"] == "c1"
     assert captured["message_id"] == "m1"
     assert result.reason_code == "classical_only"
+
+def test_medicines_named_in_the_chat_are_sent_with_the_check(monkeypatch):
+    captured = {}
+
+    class Resp:
+        def raise_for_status(self):
+            pass
+
+        def json(self):
+            return {"decision": "pass", "severity": "none", "reason_code": "no_rule_found", "matches": []}
+
+    monkeypatch.setattr(rules_client.httpx, "post", lambda url, json, headers, timeout: captured.update(json) or Resp())
+    rules_client.check("is turmeric ok?", {"medications": ["aspirin"], "mentioned_medications": ["warfarin"]})
+    assert captured["context"]["mentioned_medications"] == ["warfarin"]
+    assert "text_is_answer" not in captured
+
+    captured.clear()
+    rules_client.check("Turmeric is warming.", {}, text_is_answer=True)
+    assert captured["text_is_answer"] is True

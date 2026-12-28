@@ -29,12 +29,15 @@ class RuleVersionSerializer(serializers.ModelSerializer):
 class InteractionCheckSerializer(serializers.Serializer):
     """Guardrail check input: raw text OR explicit entity lists."""
 
-    text = serializers.CharField(max_length=4000, required=False, allow_blank=True)
+    text = serializers.CharField(max_length=40000, required=False, allow_blank=True)
     entities = serializers.ListField(child=serializers.CharField(max_length=120), required=False)
     context = serializers.DictField(required=False)
     doses = serializers.DictField(child=serializers.CharField(), required=False)
     conversation_id = serializers.UUIDField(required=False, allow_null=True)
     message_id = serializers.UUIDField(required=False, allow_null=True)
+    # Set when `text` is an assistant answer: its herbs are what the assistant proposed, but the
+    # medicines it names are its own warnings, not medicines the user takes.
+    text_is_answer = serializers.BooleanField(required=False, default=False)
 
     def validate(self, attrs):
         if not attrs.get("text") and not attrs.get("entities"):

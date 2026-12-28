@@ -55,7 +55,7 @@ def test_nonempty_kb_proceeds_to_retrieval(monkeypatch):
     monkeypatch.setattr(orchestrator, "embed_query", lambda q: [0.5] * 8)
     monkeypatch.setattr(orchestrator, "hybrid_search", lambda e, q, f: [passage("c1", 0.9)])
     monkeypatch.setattr(orchestrator, "rerank", lambda ps, q: ps)
-    monkeypatch.setattr(orchestrator.rules_client, "check", lambda *a: GuardrailResult("pass", "low", "no_match", []))
+    monkeypatch.setattr(orchestrator.rules_client, "check", lambda *a, **k: GuardrailResult("pass", "low", "no_match", []))
     monkeypatch.setattr(orchestrator, "render_system_grounded", lambda items, user, **kw: [{"role": "system", "content": ""}])
     monkeypatch.setattr(orchestrator.router, "generate", lambda messages, tier, **kw: "Answer based on passage [S1].")
     monkeypatch.setattr(orchestrator, "verify_grounding", lambda a, p: True)

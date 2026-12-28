@@ -12,6 +12,7 @@ from collections.abc import Callable, Iterator
 
 from app.config import get_settings
 from app.guardrails import rules_client, secondary_check
+from app.guardrails.decision import GuardrailResult
 from app.guardrails.jailbreak_detector import JailbreakDetector
 from app.ingestion.embeddings import EmbeddingUnavailable, embed_query
 from app.llm import cache as llm_cache
@@ -175,6 +176,13 @@ def run(
                               versioning.PROMPT_VERSION, settings.llm_primary_model,
                               personalization=_personalization_fingerprint(context, history))
     cached = llm_cache.get_cached(key)
+    if cached and _needs_answer_check(context):
+        # The rules may have changed since this answer was cached.
+        verdict = _check_answer(cached["answer"], context, conversation_id, message_id)
+        if not verdict.allows_generation:
+            cached = None
+        elif verdict.matches:
+            yield streaming.guardrail_event(verdict.to_event())
     if cached:
         chip = _build_context_chip(context)
         if chip:
@@ -200,19 +208,43 @@ def run(
             conditions=context.get("conditions"),
             location_context=_format_location(context.get("location"), context.get("weather")),
             history=history,
+            mentioned_medications=context.get("mentioned_medications"),
+            avoid_herbs=context.get("avoid_herbs"),
         )
         messages.insert(1, {"role": "system", "content": SYSTEM_GUARD})
 
         answer_buf: list[str] = []
         used: dict = {}
         _ttft_start = time.monotonic()
-        yield from _stream_and_buffer(
+        tokens = _stream_and_buffer(
             router.generate(messages, tier="primary", used=used),
             answer_buf,
             on_first_token=lambda: logger.info(
                 "ttft", extra={"step": "ttft", "duration_ms": round((time.monotonic() - _ttft_start) * 1000, 1)},
             ),
         )
+        if _needs_answer_check(context):
+            # Text already on screen can't be taken back, so for someone with a medicine or condition
+            # the whole answer is checked before any of it is sent.
+            for _ in tokens:
+                pass
+            verdict = _check_answer("".join(answer_buf), context, conversation_id, message_id)
+            if not verdict.allows_generation:
+                logger.warning("Answer withheld by the guardrail (%s); rewriting once.", verdict.reason_code)
+                pairs = "; ".join(m.get("pair", "") for m in verdict.matches)
+                retry = [*messages, {"role": "system", "content": load_template("answer_rewrite.j2").render(pairs=pairs)}]
+                answer_buf[:] = list(router.generate(retry, tier="primary", used=used))
+                verdict = _check_answer("".join(answer_buf), context, conversation_id, message_id)
+            if not verdict.allows_generation:
+                yield streaming.guardrail_event(verdict.to_event())
+                yield streaming.done_event(blocked=True, reason_code=verdict.reason_code, tokens=0, model=used.get("model", ""))
+                return
+            if verdict.matches:
+                yield streaming.guardrail_event(verdict.to_event())
+            for token in _split_tokens("".join(answer_buf)):
+                yield token
+        else:
+            yield from tokens
 
         answer = "".join(answer_buf)
         if not answer.strip():
@@ -256,7 +288,29 @@ def verify_grounding(answer: str, passages: list[dict]) -> bool:
 
 
 def _has_meds(context: dict) -> bool:
-    return bool(context.get("medications") or context.get("conditions"))
+    return bool(context.get("medications") or context.get("mentioned_medications") or context.get("conditions"))
+
+
+def _needs_answer_check(context: dict) -> bool:
+    """Only someone with a medicine or condition can be harmed by a herb the answer brings up."""
+    return _has_meds(context) or bool(context.get("pregnancy") or context.get("pediatric"))
+
+
+def _check_answer(answer: str, context: dict, conversation_id: str | None, message_id: str | None) -> GuardrailResult:
+    """The rules engine's verdict on the herbs in a finished answer.
+
+    A herb with no rule for the user's medicine blocks a question, but here it only adds a caution:
+    otherwise every answer naming any herb would be withheld from anyone on any medicine.
+    """
+    result = rules_client.check(answer, context, conversation_id, message_id, text_is_answer=True)
+    if result.reason_code == "novel_pair_unverified":
+        herbs = ", ".join(result.entities.get("herbs") or [])
+        drugs = ", ".join(result.entities.get("drugs") or [])
+        return GuardrailResult("caution", "unknown", result.reason_code, [{
+            "pair": f"{herbs} with {drugs}",
+            "recommendation": "Not in our verified interaction list. Ask your doctor or pharmacist first.",
+        }])
+    return result
 
 
 CLARIFYING_MEDS_QUESTION = load_template("clarifying_meds.j2").render().strip()
@@ -333,7 +387,9 @@ def _personalization_fingerprint(context: dict, history: list[dict]) -> str:
         dosha.get("secondary_dosha", ""),
         str(context.get("season") or ""),
         ",".join(sorted(map(str, context.get("medications") or []))),
+        ",".join(sorted(map(str, context.get("mentioned_medications") or []))),
         ",".join(sorted(map(str, context.get("conditions") or []))),
+        str(bool(context.get("pregnancy"))),
         "|".join((t.get("content") or "")[:200] for t in history[-6:]),
     ]
     return "\x1f".join(parts)

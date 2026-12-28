@@ -42,6 +42,9 @@ class AliasGraph:
         for c in self._canonicals:
             self._by_alias.setdefault(normalize(c), ResolvedEntity(c, c, 1.0, True))
 
+    def __bool__(self) -> bool:
+        return bool(self._by_alias)
+
     def resolve(self, text: str) -> ResolvedEntity | None:
         key = normalize(text)
         if not key or len(key) < HERB_MIN_LENGTH:

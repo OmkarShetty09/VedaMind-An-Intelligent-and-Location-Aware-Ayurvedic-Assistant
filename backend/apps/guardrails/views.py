@@ -7,10 +7,11 @@ from rest_framework.views import APIView
 from apps.core.throttling import GuardrailRateThrottle
 
 from .alias_graph import get_default_graph
+from .cautions import herbs_mentioned
 from .drug_lexicon import get_default_lexicon
 from .entity_extraction import extract_entities
 from .models import InteractionRule
-from .rules_engine import evaluate, fail_closed
+from .rules_engine import evaluate, fail_closed, ruleset_unavailable
 from .serializers import (
     InteractionCheckSerializer,
     InteractionRuleSerializer,
@@ -56,8 +57,19 @@ class InteractionCheckView(APIView):
         ctx_flags = context_flags(raw_context)
         medications = _declared_medications(request, raw_context)
 
+        if not (InteractionRule.objects.filter(active=True).exists() and get_default_lexicon() and get_default_graph()):
+            logger.error("Guardrail ruleset is empty; refusing to answer (run `manage.py seed_demo_data`).")
+            result = ruleset_unavailable()
+            log_decision(request=request, herbs=[], drugs=[], ambiguous=[], result=result)
+            return Response(result_to_payload(result))
+
         entities = data.get("entities")
-        if not entities and data.get("text"):
+        if data.get("text_is_answer"):
+            # Exact names only: fuzzy matching on answer prose would flag ordinary words as herbs.
+            herbs = herbs_mentioned(data.get("text") or "")
+            drugs = [e.canonical for e in extract_entities("", get_default_graph(), medications=medications).drugs]
+            ambiguous = []
+        elif not entities and data.get("text"):
             extraction = extract_entities(data["text"], get_default_graph(), medications=medications)
             herbs = [e.canonical for e in extraction.herbs]
             drugs = [e.canonical for e in extraction.drugs]
@@ -118,8 +130,13 @@ def _declared_medications(request, raw_context: dict) -> list[str]:
     """Medications sent by the caller plus, for a logged-in user, the ones saved on their profile.
 
     The RAG service forwards the profile list in `context`; a frontend call relies on the DB copy.
+    `mentioned_medications` are the ones the user named earlier in this conversation (built in
+    apps.conversations.services): someone who types "I take warfarin" has declared it just as
+    surely as someone who saved it on their profile, and the next question must be checked
+    against it.
     """
     meds = [str(m) for m in (raw_context.get("medications") or []) if m]
+    meds += [str(m) for m in (raw_context.get("mentioned_medications") or []) if m]
     user = getattr(request, "user", None)
     if user is not None and getattr(user, "is_authenticated", False):
         meds += list(user.medications.filter(active=True).values_list("free_text", flat=True))
