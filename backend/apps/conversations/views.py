@@ -54,8 +54,13 @@ class ChatView(APIView):
             Message.objects.filter(conversation=conversation, role__in=("user", "assistant"))
             .order_by("-created_at")[:8]
         )[::-1]
+        user_turns = list(
+            Message.objects.filter(conversation=conversation, role="user")
+            .order_by("created_at")
+            .values_list("content", flat=True)
+        )
         bundle = build_context_bundle(
-            request.user, history, client_location=data.get("location")
+            request.user, history, client_location=data.get("location"), user_turns=user_turns
         )
 
         correlation_id = request_correlation_id(request)

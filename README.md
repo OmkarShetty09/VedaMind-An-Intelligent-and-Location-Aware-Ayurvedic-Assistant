@@ -29,9 +29,11 @@ location/weather/season-aware Dinacharya (daily routine) engine, and dosha-perso
 - **Grounded RAG chat** — hybrid retrieval (pgvector dense + Postgres full-text) over 375 chunks from classical texts
   (Charaka, Sushruta, Ashtanga Hridaya, Bhavaprakasha, Nighantus) and Ayurwiki; every claim carries an `[S#]` citation
   you can click; answers stream token-by-token.
-- **Herb–drug interaction guardrail** — deterministic rules engine (backend) checks the question *and the user's saved
-  medications/conditions* before anything is generated; blocks / cautions show as red / amber banners with the matched
-  pair and the rule's recommendation.
+- **Herb–drug interaction guardrail** — deterministic rules engine (backend) checks the question, the finished answer,
+  and the user's medications/conditions — whether saved on the profile or just mentioned in the chat — before anything
+  reaches the screen; blocks / cautions show as red / amber banners with the matched pair and the rule's recommendation.
+  A herb the rule set has no entry for is reported as an unverified pair, never as a clean pass, and the rules load with
+  `migrate` so no deployment runs without them.
 - **Clarifying questions** — before recommending herbs to someone who hasn't disclosed medications, the assistant asks
   first (with quick-reply buttons).
 - **Location & season context** — browser location → Open-Meteo weather + Ritu (season); used in answers and routines.
@@ -103,6 +105,10 @@ change them in `.env`, `start.ps1` prints the current ones). Nothing is hardcode
 | Dinacharya → Routine templates | Every routine activity: timing (sunrise/sunset/clock + offsets), text, citations, season / dosha variations, heat-only items |
 | Conversations → Chat suggestions | Starter questions on an empty chat |
 | Guardrails → Interaction rules / Herb aliases / Drug aliases | The safety rules, herb names and drug names/brands/classes (changes apply immediately) |
+
+The shipped rules and names are loaded by `migrate` (migration `guardrails/0003`), which only adds what is missing, so
+admin edits survive. `manage.py seed_demo_data` reloads them from the CSVs in `backend/apps/guardrails/data/` after you
+edit a file there. With no active rule in the database the check refuses every herb question rather than passing it.
 
 The season calendar is `backend/apps/dinacharya/data/ritu.json`; the starting content is in each app's `data/` folder.
 
@@ -220,15 +226,17 @@ Browser (React, :5173) ──/api──▶ Django backend (:8000) ──▶ Post
                                    ◀── POST /guardrails/check ─────  4. binding herb-drug check (meds included)
                                                                      5. clarifying question if needed
                                                                      6. Gemini → Groq → Ollama, streamed + cached
+                                   ◀── POST /guardrails/check ─────  7. the answer's own herbs, re-checked before
+                                                                        it is shown (users with medications only)
 Redis: Django cache/throttling, RAG answer cache.  External: Gemini, Groq, Open-Meteo, Nominatim.
 ```
 
 ## Running the tests
 
 ```powershell
-cd backend;  .\.venv\Scripts\python -m pytest      # 71 tests (needs PostgreSQL running)
-cd rag;      .\.venv\Scripts\python -m pytest      # 94 tests (no services needed)
-cd frontend; npm test; npm run lint; npm run build # 23 tests
+cd backend;  .\.venv\Scripts\python -m pytest      # 110 tests (needs PostgreSQL running)
+cd rag;      .\.venv\Scripts\python -m pytest      # 103 tests (no services needed)
+cd frontend; npm test; npm run lint; npm run build # 26 tests
 ```
 
 ## Troubleshooting

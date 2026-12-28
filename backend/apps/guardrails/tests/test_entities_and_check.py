@@ -68,8 +68,8 @@ def test_multi_word_alias_is_resolved():
 
 
 def test_declared_medications_are_drugs_even_if_unrecognised():
-    result = extract("Should I take turmeric?", medications=["Thyronorm 50 mcg", "Dolo 650"])
-    assert names(result.drugs) == ["dolo", "levothyroxine"]
+    result = extract("Should I take turmeric?", medications=["Thyronorm 50 mcg", "Zorvexa 650"])
+    assert names(result.drugs) == ["levothyroxine", "zorvexa"]
 
 
 def test_drug_classes_come_from_the_lexicon():

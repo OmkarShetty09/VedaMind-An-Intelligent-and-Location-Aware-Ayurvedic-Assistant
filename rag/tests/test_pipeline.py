@@ -45,7 +45,7 @@ def test_guardrail_block_stops_generation(monkeypatch):
     monkeypatch.setattr(
         orchestrator.rules_client,
         "check",
-        lambda text, ctx, cid, mid: GuardrailResult("block", "severe", "pregnancy_high_risk", []),
+        lambda text, ctx, cid=None, mid=None, **k: GuardrailResult("block", "severe", "pregnancy_high_risk", []),
     )
 
     events = collect(list(orchestrator.run("ashwagandha", {"pregnancy": True})))
@@ -71,7 +71,7 @@ def test_generate_path_streams_then_verifies(monkeypatch):
     monkeypatch.setattr(orchestrator, "embed_query", lambda q: [0.5] * 8)
     monkeypatch.setattr(orchestrator, "hybrid_search", lambda e, q, f: [passage("c1", 0.9)])
     monkeypatch.setattr(orchestrator, "rerank", lambda ps, q: ps)
-    monkeypatch.setattr(orchestrator.rules_client, "check", lambda *a: GuardrailResult("pass", "low", "no_match", []))
+    monkeypatch.setattr(orchestrator.rules_client, "check", lambda *a, **k: GuardrailResult("pass", "low", "no_match", []))
     monkeypatch.setattr(orchestrator, "render_system_grounded", lambda items, user, **kw: [{"role": "system", "content": ""}])
     monkeypatch.setattr(orchestrator.router, "generate", lambda messages, tier, **kw: "The herb supports wellness [S1].")
     monkeypatch.setattr(orchestrator, "verify_grounding", lambda a, p: True)
@@ -93,7 +93,7 @@ def test_unverifiable_answer_replaced_with_refusal(monkeypatch):
     monkeypatch.setattr(orchestrator, "embed_query", lambda q: [0.5] * 8)
     monkeypatch.setattr(orchestrator, "hybrid_search", lambda e, q, f: [passage("c1", 0.9)])
     monkeypatch.setattr(orchestrator, "rerank", lambda ps, q: ps)
-    monkeypatch.setattr(orchestrator.rules_client, "check", lambda *a: GuardrailResult("pass", "low", "no_match", []))
+    monkeypatch.setattr(orchestrator.rules_client, "check", lambda *a, **k: GuardrailResult("pass", "low", "no_match", []))
     monkeypatch.setattr(orchestrator, "render_system_grounded", lambda items, user, **kw: [{"role": "system", "content": ""}])
     monkeypatch.setattr(orchestrator.router, "generate", lambda messages, tier, **kw: iter(["A hallucinated claim [S1]."]))
     monkeypatch.setattr(orchestrator, "verify_grounding", lambda a, p: False)

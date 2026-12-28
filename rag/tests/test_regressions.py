@@ -229,7 +229,7 @@ def test_secondary_review_skipped_when_no_herb_is_involved(monkeypatch):
                         lambda e, q, f: [Passage("c1", "Wake before sunrise.", {"source": "s"}, 0.9)])
     monkeypatch.setattr(orchestrator, "rerank", lambda ps, q: ps)
     monkeypatch.setattr(orchestrator.rules_client, "check",
-                        lambda *a: GuardrailResult("pass", "none", "no_rule_found", [], entities={"herbs": []}))
+                        lambda *a, **k: GuardrailResult("pass", "none", "no_rule_found", [], entities={"herbs": []}))
     monkeypatch.setattr(orchestrator.secondary_check, "secondary_review",
                         lambda *a: pytest.fail("secondary review must not run without a herb"))
     monkeypatch.setattr(orchestrator.router, "generate", lambda messages, tier, **kw: iter(["Rise early [S1]."]))

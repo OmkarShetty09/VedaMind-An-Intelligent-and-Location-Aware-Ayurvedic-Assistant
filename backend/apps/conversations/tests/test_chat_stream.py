@@ -159,3 +159,39 @@ def test_greetings_have_no_cautions(monkeypatch):
     events = sse_events(client.post("/api/v1/chat/", {"message": "hi"}, format="json"))
     assert "cautions" not in dict(events)["done"]
     assert Message.objects.get(role="assistant").cautions == {}
+
+
+def test_context_bundle_carries_chat_medicines_and_a_do_not_recommend_list(monkeypatch):
+    """A medicine named in an earlier turn reaches the guardrail, with the herbs it rules out."""
+    from django.core.management import call_command
+
+    call_command("seed_demo_data")
+    captured = {}
+    fake_rag(monkeypatch, [{"type": "done", "blocked": False}], captured)
+    client, _ = consented_client()
+    first = sse_events(client.post("/api/v1/chat/", {"message": "I take warfarin 5mg daily"}, format="json"))
+    session_id = dict(first)["done"]["session_id"]
+    sse_events(
+        client.post(
+            "/api/v1/chat/",
+            {"message": "is turmeric good for joints?", "session_id": session_id},
+            format="json",
+        )
+    )
+
+    context = captured["context"]
+    assert context["medications"] == []  # nothing saved on the profile
+    assert context["mentioned_medications"] == ["warfarin"]
+    assert {item["herb"] for item in context["avoid_herbs"]} >= {"turmeric"}
+
+
+def test_pregnancy_mentioned_in_chat_reaches_the_guardrail_context(monkeypatch):
+    captured = {}
+    fake_rag(monkeypatch, [{"type": "done", "blocked": False}], captured)
+    client, _ = consented_client()
+    first = sse_events(client.post("/api/v1/chat/", {"message": "I am 12 weeks pregnant"}, format="json"))
+    session_id = dict(first)["done"]["session_id"]
+    sse_events(
+        client.post("/api/v1/chat/", {"message": "which herbs are calming?", "session_id": session_id}, format="json")
+    )
+    assert captured["context"]["pregnancy"] is True

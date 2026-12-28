@@ -17,17 +17,30 @@ def check(
     context: dict,
     conversation_id: str | None = None,
     message_id: str | None = None,
+    *,
+    text_is_answer: bool = False,
 ) -> GuardrailResult:
+    """Check `text` against the user's medicines.
+
+    `text_is_answer` is for assistant answers: the medicine names in an answer are its own
+    warnings, not medicines the user takes, so only the declared ones count.
+    """
     settings = get_settings()
     payload = {
-        "text": text[:4000],
+        # Over-long text is rejected by the backend (fail closed), never cut: a cut could hide a herb.
+        "text": text,
         "context": {
             "conditions": context.get("conditions", []),
             "medications": context.get("medications", []),
+            # Medicines the user named earlier in this conversation; without them a "I take
+            # warfarin" two turns ago is invisible to the check on the current question.
+            "mentioned_medications": context.get("mentioned_medications", []),
             "pregnancy": bool(context.get("pregnancy")),
             "pediatric": bool(context.get("pediatric")),
         },
     }
+    if text_is_answer:
+        payload["text_is_answer"] = True
     if conversation_id:
         payload["conversation_id"] = conversation_id
     if message_id:

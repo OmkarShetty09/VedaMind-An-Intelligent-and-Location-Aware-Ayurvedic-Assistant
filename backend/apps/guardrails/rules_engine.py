@@ -167,6 +167,18 @@ def evaluate(
 
     if result.matches:
         worst = max(result.matches, key=lambda m: Decision[m.decision.upper()].value)
+        # A mild match on one herb must not wave through another herb or a name we know nothing about.
+        if Decision[worst.decision.upper()].value < Decision.NEEDS_REVIEW.value:
+            covered = {rule_herb for m in result.matches for rule_herb in herbs if m.pair.startswith(rule_herb)}
+            unknown_pair = drugs and set(herbs) - covered
+            if ambiguous or unknown_pair:
+                return DecisionSet(
+                    overall=Decision.NEEDS_REVIEW.label,
+                    reason_code=ReasonCode.NOVEL_PAIR if unknown_pair else ReasonCode.ENTITY_AMBIGUOUS,
+                    matches=result.matches,
+                    entities=result.entities,
+                    engine_version=result.engine_version,
+                )
         return DecisionSet(
             overall=worst.decision,
             reason_code=worst.reason_code,
@@ -198,11 +210,25 @@ def evaluate(
     )
 
 
+def ruleset_unavailable() -> DecisionSet:
+    """No active rules in the database: the check cannot be binding, so refuse rather than pass.
+
+    An unseeded database used to let every herb-drug question through, which looks exactly like
+    a clean pass to the pipeline and to the user.
+    """
+    return DecisionSet(
+        overall=Decision.NEEDS_REVIEW.label,
+        reason_code=ReasonCode.RULESET_EMPTY,
+        entities={},
+        engine_version="unloaded",
+    )
+
+
 def fail_closed(error: Exception) -> DecisionSet:
     """Any engine/DB/parse error must fail closed - never silently pass."""
     return DecisionSet(
         overall="needs_review",
         reason_code=ReasonCode.ENGINE_ERROR,
-        entities={"error": str(error)[:200]},
+        entities={"error": type(error).__name__},  # returned to the caller, so no exception text
         engine_version="error",
     )

@@ -70,3 +70,201 @@ anticoagulant,anticoagulants,
 anticoagulants,anticoagulants,
 antidepressant,antidepressants,
 antidepressants,antidepressants,
+apixaban,apixaban,anticoagulants
+eliquis,apixaban,
+rivaroxaban,rivaroxaban,anticoagulants
+xarelto,rivaroxaban,
+dabigatran,dabigatran,anticoagulants
+pradaxa,dabigatran,
+edoxaban,edoxaban,anticoagulants
+acenocoumarol,acenocoumarol,anticoagulants
+acitrom,acenocoumarol,
+nicoumalone,acenocoumarol,
+enoxaparin,enoxaparin,anticoagulants
+clexane,enoxaparin,
+jantoven,warfarin,
+warf,warfarin,
+वारफारिन,warfarin,
+वार्फरिन,warfarin,
+वारफेरिन,warfarin,
+वॉरफेरिन,warfarin,
+ವಾರ್ಫರಿನ್,warfarin,
+ವಾರ್ಫಾರಿನ್,warfarin,
+blood thinner,anticoagulants,
+blood thinners,anticoagulants,
+blood thinning,anticoagulants,
+khoon patla,anticoagulants,
+खून पतला,anticoagulants,
+रक्त पतला,anticoagulants,
+ರಕ್ತ ತೆಳು,anticoagulants,
+ರಕ್ತ ತೆಳುಗೊಳಿಸುವ,anticoagulants,
+plavix,clopidogrel,
+clopilet,clopidogrel,
+deplatt,clopidogrel,
+ticagrelor,ticagrelor,antiplatelets
+brilinta,ticagrelor,
+prasugrel,prasugrel,antiplatelets
+ecosprin,aspirin,
+disprin,aspirin,
+एस्पिरिन,aspirin,
+ಆಸ್ಪಿರಿನ್,aspirin,
+combiflam,ibuprofen,
+motrin,ibuprofen,
+इबुप्रोफेन,ibuprofen,
+voveran,diclofenac,
+voltaren,diclofenac,
+aceclofenac,aceclofenac,nsaids
+etoricoxib,etoricoxib,nsaids
+celecoxib,celecoxib,nsaids
+celebrex,celecoxib,
+mefenamic acid,mefenamic acid,nsaids
+meftal,mefenamic acid,
+mefenamic,mefenamic acid,
+indomethacin,indomethacin,nsaids
+ketorolac,ketorolac,nsaids
+crocin,paracetamol,
+dolo,paracetamol,
+calpol,paracetamol,
+tylenol,paracetamol,
+पैरासिटामोल,paracetamol,
+thyrox,levothyroxine,
+thyroid medicine,levothyroxine,
+thyroid tablet,levothyroxine,
+thyroid medication,levothyroxine,
+थायरोक्सिन,levothyroxine,
+ಥೈರಾಕ್ಸಿನ್,levothyroxine,
+liothyronine,liothyronine,
+carbimazole,carbimazole,
+methimazole,methimazole,
+propylthiouracil,propylthiouracil,
+telmisartan,telmisartan,
+telma,telmisartan,
+losartan,losartan,
+amlodipine,amlodipine,
+metoprolol,metoprolol,
+atenolol,atenolol,
+propranolol,propranolol,
+bisoprolol,bisoprolol,
+carvedilol,carvedilol,
+perindopril,perindopril,ace_inhibitors
+captopril,captopril,ace_inhibitors
+spironolactone,spironolactone,diuretics
+aldactone,spironolactone,
+torsemide,torsemide,diuretics
+chlorthalidone,chlorthalidone,thiazide_diuretics|diuretics
+indapamide,indapamide,thiazide_diuretics|diuretics
+blood pressure medicine,blood pressure medicine,
+blood pressure tablet,blood pressure medicine,
+blood pressure medication,blood pressure medicine,
+blood pressure pills,blood pressure medicine,
+beta blocker,blood pressure medicine,
+beta blockers,blood pressure medicine,
+amiodarone,amiodarone,
+atorvastatin,atorvastatin,
+lipitor,atorvastatin,
+rosuvastatin,rosuvastatin,
+crestor,rosuvastatin,
+simvastatin,simvastatin,
+statins,statins,
+statin,statins,
+ambien,zolpidem,
+eszopiclone,eszopiclone,sedatives
+zopiclone,zopiclone,sedatives
+midazolam,midazolam,benzodiazepines|sedatives
+nitrazepam,nitrazepam,benzodiazepines|sedatives
+temazepam,temazepam,benzodiazepines|sedatives
+chlordiazepoxide,chlordiazepoxide,benzodiazepines|sedatives
+librium,chlordiazepoxide,
+klonopin,clonazepam,
+rivotril,clonazepam,
+sleeping pill,sedatives,
+sleeping pills,sedatives,
+sleeping tablet,sedatives,
+sleeping tablets,sedatives,
+neend goli,sedatives,
+नींद की गोली,sedatives,
+ನಿದ್ರೆ ಮಾತ್ರೆ,sedatives,
+phenobarbital,phenobarbital,sedatives
+phenobarbitone,phenobarbital,
+rivastigmine,rivastigmine,cholinesterase_inhibitors
+galantamine,galantamine,cholinesterase_inhibitors
+मेटफॉर्मिन,metformin,
+मेटफार्मिन,metformin,
+ಮೆಟ್ಫಾರ್ಮಿನ್,metformin,
+glibenclamide,glibenclamide,antidiabetics
+glyburide,glibenclamide,
+glipizide,glipizide,antidiabetics
+sitagliptin,sitagliptin,antidiabetics
+januvia,sitagliptin,
+vildagliptin,vildagliptin,antidiabetics
+dapagliflozin,dapagliflozin,antidiabetics
+farxiga,dapagliflozin,
+empagliflozin,empagliflozin,antidiabetics
+jardiance,empagliflozin,
+pioglitazone,pioglitazone,antidiabetics
+semaglutide,semaglutide,antidiabetics
+ozempic,semaglutide,
+wegovy,semaglutide,
+liraglutide,liraglutide,antidiabetics
+इंसुलिन,insulin,
+इन्सुलिन,insulin,
+ಇನ್ಸುಲಿನ್,insulin,
+antidiabetics,antidiabetics,
+diabetes medicine,antidiabetics,
+diabetes medication,antidiabetics,
+diabetes tablet,antidiabetics,
+diabetic medicine,antidiabetics,
+sugar tablet,antidiabetics,
+sugar tablets,antidiabetics,
+sugar dawa,antidiabetics,
+sugar dawai,antidiabetics,
+शुगर की दवा,antidiabetics,
+ಸಕ್ಕರೆ ಮಾತ್ರೆ,antidiabetics,
+letrozole,letrozole,
+anastrozole,anastrozole,
+raloxifene,raloxifene,
+oral contraceptive,oral contraceptive,
+birth control,oral contraceptive,
+birth control pill,oral contraceptive,
+birth control pills,oral contraceptive,
+contraceptive pill,oral contraceptive,
+methylprednisolone,methylprednisolone,
+dexamethasone,dexamethasone,
+azathioprine,azathioprine,
+mycophenolate,mycophenolate,
+hydroxychloroquine,hydroxychloroquine,
+valproate,valproate,
+valproic acid,valproate,
+sodium valproate,valproate,
+lamotrigine,lamotrigine,
+levetiracetam,levetiracetam,
+dilantin,phenytoin,
+eptoin,phenytoin,
+tegretol,carbamazepine,
+zoloft,sertraline,
+prozac,fluoxetine,
+lexapro,escitalopram,
+nexito,escitalopram,
+paroxetine,paroxetine,antidepressants
+venlafaxine,venlafaxine,antidepressants
+duloxetine,duloxetine,antidepressants
+bupropion,bupropion,antidepressants
+mirtazapine,mirtazapine,antidepressants
+amitriptyline,amitriptyline,antidepressants
+trazodone,trazodone,antidepressants
+quetiapine,quetiapine,
+olanzapine,olanzapine,
+risperidone,risperidone,
+clozapine,clozapine,
+rifampicin,rifampicin,
+rifampin,rifampicin,
+isoniazid,isoniazid,
+efavirenz,efavirenz,
+ritonavir,ritonavir,
+omeprazole,omeprazole,
+sildenafil,sildenafil,
+viagra,sildenafil,
+salbutamol,salbutamol,
+albuterol,salbutamol,
+chemotherapy,chemotherapy,
+chemo,chemotherapy,

@@ -5,4 +5,4 @@ pytest-cov>=6
 factory-boy==3.3.*
 django-extensions==3.2.*
 ipdb==0.13.*
-ruff==0.6.*
+ruff==0.6.*pytest-xdist>=3.6,<4

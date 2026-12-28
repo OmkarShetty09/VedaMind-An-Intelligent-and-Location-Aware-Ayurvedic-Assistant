@@ -221,7 +221,11 @@ def stream_chat(user_id, user_message, context_bundle, conversation, correlation
             answered = turn.answer and not turn.blocked and not turn.clarifying_question
             cautions = {}
             if answered and turn.reason not in _NO_CAUTIONS_REASONS:
-                cautions = turn_cautions(user_message, turn.answer, context_bundle.get("medications") or [])
+                own_medicines = [
+                    *(context_bundle.get("medications") or []),
+                    *(context_bundle.get("mentioned_medications") or []),
+                ]
+                cautions = turn_cautions(user_message, turn.answer, own_medicines)
             message = turn.save(conversation, cautions=cautions)
             finished = True
             outcome = "blocked" if turn.blocked else "low_confidence" if turn.low_confidence else "answered"
