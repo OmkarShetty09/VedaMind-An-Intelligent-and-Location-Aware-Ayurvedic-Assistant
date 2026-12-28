@@ -47,7 +47,7 @@ export function DoshaAssessmentPage() {
           </div>
           <div className="space-y-3 text-sm leading-relaxed text-text-muted">
             <p>
-              VedaMind provides educational wellness guidance based on classical Ayurvedic texts. It is <strong>not</strong>{" "}
+              VedaMind provides educational wellness guidance based on Ayurvedic texts and published articles. It is <strong>not</strong>{" "}
               a medical device and does not provide diagnosis, treatment, or medical advice.
             </p>
             <p>

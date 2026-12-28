@@ -33,7 +33,7 @@ export function CityPicker({ onSaved }) {
     setBusy(true);
     setError(null);
     try {
-      await authApi.updateLocation(place.lat, place.lon, { source: "user", place_name: place.label });
+      await authApi.updateLocation(place.lat, place.lon, { source: "user", place_name: place.label, timezone: place.timezone });
       dispatch(setManualLocation({ lat: place.lat, lon: place.lon }));
       dispatch(fetchWeather());
       setResults(null);

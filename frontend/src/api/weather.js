@@ -8,6 +8,9 @@ export const weatherApi = {
     if (!raw?.payload?.current) return null;
     const current = raw.payload.current;
     return {
+      // The provider is down and this is the last reading, up to a few hours old.
+      stale: raw.source === "stale",
+      fetched_at: raw.fetched_at || null,
       location_name: raw?.location_name || null,
       temp_c: current.temp ?? null,
       humidity: current.humidity ?? null,

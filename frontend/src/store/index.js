@@ -16,10 +16,12 @@ const appReducer = combineReducers({
   location: locationReducer,
 });
 
+const ENDS_SESSION = new Set(["auth/logout/fulfilled", "auth/logout/rejected", "auth/deleteAccount/fulfilled"]);
+
 // Signing out must not leave the previous user's chat, profile or routine in memory for the next login.
 function rootReducer(state, action) {
-  if (action.type === "auth/logout/fulfilled" || action.type === "auth/logout/rejected") {
-    return appReducer({ location: { ...state.location, saved: false } }, action);
+  if (ENDS_SESSION.has(action.type)) {
+    return appReducer(undefined, action);
   }
   return appReducer(state, action);
 }

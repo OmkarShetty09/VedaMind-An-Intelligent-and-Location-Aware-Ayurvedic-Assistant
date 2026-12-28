@@ -36,6 +36,12 @@ const locationSlice = createSlice({
       state.saved = true;
       state.permission = "manual";
     },
+    forgetLocation(state) {
+      state.coords = null;
+      state.weather = null;
+      state.saved = false;
+      state.permission = "off"; // keeps a browser that allowed location from saving it again
+    },
     setPermission(state, action) {
       state.permission = action.payload;
     },
@@ -64,5 +70,5 @@ const locationSlice = createSlice({
   },
 });
 
-export const { setCoords, setManualLocation, setPermission } = locationSlice.actions;
+export const { forgetLocation, setCoords, setManualLocation, setPermission } = locationSlice.actions;
 export default locationSlice.reducer;

@@ -8,7 +8,9 @@ import chatReducer, {
   appendAssistantChunk,
   appendUserMessage,
   finishAssistantMessage,
+  loadSession,
   setStreamError,
+  stopAssistantMessage,
   updateAssistantMessage,
 } from "../store/chatSlice.js";
 
@@ -124,5 +126,51 @@ describe("errorMessage", () => {
 
   it("falls back to the status code", () => {
     expect(errorMessage(null, 502)).toBe("Request failed (502)");
+  });
+});
+
+describe("answers that end early", () => {
+  const partial = [appendUserMessage("q"), appendAssistantChunk("Turmeric is")];
+
+  it("marks what arrived before Stop as cut off", () => {
+    const state = run(...partial, stopAssistantMessage());
+    expect(state.streaming).toBe(false);
+    expect(state.messages[1]).toMatchObject({ content: "Turmeric is", interrupted: true, streaming: false });
+    render(<MessageBubble message={state.messages[1]} />);
+    expect(screen.getByText(/cut off/)).toBeInTheDocument();
+  });
+
+  it("marks an answer as cut off when the connection fails", () => {
+    expect(run(...partial, setStreamError("lost")).messages[1].interrupted).toBe(true);
+  });
+
+  it("leaves no empty bubble when stopped before any text", () => {
+    expect(run(appendUserMessage("q"), updateAssistantMessage({}), stopAssistantMessage()).messages).toHaveLength(1);
+  });
+});
+
+describe("history", () => {
+  const open = (message) =>
+    run(loadSession.fulfilled({ id: "s1", messages: [{ id: "m1", role: "assistant", ...message }] }, "", "s1")).messages[0];
+
+  it("shows the same warnings as the live answer", () => {
+    expect(open({ content: "Rest [S1].", low_confidence: true, interrupted: true })).toMatchObject({
+      low_confidence: true,
+      interrupted: true,
+      guardrail: null,
+    });
+    expect(open({ content: "", block_reason: "interaction_high_or_severe", guardrail_decision: "block" })).toMatchObject({
+      blocked: true,
+      guardrail: { decision: "block", reason_code: "interaction_high_or_severe" },
+    });
+  });
+});
+
+describe("citations", () => {
+  it("keeps their numbers when sources are skipped, and drops markers without a source", () => {
+    const citations = [1, 3].map((n) => ({ id: `S${n}`, source: "nighantus", title: `Source ${n}` }));
+    render(<MessageBubble message={{ role: "assistant", content: "One [S1]. Three [S3]. Nine [S9].", citations }} />);
+    expect(screen.getByRole("button", { name: /Source 3: Source 3/ })).toBeInTheDocument();
+    expect(screen.queryByText(/S9/)).toBeNull();
   });
 });

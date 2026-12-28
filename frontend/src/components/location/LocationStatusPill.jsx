@@ -4,6 +4,7 @@ const state = {
   denied: { label: "Location off", cls: "bg-amber-100 text-amber-800 border-amber-200" },
   prompt: { label: "Requesting...", cls: "bg-blue-100 text-blue-800 border-blue-200" },
   unsupported: { label: "Not supported", cls: "bg-gray-100 text-gray-600 border-gray-200" },
+  off: { label: "No location", cls: "bg-gray-100 text-gray-600 border-gray-200" },
   unknown: { label: "No location", cls: "bg-gray-100 text-gray-600 border-gray-200" },
 };
 

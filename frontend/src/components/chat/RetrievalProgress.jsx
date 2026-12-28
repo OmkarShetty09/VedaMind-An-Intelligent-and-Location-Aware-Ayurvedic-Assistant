@@ -7,7 +7,7 @@ export function RetrievalProgress({ streaming }) {
         <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-brand" style={{ animationDelay: "200ms" }} />
         <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-brand" style={{ animationDelay: "400ms" }} />
       </div>
-      <span>Retrieving classical sources and checking interactions...</span>
+      <span>Searching the sources and checking interactions...</span>
     </div>
   );
 }

@@ -9,20 +9,21 @@ import {
   clearRetryState,
   finishAssistantMessage,
   listSessions,
+  loadSession,
   setRetryState,
   setSession,
+  stopAssistantMessage,
   setStreamError,
   startStream,
   updateAssistantMessage,
 } from "../store/chatSlice.js";
 import { recordDecision } from "../store/guardrailSlice.js";
-import { useSSE } from "./useSSE.js";
+import { abortStream, useSSE } from "./useSSE.js";
 
 export function useChat() {
   const dispatch = useDispatch();
-  const { connect, streaming } = useSSE();
-  const { messages, activeSessionId, error, retryState } = useSelector((s) => s.chat);
-  const { coords, weather } = useSelector((s) => s.location);
+  const { connect } = useSSE();
+  const { messages, activeSessionId, error, retryState, streaming } = useSelector((s) => s.chat);
 
   const send = useCallback(
     (text, { onGuardrail, onClarifyingQuestion } = {}) => {
@@ -30,20 +31,8 @@ export function useChat() {
       dispatch(startStream());
       dispatch(appendUserMessage(text));
 
-      const locationContext = {};
-      if (coords) {
-        locationContext.lat = coords.lat;
-        locationContext.lon = coords.lon;
-      }
-      if (weather && (weather.temp_c != null || weather.condition)) {
-        locationContext.current_weather = {
-          temp_c: weather.temp_c,
-          humidity: weather.humidity,
-          condition: weather.condition,
-        };
-      }
-
-      const payload = { message: text, location: locationContext };
+      // The server adds the season and weather from the saved location itself.
+      const payload = { message: text };
       if (activeSessionId) payload.session_id = activeSessionId;
 
       connect(endpoints.chat.chat, payload, {
@@ -68,6 +57,7 @@ export function useChat() {
           dispatch(
             finishAssistantMessage({
               blocked: data?.blocked,
+              block_reason: data?.reason_code,
               low_confidence: data?.low_confidence,
               guardrail: data?.guardrail,
               context_chip: data?.context_chip,
@@ -82,11 +72,27 @@ export function useChat() {
         onRetry: (info) => dispatch(setRetryState(info)),
       });
     },
-    [connect, dispatch, activeSessionId, coords, weather]
+    [connect, dispatch, activeSessionId]
   );
 
-  const selectSession = useCallback((id) => dispatch(setSession(id)), [dispatch]);
-  const newChat = useCallback(() => dispatch(clearMessages()), [dispatch]);
+  const stop = useCallback(() => {
+    abortStream();
+    dispatch(stopAssistantMessage());
+    dispatch(listSessions());
+  }, [dispatch]);
 
-  return { messages, streaming, error, retryState, send, selectSession, newChat };
+  // An answer still arriving belongs to the conversation being left, so end it first.
+  const openSession = useCallback(
+    (id) => {
+      abortStream();
+      dispatch(loadSession(id));
+    },
+    [dispatch]
+  );
+  const newChat = useCallback(() => {
+    abortStream();
+    dispatch(clearMessages());
+  }, [dispatch]);
+
+  return { messages, streaming, error, retryState, send, stop, openSession, newChat };
 }

@@ -62,7 +62,7 @@ export function WeatherContextBanner({ weather, refreshing, onRefresh }) {
     location_name, temp_c, condition, feels_like,
     humidity, wind_speed, wind_direction, wind_gusts,
     pressure, cloud_cover, precipitation, uv_index,
-    visibility, dew_point,
+    visibility, dew_point, stale, fetched_at,
   } = weather;
 
   const handleToggle = (e) => {
@@ -77,10 +77,7 @@ export function WeatherContextBanner({ weather, refreshing, onRefresh }) {
 
   return (
     <div
-      role="button"
-      tabIndex={0}
       onClick={handleToggle}
-      onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); handleToggle(e); } }}
       className={`group rounded-2xl border bg-surface px-5 py-4 transition-all duration-200 cursor-pointer outline-none ${
         expanded
           ? "border-brand-200 shadow-card"
@@ -100,6 +97,11 @@ export function WeatherContextBanner({ weather, refreshing, onRefresh }) {
             <div className="flex items-center gap-x-2 flex-wrap">
               {temp_c != null && <span className="text-sm font-medium text-text">{temp_c}°C</span>}
               {condition && <span className="text-sm text-text-muted capitalize">{condition}</span>}
+              {stale && (
+                <span className="text-xs text-amber-700">
+                  Last reading{fetched_at ? ` from ${new Date(fetched_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}` : ""}; live weather is unavailable
+                </span>
+              )}
               {feels_like != null && (
                 <span className="text-xs text-text-muted hidden sm:inline">Feels like {feels_like}°C</span>
               )}
@@ -114,6 +116,7 @@ export function WeatherContextBanner({ weather, refreshing, onRefresh }) {
               disabled={refreshing}
               className="rounded-lg p-1.5 text-text-muted transition-colors hover:bg-brand-50 hover:text-brand disabled:opacity-50"
               title="Refresh weather"
+              aria-label="Refresh weather"
             >
               <RefreshIcon spinning={refreshing} />
             </button>
@@ -122,6 +125,8 @@ export function WeatherContextBanner({ weather, refreshing, onRefresh }) {
             onClick={() => setExpanded((prev) => !prev)}
             className="rounded-lg p-1.5 text-text-muted transition-colors hover:bg-brand-50 hover:text-brand"
             title={expanded ? "Show less" : "Show details"}
+            aria-label={expanded ? "Show less weather" : "Show more weather"}
+            aria-expanded={expanded}
           >
             <ChevronIcon expanded={expanded} />
           </button>

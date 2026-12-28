@@ -44,6 +44,11 @@ export const logout = createAsyncThunk("auth/logout", async () => {
   }
 });
 
+export const deleteAccount = createAsyncThunk("auth/deleteAccount", async (password) => {
+  await authApi.deleteAccount(password);
+  setAccessToken(null);
+});
+
 export const updateConsent = createAsyncThunk("auth/consent", async (accepted) => {
   const data = await authApi.updateConsent(accepted);
   return data;
@@ -110,6 +115,10 @@ const authSlice = createSlice({
       .addCase(logout.rejected, (state) => {
         // The token is cleared in `finally` either way, so the session is over locally.
         state.status = "idle";
+        state.user = null;
+      })
+      .addCase(deleteAccount.fulfilled, (state) => {
+        state.status = "anonymous";
         state.user = null;
       })
       .addCase(updateConsent.fulfilled, (state, action) => {
