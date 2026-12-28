@@ -6,10 +6,12 @@ internal RAG service, translating its stream events 1:1 to the client.
 
 import json
 import logging
+import threading
 import time
 
 import httpx
 from django.conf import settings
+from django.db import connection
 from django.http import StreamingHttpResponse
 from django.utils.crypto import salted_hmac
 
@@ -22,11 +24,16 @@ _NO_CAUTIONS_REASONS = {"greeting", "empty_kb", "llm_unavailable"}
 
 # What the user reads for each failure. The service's own text can name providers and models; it stays in the log.
 _ERROR_MESSAGES = {
+    "busy": "Many people are asking questions right now. Please try again in a minute.",
     "generation_failed": "The AI service is not answering right now. Please try again in a few minutes.",
     "answer_incomplete": "The answer stopped before it was finished, so don't rely on it. Please ask again.",
     "retrieval_failed": "The knowledge base is not reachable right now. Please try again in a few minutes.",
     "budget_exceeded": "You have reached today's limit for AI answers. It resets within 24 hours.",
 }
+# While an answer is written, the RAG service calls back for the safety check. If chats held every
+# thread, those calls would wait for the chats and the chats for the calls, until they timed out.
+_CHAT_SLOTS = threading.BoundedSemaphore(settings.CHAT_STREAMS_PER_PROCESS)
+
 _DEFAULT_ERROR = "Something went wrong while answering. Please try again."
 
 
@@ -206,7 +213,13 @@ def stream_chat(user_id, user_message, context_bundle, conversation, correlation
             "user_ref": user_reference(user_id),
             "context": context_bundle,
         }
+        has_slot = _CHAT_SLOTS.acquire(blocking=False)
         try:
+            if not has_slot:
+                outcome = "busy"
+                raise _RagError("busy")
+            if not connection.in_atomic_block:
+                connection.close()  # an answer can take a minute; don't keep a database connection for it
             with httpx.stream(
                 "POST",
                 f"{settings.RAG_SERVICE_URL}/api/v1/chat",
@@ -245,6 +258,8 @@ def stream_chat(user_id, user_message, context_bundle, conversation, correlation
             logger.exception("Unexpected chat stream error")
             yield sse("error", {"code": "internal", "message": _DEFAULT_ERROR})
         finally:
+            if has_slot:
+                _CHAT_SLOTS.release()
             CHAT_TURNS.labels(outcome).inc()
             CHAT_SECONDS.observe(time.monotonic() - started)
             # Whatever the user already read must reopen marked as unfinished, not vanish or look complete.

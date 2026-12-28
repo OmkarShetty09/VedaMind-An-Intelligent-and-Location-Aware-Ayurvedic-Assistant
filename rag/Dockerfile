@@ -13,7 +13,7 @@ RUN pip install --no-cache-dir -r requirements/prod.txt
 
 COPY . .
 
-RUN useradd --create-home --uid 10002 appuser && chown -R appuser /app
+RUN useradd --create-home --uid 10002 appuser && mkdir -p /data/processed && chown -R appuser /app /data/processed
 USER appuser
 
 EXPOSE 8001

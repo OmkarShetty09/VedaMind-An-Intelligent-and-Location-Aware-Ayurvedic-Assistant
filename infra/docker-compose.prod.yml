@@ -39,6 +39,7 @@ services:
   postgres:
     <<: *service
     image: pgvector/pgvector:pg16
+    command: postgres -c max_connections=200  # 3 web workers x 32 threads, the RAG service, Celery
     environment:
       POSTGRES_DB: ${POSTGRES_DB:?}
       POSTGRES_USER: ${POSTGRES_USER:?}

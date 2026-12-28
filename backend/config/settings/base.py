@@ -173,6 +173,8 @@ CELERY_TASK_SERIALIZER = "json"
 # ---- RAG service ----
 RAG_SERVICE_URL = env("RAG_SERVICE_URL", default="http://127.0.0.1:8001")
 RAG_ADMIN_TOKEN = env("RAG_ADMIN_TOKEN")
+# Answers written at once by one web process. Keep it well below WEB_THREADS (docker/gunicorn.conf.py).
+CHAT_STREAMS_PER_PROCESS = env.int("CHAT_STREAMS_PER_PROCESS", default=24)
 
 # ---- Weather / geocoding (Open-Meteo + OpenStreetMap Nominatim, no API keys) ----
 WEATHER_CACHE_TTL_MINUTES = env.int("WEATHER_CACHE_TTL_MINUTES", default=30)

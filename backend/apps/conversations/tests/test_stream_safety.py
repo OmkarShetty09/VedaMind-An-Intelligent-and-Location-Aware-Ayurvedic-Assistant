@@ -1,5 +1,7 @@
 """What the user gets, and what is stored, when a chat turn is an emergency or goes wrong."""
 
+import threading
+
 import httpx
 import pytest
 
@@ -129,3 +131,19 @@ def test_someone_elses_conversation_cannot_be_read_continued_or_deleted(monkeypa
     assert client.get(f"{URL}sessions/{session}").status_code == 404
     assert client.delete(f"{URL}sessions/{session}").status_code == 404
     assert ask(client, session_id=session).status_code == 404
+
+
+def test_when_every_slot_is_taken_the_user_is_told_and_emergencies_still_get_through(monkeypatch):
+    """50 people at once used every thread, so the safety check waited 15 s for a thread and gave up."""
+    slots = threading.BoundedSemaphore(1)
+    monkeypatch.setattr("apps.conversations.streaming._CHAT_SLOTS", slots)
+    fake_rag(monkeypatch, [{"type": "token", "delta": "Hello"}, {"type": "done"}])
+    client, _ = consented_client()
+
+    slots.acquire()
+    assert dict(sse_events(ask(client)))["error"]["code"] == "busy"
+    assert "112" in str(sse_events(ask(client, "I have crushing chest pain")))
+    slots.release()
+
+    for _ in range(3):  # the slot is given back after each answer
+        assert "done" in dict(sse_events(ask(client)))

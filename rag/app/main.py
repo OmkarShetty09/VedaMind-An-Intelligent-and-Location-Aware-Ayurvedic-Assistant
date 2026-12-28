@@ -1,3 +1,6 @@
+from contextlib import asynccontextmanager
+
+import anyio.to_thread
 from fastapi import FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from prometheus_client import CONTENT_TYPE_LATEST, generate_latest
@@ -10,9 +13,19 @@ from app.metrics import CHUNKS
 settings = get_settings()
 _public_docs = settings.env == "dev"
 
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    # Each answer being written uses one thread. The default of 40 is less than the backend sends
+    # (3 web processes x 24 answers); an idle thread costs next to nothing.
+    anyio.to_thread.current_default_thread_limiter().total_tokens = 100
+    yield
+
+
 app = FastAPI(
     title="VedaMind RAG",
     version="0.1.0",
+    lifespan=lifespan,
     docs_url="/docs" if _public_docs else None,
     redoc_url=None,
     openapi_url="/openapi.json" if _public_docs else None,
