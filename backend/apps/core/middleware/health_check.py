@@ -46,6 +46,6 @@ def _redis_ok() -> bool:
 
 def _rag_ok() -> bool:
     try:
-        return httpx.get(f"{settings.RAG_SERVICE_URL}/healthz", timeout=2.0).status_code == 200
+        return httpx.get(f"{settings.RAG_SERVICE_URL}/readyz", timeout=2.0).status_code == 200
     except httpx.HTTPError:
         return False

@@ -111,7 +111,7 @@ def pipeline(monkeypatch):
             yield piece
 
     monkeypatch.setattr(orchestrator, "get_store", Store)
-    monkeypatch.setattr(orchestrator, "retrieve", lambda query: fake.passages)
+    monkeypatch.setattr(orchestrator, "retrieve", lambda query, herbs=(): fake.passages)
     monkeypatch.setattr(orchestrator, "is_relevant", lambda *a: fake.relevant)
     monkeypatch.setattr(orchestrator.rules_client, "check", check)
     monkeypatch.setattr(orchestrator.router, "generate", generate)

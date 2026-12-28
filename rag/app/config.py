@@ -30,9 +30,10 @@ class Settings(BaseSettings):
 
     retrieval_top_k: int = 8
     # A question is only answered when the best passage reaches one of these (see retrieval/relevance.py).
-    # Both were set with `python -m app.evaluation.run`; min_similarity depends on the embedding model.
+    # `python -m app.evaluation.retrieval` shows how well they separate answerable from off-topic questions.
+    # min_similarity depends on the embedding model and has not been measured with Gemini yet.
     min_word_coverage: float = 0.45
-    min_similarity: float = 0.62
+    min_similarity: float = 0.70
     retrieval_candidates: int = 50
     context_max_tokens: int = 6000
     query_cache_ttl_hours: int = 24

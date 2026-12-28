@@ -142,8 +142,9 @@ def run(
                 logger.error("Knowledge base is empty.")
                 yield from _empty_kb_response(user_message)
                 return
-            passages = retrieve(query)
-            relevant = is_relevant(query, passages, store)
+            herbs = result.entities.get("herbs") or []
+            passages = retrieve(query, herbs)
+            relevant = is_relevant(query, passages, store, herbs)
     except (psycopg.Error, RuntimeError) as exc:
         raise RetrievalError(f"{type(exc).__name__}: {exc}") from exc
     if not relevant:

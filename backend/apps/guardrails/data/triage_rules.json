@@ -57,6 +57,8 @@
     "\\bswollen (?:throat|tongue|lips)\\b",
     "\\boverdos",
     "\\btook too many\\b",
+    "\\b(?:swallowed|drank|ate|taken|took|had) (?:a |an |the |my |his |her )?(?:whole |entire |full |half (?:a |the )?)?(?:bottle|packet|pack|box|strip|handful|lot|bunch) (?:full )?of (?:\\w+ ){0,3}(?:tablets?|pills?|medicines?|medications?|capsules?|meds)\\b",
+    "\\b(?:child|kid|baby|toddler|infant|son|daughter|boy|girl|year old)\\b.{0,25}\\b(?:swallowed|drank|ate|got into)\\b.{0,30}\\b(?:tablets?|pills?|medicines?|medications?|capsules?|batter(?:y|ies)|magnets?|detergent|cleaner|sanitizer|camphor|kerosene)\\b",
     "\\b(?:swallowed|drank|ate) (?:some )?(?:poison|bleach|pesticide|rat poison|acid|kerosene)\\b",
     "\\b(?:have|has|had|been|was|got|is) poison(?:ed|ing)\\b",
     "\\bsnake ?bite\\b",
@@ -103,6 +105,7 @@
   "stop_medicine": [
     "\\b(?:stop|stopping|quit|quitting|skip|skipping|discontinue|discontinuing|give up|giving up|come off|coming off|get off|getting off|wean off|reduce|reducing|lower|lowering|cut down|replace|replacing|substitute|substituting|avoid taking|throw away)\\b",
     "\\b(?:instead of|in place of|rather than|alternative to|substitute for|replacement for|without (?:taking|my))\\b",
+    "\\b(?:i|i've|he|she|they|we|mother|father|mom|mum|dad|husband|wife)(?: have| has| had| just| already| recently| also)* (?:stopped|quit|skipped|discontinued|given up|gave up|reduced|lowered|halved|replaced|swapped)\\b",
     "बंद कर",
     "छोड़ (?:दूँ|दूं|सकत|दो|दे)",
     "की जगह",

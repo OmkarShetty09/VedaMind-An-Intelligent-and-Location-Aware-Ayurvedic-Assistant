@@ -40,8 +40,13 @@ def hybrid_search(query_embedding: list[float], query_text: str, filters: dict |
     return [e["passage"] for e in fused]
 
 
-def retrieve(query: str) -> list[Passage]:
-    """The best passages for a question. Falls back to full-text search when it cannot be embedded."""
+def retrieve(query: str, herbs: list[str] = ()) -> list[Passage]:
+    """The best passages for a question. Falls back to full-text search when it cannot be embedded.
+
+    `herbs`: standard names of the herbs in the question. "मुलेठी" or "giloy" finds more once the name the
+    texts use is searched as well.
+    """
+    query = " ".join([query, *herbs])
     try:
         embedding = embed_query(query)
     except EmbeddingUnavailable as exc:
