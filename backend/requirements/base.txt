@@ -5,6 +5,7 @@ django-environ==0.11.*
 django-cors-headers==4.4.*
 psycopg[binary]==3.2.*
 celery==5.4.*
+kombu==5.5.*  # newer ones refuse redis-py 5.0
 redis==5.0.*
 httpx==0.27.*
 python-json-logger==3.*

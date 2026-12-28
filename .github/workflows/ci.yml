@@ -138,11 +138,12 @@ jobs:
             -keyout "$CERTS_DIR/privkey.pem" -out "$CERTS_DIR/fullchain.pem"
       - name: Build and start
         run: docker compose --env-file "$ENV_FILE" -f infra/docker-compose.prod.yml up -d --build --wait --wait-timeout 240
-      - name: Website and API answer through nginx; the sources are readable
+      - name: Website, API, background worker and sources
         run: |
           site() { curl -sS --insecure --resolve example.test:443:127.0.0.1 "$@"; }
           site --fail https://example.test/ | grep -q '<div id="root">'
-          test "$(site -o /dev/null -w '%{http_code}' https://example.test/api/v1/conversations/)" = 401
+          test "$(site -o /dev/null -w '%{http_code}' https://example.test/api/v1/users/me)" = 401
+          docker compose --env-file "$ENV_FILE" -f infra/docker-compose.prod.yml exec -T celery-worker celery -A config inspect ping
           docker compose --env-file "$ENV_FILE" -f infra/docker-compose.prod.yml exec -T rag python -m app.ingestion validate
       - name: Logs
         if: failure()
