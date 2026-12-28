@@ -11,7 +11,7 @@ if command -v nginx >/dev/null; then
   cp -r nginx.conf snippets "$tmp/"
   sed -i "/http2 on;/d" "$tmp/nginx.conf"  # distributions still ship versions that do not know this directive
   sed -i "s#/etc/nginx/certs#$tmp/certs#; s#/etc/nginx/snippets#$tmp/snippets#" "$tmp/nginx.conf"
-  nginx -t -c "$tmp/nginx.conf"
+  nginx -t -c "$tmp/nginx.conf" -g "pid $tmp/nginx.pid;"
 else
   docker run --rm -v "$PWD/nginx.conf:/etc/nginx/nginx.conf:ro" -v "$PWD/snippets:/etc/nginx/snippets:ro" \
     -v "$tmp/certs:/etc/nginx/certs:ro" nginx:1.28-alpine nginx -t
