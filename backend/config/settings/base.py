@@ -38,6 +38,7 @@ INSTALLED_APPS = [
 ]
 
 MIDDLEWARE = [
+    "apps.core.middleware.request_context.RequestContextMiddleware",
     "django.middleware.security.SecurityMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "corsheaders.middleware.CorsMiddleware",
@@ -47,7 +48,6 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
-    "apps.core.middleware.request_context.RequestContextMiddleware",
 ]
 
 ROOT_URLCONF = "config.urls"
@@ -118,7 +118,13 @@ REST_FRAMEWORK = {
         "authed": env("THROTTLE_AUTHED", default="120/min"),
         "chat": env("THROTTLE_CHAT", default="20/min"),
         "guardrail": env("THROTTLE_GUARDRAIL", default="60/min"),
+        "login_ip": env("THROTTLE_LOGIN_IP", default="20/min"),
+        "login_account": env("THROTTLE_LOGIN_ACCOUNT", default="50/hour"),
+        "register": env("THROTTLE_REGISTER", default="60/hour"),
     },
+    # Trusted reverse proxies in front of Django. 0 = use the socket address and ignore X-Forwarded-For,
+    # which any client can set; production sets 1 (the edge nginx appends the real address).
+    "NUM_PROXIES": env.int("NUM_PROXIES", default=0),
     "DEFAULT_PAGINATION_CLASS": "apps.core.pagination.CursorPagination",
     "PAGE_SIZE": 25,
     "EXCEPTION_HANDLER": "apps.core.exceptions.api_exception_handler",
@@ -150,8 +156,11 @@ CORS_ALLOW_CREDENTIALS = True
 REDIS_URL = env("REDIS_URL", default="redis://127.0.0.1:6379/0")
 CACHES = {
     "default": {
-        "BACKEND": "django.core.cache.backends.redis.RedisCache",
+        # Redis with a per-process fallback: a Redis outage must not take sign-in and chat down with it.
+        "BACKEND": "apps.core.cache.ResilientRedisCache",
         "LOCATION": REDIS_URL,
+        "KEY_PREFIX": "dj",
+        "OPTIONS": {"socket_connect_timeout": 1, "socket_timeout": 1},
     }
 }
 
@@ -164,9 +173,13 @@ CELERY_TASK_SERIALIZER = "json"
 # ---- RAG service ----
 RAG_SERVICE_URL = env("RAG_SERVICE_URL", default="http://127.0.0.1:8001")
 RAG_ADMIN_TOKEN = env("RAG_ADMIN_TOKEN")
+# Answers written at once by one web process. Keep it well below WEB_THREADS (docker/gunicorn.conf.py).
+CHAT_STREAMS_PER_PROCESS = env.int("CHAT_STREAMS_PER_PROCESS", default=24)
 
 # ---- Weather / geocoding (Open-Meteo + OpenStreetMap Nominatim, no API keys) ----
 WEATHER_CACHE_TTL_MINUTES = env.int("WEATHER_CACHE_TTL_MINUTES", default=30)
+# Older than this, a saved reading says nothing about the weather now and is reported as unavailable.
+WEATHER_MAX_STALE_MINUTES = env.int("WEATHER_MAX_STALE_MINUTES", default=180)
 OPEN_METEO_FORECAST_URL = env("OPEN_METEO_FORECAST_URL", default="https://api.open-meteo.com/v1/forecast")
 OPEN_METEO_GEOCODING_URL = env("OPEN_METEO_GEOCODING_URL", default="https://geocoding-api.open-meteo.com/v1/search")
 NOMINATIM_REVERSE_URL = env("NOMINATIM_REVERSE_URL", default="https://nominatim.openstreetmap.org/reverse")
@@ -192,6 +205,9 @@ CELERY_BEAT_SCHEDULE = {
         "task": "apps.interactions_log.tasks.daily_digest",
         "schedule": env.float("GUARDRAIL_DIGEST_SECONDS", default=86400.0),
     },
+    "purge-deleted-conversations": {"task": "apps.conversations.tasks.purge_deleted", "schedule": 86400.0},
+    "purge-old-weather": {"task": "apps.weather.tasks.purge_old_snapshots", "schedule": 86400.0},
+    "purge-expired-tokens": {"task": "apps.users.tasks.purge_expired_tokens", "schedule": 86400.0},
 }
 
 # ---- Logging (JSON in prod, structured) ----
@@ -199,14 +215,25 @@ LOGGING = {
     "version": 1,
     "disable_existing_loggers": False,
     "formatters": {
-        "json": {"()": "pythonjsonlogger.json.JsonFormatter", "fmt": "%(asctime)s %(levelname)s %(name)s %(message)s"},
+        "json": {
+            "()": "pythonjsonlogger.json.JsonFormatter",
+            "fmt": "%(asctime)s %(levelname)s %(name)s %(message)s %(correlation_id)s",
+        },
         "plain": {"format": "%(asctime)s %(levelname)s %(name)s %(message)s"},
     },
+    "filters": {"correlation": {"()": "apps.core.logging.CorrelationFilter"}},
     "handlers": {
-        "console": {"class": "logging.StreamHandler", "formatter": "json" if not DEBUG else "plain"},
+        "console": {
+            "class": "logging.StreamHandler",
+            "formatter": "json" if not DEBUG else "plain",
+            "filters": ["correlation"],
+        },
     },
     "root": {"handlers": ["console"], "level": "INFO"},
     "loggers": {
+        # At INFO these log every URL, and the weather/geocoding URLs contain the user's coordinates.
+        "httpx": {"level": "WARNING"},
+        "httpcore": {"level": "WARNING"},
         "apps.guardrails": {"level": "INFO", "handlers": ["console"], "propagate": False},
         "apps.interactions_log": {"level": "INFO", "handlers": ["console"], "propagate": False},
     },

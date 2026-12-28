@@ -8,6 +8,7 @@ class Passage:
     text: str
     metadata: dict
     score: float
+    similarity: float | None = None  # cosine similarity to the question, when it was found by meaning
 
 
 class VectorStore(ABC):
@@ -24,6 +25,18 @@ class VectorStore(ABC):
     @abstractmethod
     def upsert(self, chunks: list[dict], embeddings: list[list[float]]) -> int:
         ...
+
+    def replace(self, chunks, embeddings, *, corpus_id: str | None = None, allow_shrink: bool = False) -> int:
+        """Make `chunks` the whole content of the store, or of one corpus. Stores without deletes only add."""
+        return self.upsert(chunks, embeddings)
+
+    def term_weights(self, query: str) -> dict[str, float]:
+        """{stem: rarity} for the words of a question; rare words say more about its topic."""
+        return {}
+
+    def terms_in(self, chunk_ids: list[str], terms: list[str]) -> dict[str, set[str]]:
+        """Which of `terms` each chunk contains."""
+        return {}
 
     def count_chunks(self) -> int:
         return 0

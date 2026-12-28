@@ -4,12 +4,15 @@ Called BEFORE generation on every chat request. Any transport/parse failure
 maps to fail-closed (NEEDS_REVIEW), never to PASS.
 """
 
+import logging
+
 import httpx
 
 from app.config import get_settings
 
 from .decision import GuardrailResult
 
+logger = logging.getLogger("rag.guardrails.rules")
 
 
 def check(
@@ -37,6 +40,7 @@ def check(
             "mentioned_medications": context.get("mentioned_medications", []),
             "pregnancy": bool(context.get("pregnancy")),
             "pediatric": bool(context.get("pediatric")),
+            "renal": bool(context.get("renal")),
         },
     }
     if text_is_answer:
@@ -63,4 +67,6 @@ def check(
         )
     except (httpx.HTTPError, ValueError) as exc:
         # Fail closed: rules engine unreachable must never mean "safe".
-        return GuardrailResult.fail_closed(f"guardrail service unreachable: {exc}")
+        # The reason goes to the log only: this result is sent on to the user.
+        logger.error("Safety check unreachable: %s", exc)
+        return GuardrailResult.fail_closed("unreachable")

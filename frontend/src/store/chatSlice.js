@@ -17,6 +17,7 @@ const META_KEYS = [
   "context_chip",
   "guardrail",
   "clarifying_question",
+  "block_reason",
 ];
 
 /**
@@ -37,16 +38,23 @@ function applyMeta(message, meta = {}) {
   }
 }
 
+const BLOCKING = new Set(["block", "needs_review"]);
+
 /** Server history rows -> the shape MessageBubble renders. */
 function fromServer(m) {
+  const reason = m.block_reason || "";
   return {
     id: m.id,
     role: m.role,
     content: m.content || "",
     citations: m.source_citations || [],
     cautions: m.cautions || null,
-    blocked: Boolean(m.block_reason) && !m.content,
-    block_reason: m.block_reason || "",
+    blocked: Boolean(reason) && !m.content,
+    block_reason: reason,
+    // The banner shown with the live answer, rebuilt for the ones the safety check stopped.
+    guardrail: BLOCKING.has(m.guardrail_decision) ? { decision: m.guardrail_decision, reason_code: reason } : null,
+    low_confidence: Boolean(m.low_confidence),
+    interrupted: Boolean(m.interrupted),
   };
 }
 
@@ -87,10 +95,22 @@ const chatSlice = createSlice({
       message.streaming = false;
       state.streaming = false;
     },
+    /** The user pressed Stop: keep what has arrived, marked as unfinished. */
+    stopAssistantMessage(state) {
+      const last = state.messages[state.messages.length - 1];
+      if (last?.role === "assistant" && last.streaming) {
+        last.streaming = false;
+        last.interrupted = true;
+        if (!last.content) state.messages.pop();
+      }
+      state.streaming = false;
+      state.retryState = null;
+    },
     setStreamError(state, action) {
       const last = state.messages[state.messages.length - 1];
       if (last && last.role === "assistant" && last.streaming) {
         last.streaming = false;
+        last.interrupted = Boolean(last.content);
         // Nothing was produced for this turn: drop the empty bubble, the error banner explains it.
         if (!last.content && !last.guardrail && !last.clarifying_question) state.messages.pop();
       }
@@ -108,6 +128,8 @@ const chatSlice = createSlice({
       state.messages = [];
       state.activeSessionId = null;
       state.error = null;
+      state.streaming = false;
+      state.retryState = null;
     },
   },
   extraReducers: (builder) => {
@@ -119,6 +141,8 @@ const chatSlice = createSlice({
         state.activeSessionId = action.payload.id;
         state.messages = (action.payload.messages || []).map(fromServer);
         state.error = null;
+        state.streaming = false;
+        state.retryState = null;
       })
       .addCase(loadSession.rejected, (state, action) => {
         state.error = action.error.message;
@@ -141,6 +165,7 @@ export const {
   updateAssistantMessage,
   finishAssistantMessage,
   setStreamError,
+  stopAssistantMessage,
   setRetryState,
   clearRetryState,
   clearMessages,

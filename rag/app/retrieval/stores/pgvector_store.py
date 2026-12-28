@@ -1,30 +1,19 @@
 """Postgres + pgvector dense and tsvector sparse in one table we own."""
 
-import hashlib
 import logging
 import re
 
 import psycopg
 from psycopg.types.json import Jsonb
 
+from app.ingestion.metadata import content_hash
+
 from .base import Passage, VectorStore
 
 logger = logging.getLogger("rag.retrieval.pgvector")
 
-_CREATE_TABLE = """
-CREATE TABLE IF NOT EXISTS rag_chunks (
-    id TEXT PRIMARY KEY,
-    content TEXT NOT NULL,
-    metadata JSONB NOT NULL DEFAULT '{}'::jsonb,
-    embedding vector NOT NULL,
-    fts tsvector GENERATED ALWAYS AS (to_tsvector('english', content)) STORED,
-    corpus_id TEXT,
-    source_type TEXT,
-    content_hash TEXT,
-    chunk_index INTEGER,
-    rights_status TEXT
-);
-"""
+# Chapter titles count as much as the text: a page names its subject there and then says "it".
+_SEARCH_TEXT = "to_tsvector('english', COALESCE(NULLIF(metadata->>'chapter', 'introduction'), '') || ' ' || content)"
 
 
 class PgVectorStore(VectorStore):
@@ -36,7 +25,7 @@ class PgVectorStore(VectorStore):
         self._ensure_table()
 
     def _connect(self):
-        return psycopg.connect(self._dsn)
+        return psycopg.connect(self._dsn, connect_timeout=5, options="-c statement_timeout=15000")
 
     def _ensure_table(self):
         with self._connect() as conn:
@@ -57,7 +46,7 @@ class PgVectorStore(VectorStore):
                     content TEXT NOT NULL,
                     metadata JSONB NOT NULL DEFAULT '{{}}'::jsonb,
                     embedding vector({self._embedding_dim}) NOT NULL,
-                    fts tsvector GENERATED ALWAYS AS (to_tsvector('english', content)) STORED,
+                    fts tsvector GENERATED ALWAYS AS ({_SEARCH_TEXT}) STORED,
                     corpus_id TEXT,
                     source_type TEXT,
                     content_hash TEXT,
@@ -65,10 +54,24 @@ class PgVectorStore(VectorStore):
                     rights_status TEXT
                 );
             """)
+            self._upgrade_search_column(conn)
             conn.execute("CREATE INDEX IF NOT EXISTS rag_chunks_fts ON rag_chunks USING GIN (fts);")
             conn.execute("CREATE INDEX IF NOT EXISTS rag_chunks_hnsw ON rag_chunks USING hnsw (embedding vector_cosine_ops);")
             conn.execute("CREATE INDEX IF NOT EXISTS rag_chunks_corpus ON rag_chunks (corpus_id);")
             conn.execute("CREATE INDEX IF NOT EXISTS rag_chunks_source_type ON rag_chunks (source_type);")
+
+    @staticmethod
+    def _upgrade_search_column(conn):
+        """Tables from before chapter titles were searchable: rebuild the generated column (and its index)."""
+        definition = conn.execute(
+            "SELECT generation_expression FROM information_schema.columns "
+            "WHERE table_schema = current_schema() AND table_name = 'rag_chunks' AND column_name = 'fts'"
+        ).fetchone()
+        if definition and "chapter" not in (definition[0] or ""):
+            conn.execute(
+                "ALTER TABLE rag_chunks DROP COLUMN fts, "
+                f"ADD COLUMN fts tsvector GENERATED ALWAYS AS ({_SEARCH_TEXT}) STORED"
+            )
 
     def search_dense(self, embedding, top_k, filters=None) -> list[Passage]:
         vec = "[" + ",".join(f"{v:.6f}" for v in embedding) + "]"
@@ -81,7 +84,7 @@ class PgVectorStore(VectorStore):
         """
         with self._connect() as conn:
             rows = conn.execute(sql, (vec, *params, vec, top_k)).fetchall()
-        return [Passage(chunk_id=r[0], text=r[1], metadata=dict(r[2]), score=float(r[3])) for r in rows]
+        return [Passage(chunk_id=r[0], text=r[1], metadata=dict(r[2]), score=float(r[3]), similarity=float(r[3])) for r in rows]
 
     def search_sparse(self, query, top_k, filters=None) -> list[Passage]:
         terms = _keyword_query(query)
@@ -102,43 +105,84 @@ class PgVectorStore(VectorStore):
             rows = conn.execute(sql, (terms, *params, top_k)).fetchall()
         return [Passage(chunk_id=r[0], text=r[1], metadata=dict(r[2]), score=float(r[3] or 0.0)) for r in rows]
 
-    def upsert(self, chunks, embeddings) -> int:
-        n = 0
+    def term_weights(self, query) -> dict[str, float]:
         with self._connect() as conn:
-            for chunk, emb in zip(chunks, embeddings):
-                vec = "[" + ",".join(f"{v:.6f}" for v in emb) + "]"
-                meta = chunk.get("metadata", {})
-                content_hash = hashlib.sha256(chunk["content"].encode()).hexdigest()
-                conn.execute(
-                    """
-                    INSERT INTO rag_chunks (id, content, metadata, embedding, corpus_id, source_type,
-                                            content_hash, chunk_index, rights_status)
-                    VALUES (%s, %s, %s, %s::vector, %s, %s, %s, %s, %s)
-                    ON CONFLICT (id) DO UPDATE
-                    SET content = EXCLUDED.content,
-                        metadata = EXCLUDED.metadata,
-                        embedding = EXCLUDED.embedding,
-                        corpus_id = EXCLUDED.corpus_id,
-                        source_type = EXCLUDED.source_type,
-                        content_hash = EXCLUDED.content_hash,
-                        chunk_index = EXCLUDED.chunk_index,
-                        rights_status = EXCLUDED.rights_status
-                    """,
-                    (
-                        chunk["id"],
-                        chunk["content"],
-                        Jsonb(meta),
-                        vec,
-                        meta.get("corpus_id"),
-                        meta.get("source_type"),
-                        content_hash,
-                        meta.get("chunk_index"),
-                        meta.get("rights_status"),
-                    ),
+            rows = conn.execute(
+                """
+                SELECT term, ln(1 + total::float / (1 + (SELECT COUNT(*) FROM rag_chunks WHERE fts @@ quote_literal(term)::tsquery)))
+                FROM unnest(tsvector_to_array(to_tsvector('english', %s))) AS term,
+                     (SELECT COUNT(*) AS total FROM rag_chunks) AS size
+                """,
+                (query,),
+            ).fetchall()
+        return {term: float(weight) for term, weight in rows}
+
+    def terms_in(self, chunk_ids, terms) -> dict[str, set[str]]:
+        with self._connect() as conn:
+            rows = conn.execute(
+                "SELECT id, ARRAY(SELECT unnest(tsvector_to_array(fts)) INTERSECT SELECT unnest(%s::text[])) "
+                "FROM rag_chunks WHERE id = ANY(%s)",
+                (terms, chunk_ids),
+            ).fetchall()
+        return {row[0]: set(row[1]) for row in rows}
+
+    def replace(self, chunks, embeddings, *, corpus_id=None, allow_shrink=False) -> int:
+        """Everything or nothing: new passages, updates and deletions commit together."""
+        ids = [c["id"] for c in chunks]
+        scope, params = ("corpus_id = %s", [corpus_id]) if corpus_id else ("TRUE", [])
+        with self._connect() as conn:
+            # Two runs at once would each delete what the other had just added.
+            conn.execute("SELECT pg_advisory_xact_lock(hashtext('rag_chunks'))")
+            before = conn.execute(f"SELECT COUNT(*) FROM rag_chunks WHERE {scope}", params).fetchone()[0]
+            removed = conn.execute(f"DELETE FROM rag_chunks WHERE {scope} AND id <> ALL(%s)", [*params, ids]).rowcount
+            if removed * 2 > before and not allow_shrink:
+                raise RuntimeError(
+                    f"This would remove {removed} of {before} stored passages, so nothing was changed. "
+                    "Check the source files, or run again with --allow-shrink."
                 )
-                n += 1
-            conn.commit()
-        logger.info("Upserted %s chunks", n)
+            n = self._write(conn, chunks, embeddings)
+        logger.info("Stored %s chunks, removed %s", n, removed)
+        return n
+
+    def upsert(self, chunks, embeddings) -> int:
+        with self._connect() as conn:
+            return self._write(conn, chunks, embeddings)
+
+    @staticmethod
+    def _write(conn, chunks, embeddings) -> int:
+        n = 0
+        for chunk, emb in zip(chunks, embeddings):
+            vec = "[" + ",".join(f"{v:.6f}" for v in emb) + "]"
+            meta = chunk.get("metadata", {})
+            digest = content_hash(chunk["content"])
+            conn.execute(
+                """
+                INSERT INTO rag_chunks (id, content, metadata, embedding, corpus_id, source_type,
+                                        content_hash, chunk_index, rights_status)
+                VALUES (%s, %s, %s, %s::vector, %s, %s, %s, %s, %s)
+                ON CONFLICT (id) DO UPDATE
+                SET content = EXCLUDED.content,
+                    metadata = EXCLUDED.metadata,
+                    embedding = EXCLUDED.embedding,
+                    corpus_id = EXCLUDED.corpus_id,
+                    source_type = EXCLUDED.source_type,
+                    content_hash = EXCLUDED.content_hash,
+                    chunk_index = EXCLUDED.chunk_index,
+                    rights_status = EXCLUDED.rights_status
+                """,
+                (
+                    chunk["id"],
+                    chunk["content"],
+                    Jsonb(meta),
+                    vec,
+                    meta.get("corpus_id"),
+                    meta.get("source_type"),
+                    digest,
+                    meta.get("chunk_index"),
+                    meta.get("rights_status"),
+                ),
+            )
+            n += 1
         return n
 
     def count_chunks(self) -> int:
@@ -152,6 +196,10 @@ class PgVectorStore(VectorStore):
                 "SELECT COALESCE(corpus_id, 'unknown'), COUNT(*) FROM rag_chunks GROUP BY corpus_id ORDER BY corpus_id"
             ).fetchall()
             return [(r[0], r[1]) for r in rows]
+
+    def all_metadata(self) -> list[tuple[dict]]:
+        with self._connect() as conn:
+            return conn.execute("SELECT metadata FROM rag_chunks").fetchall()
 
     def count_empty(self) -> int:
         with self._connect() as conn:
@@ -200,6 +248,10 @@ def _where_clause(filters: dict | None) -> tuple[str, list]:
     if filters.get("corpus_id"):
         conds.append("corpus_id = %s")
         params.append(filters["corpus_id"])
+    if filters.get("embedding_model"):
+        # Vectors of two models are not comparable. Rows from before the model was recorded are kept.
+        conds.append("COALESCE(metadata->>'embedding_model', %s) = %s")
+        params += [filters["embedding_model"]] * 2
     if filters.get("source_type"):
         conds.append("source_type = %s")
         params.append(filters["source_type"])

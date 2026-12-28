@@ -1,13 +1,12 @@
-"""Sun-relative time-of-day classification (kala).
-
-Uses local time + a NOAA-style sunrise approximation when lat/lon are known;
-without geolocation it falls back to fixed local-clock windows with an
-'approximate' flag so the UI can label it honestly.
-"""
+"""Sun times and sun-relative time-of-day classification (kala)."""
 
 import math
 from dataclasses import dataclass
-from datetime import date, datetime, time, timedelta
+from datetime import UTC, date, datetime, time, timedelta, tzinfo
+
+_MINUTES = 24 * 60
+# Centre of the sun 0.833 degrees below the horizon: its radius plus atmospheric refraction.
+_ZENITH = math.radians(90.833)
 
 
 @dataclass
@@ -17,63 +16,67 @@ class Kala:
     approximate: bool = False
 
 
-def approx_sunrise(d: date, lat: float, lon: float, tz_offset_hours: float) -> time:
-    """NOAA-style solar calculation. Accuracy ~2-4 minutes, adequate for wellness."""
-    n = d.timetuple().tm_yday
-    decl = math.radians(-23.44) * math.cos(math.radians(360 / 365 * (n + 10)))
-    lat_r = math.radians(lat)
-    cos_h = -math.tan(lat_r) * math.tan(decl)
-    cos_h = max(-1.0, min(1.0, cos_h))
-    hour_angle = math.degrees(math.acos(cos_h))
-    solar_noon_utc = 12.0 - lon / 15.0
-    sunrise_utc = solar_noon_utc - hour_angle / 15.0
-    local = (sunrise_utc + tz_offset_hours) % 24
-    h = int(local)
-    m = int(round((local - h) * 60)) % 60
-    return time(h, m)
+def sun_times(day: date, lat: float, lon: float, tz: tzinfo) -> tuple[time | None, time | None]:
+    """(sunrise, sunset) as local clock times, or (None, None) when the sun does not rise or set that day.
+
+    NOAA's general solar position equations; within about two minutes below the polar circles.
+    """
+    gamma = 2 * math.pi / 365 * (day.timetuple().tm_yday - 1)
+    equation_of_time = 229.18 * (
+        0.000075 + 0.001868 * math.cos(gamma) - 0.032077 * math.sin(gamma)
+        - 0.014615 * math.cos(2 * gamma) - 0.040849 * math.sin(2 * gamma)
+    )
+    declination = (
+        0.006918 - 0.399912 * math.cos(gamma) + 0.070257 * math.sin(gamma)
+        - 0.006758 * math.cos(2 * gamma) + 0.000907 * math.sin(2 * gamma)
+        - 0.002697 * math.cos(3 * gamma) + 0.00148 * math.sin(3 * gamma)
+    )
+    lat_r = math.radians(max(-89.9, min(89.9, lat)))
+    cos_hour_angle = math.cos(_ZENITH) / (math.cos(lat_r) * math.cos(declination)) - math.tan(lat_r) * math.tan(
+        declination
+    )
+    if not -1 <= cos_hour_angle <= 1:
+        return None, None
+    half_day = 4 * math.degrees(math.acos(cos_hour_angle))
+    noon = 720 - 4 * lon - equation_of_time  # minutes after 00:00 UTC of `day`
+    midnight = datetime.combine(day, time(), tzinfo=UTC)
+
+    def local(minutes: float) -> time:
+        moment = (midnight + timedelta(minutes=round(minutes))).astimezone(tz)
+        return moment.time().replace(tzinfo=None)
+
+    return local(noon - half_day), local(noon + half_day)
 
 
-def classify(local_dt: datetime, sunrise=None, sunset=None) -> Kala:
+def classify(local_dt: datetime, sunrise: time | None = None, sunset: time | None = None) -> Kala:
     t = local_dt.time()
+    clock = t.strftime("%H:%M")
     if sunrise and sunset:
-        # brahma muhurta = 96 minutes before sunrise
-        muhurta_start = (datetime.combine(date.today(), sunrise) - timedelta(minutes=96)).time()
-        if muhurta_start <= t < sunrise:
-            return Kala("brahma_muhurta", t.strftime("%H:%M"))
-        if sunrise <= t < _add_minutes(sunrise, 60):
-            return Kala("sunrise", t.strftime("%H:%M"))
-        if t < time(12, 0):
-            return Kala("mid_morning", t.strftime("%H:%M"))
-        if t < time(14, 0):
-            return Kala("midday", t.strftime("%H:%M"))
-        if t < time(17, 0):
-            return Kala("afternoon", t.strftime("%H:%M"))
-        if sunset <= t < _add_minutes(sunset, 60):
-            return Kala("sunset", t.strftime("%H:%M"))
-        if t < time(22, 0):
-            return Kala("evening", t.strftime("%H:%M"))
-        return Kala("night", t.strftime("%H:%M"))
+        # Measured from sunrise around the clock, so a sunset near or after midnight still works.
+        since_sunrise = (_minutes(t) - _minutes(sunrise)) % _MINUTES
+        day_length = (_minutes(sunset) - _minutes(sunrise)) % _MINUTES
+        if since_sunrise >= _MINUTES - 96:  # brahma muhurta: the 96 minutes before sunrise
+            return Kala("brahma_muhurta", clock)
+        if since_sunrise < 60:
+            return Kala("sunrise", clock)
+        if day_length <= since_sunrise < day_length + 60:
+            return Kala("sunset", clock)
+        if 12 <= t.hour < 14:
+            return Kala("midday", clock)
+        if 14 <= t.hour < 17:
+            return Kala("afternoon", clock)
+        if since_sunrise < day_length and t.hour < 12:
+            return Kala("mid_morning", clock)
+        return Kala("evening" if 17 <= t.hour < 22 else "night", clock)
 
     # No sun data: conservative clock-based fallback, flagged approximate.
-    approx = Kala("", t.strftime("%H:%M"), approximate=True)
-    if 4 <= t.hour < 6:
-        approx.name = "brahma_muhurta"
-    elif t.hour < 9:
-        approx.name = "sunrise"
-    elif t.hour < 12:
-        approx.name = "mid_morning"
-    elif t.hour < 14:
-        approx.name = "midday"
-    elif t.hour < 17:
-        approx.name = "afternoon"
-    elif t.hour < 19:
-        approx.name = "sunset"
-    elif t.hour < 22:
-        approx.name = "evening"
-    else:
-        approx.name = "night"
-    return approx
+    windows = (
+        (4, "night"), (6, "brahma_muhurta"), (9, "sunrise"), (12, "mid_morning"), (14, "midday"),
+        (17, "afternoon"), (19, "sunset"), (22, "evening"),
+    )
+    name = next((name for end, name in windows if t.hour < end), "night")
+    return Kala(name, clock, approximate=True)
 
 
-def _add_minutes(t: time, minutes: int) -> time:
-    return (datetime.combine(datetime.today(), t) + timedelta(minutes=minutes)).time()
+def _minutes(t: time) -> int:
+    return t.hour * 60 + t.minute

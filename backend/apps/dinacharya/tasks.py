@@ -1,24 +1,29 @@
+import logging
+from datetime import timedelta
+
 from celery import shared_task
+from django.utils import timezone
 
 from .models import DinacharyaRecommendation
+
+logger = logging.getLogger(__name__)
 
 
 @shared_task
 def refresh_routines_for_users():
-    """Regenerate today's routine for users with an existing one (season drift)."""
-    from datetime import date
-
+    """Regenerate the current routine of everyone who has one."""
     from apps.users.models import User
 
-    from .engine import build_routine, persist_routine
+    from .services import generate_routine
 
-    day = date.today()
-    user_ids = DinacharyaRecommendation.objects.filter(date=day).values_list("user_id", flat=True)
+    # Local dates run from a day behind UTC to a day ahead of it.
+    since = timezone.now().date() - timedelta(days=1)
+    user_ids = DinacharyaRecommendation.objects.filter(date__gte=since).values("user_id")
     done = 0
-    for user in User.objects.filter(id__in=user_ids).iterator():
+    for user in User.objects.filter(id__in=user_ids, is_active=True).iterator():
         try:
-            persist_routine(user, build_routine(user))
+            generate_routine(user)
             done += 1
         except Exception:
-            continue
+            logger.exception("Routine refresh failed for one user")
     return {"refreshed": done}

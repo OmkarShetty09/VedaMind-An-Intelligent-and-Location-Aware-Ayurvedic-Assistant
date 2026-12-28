@@ -1,6 +1,8 @@
 from django.conf import settings
 from django.contrib.auth import get_user_model
-from django.core.management.base import BaseCommand
+from django.core.management.base import BaseCommand, CommandError
+
+PUBLISHED_PASSWORDS = {"VedaMind@Admin123", "VedaMind@Demo123"}
 
 
 class Command(BaseCommand):
@@ -12,6 +14,8 @@ class Command(BaseCommand):
         if not email or not password:
             self.stdout.write("DEMO_EMAIL / DEMO_PASSWORD not set in .env; no superuser created.")
             return
+        if not settings.DEBUG and password in PUBLISHED_PASSWORDS:
+            raise CommandError("DEMO_PASSWORD is the example from .env.example, which anyone can read. Choose another.")
         if User.objects.filter(email__iexact=email).exists():
             self.stdout.write("Superuser already exists.")
             return

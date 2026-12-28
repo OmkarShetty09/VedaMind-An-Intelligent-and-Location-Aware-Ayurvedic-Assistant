@@ -12,6 +12,8 @@ export const authApi = {
     request(endpoints.auth.medications, { method: "PATCH", body: { medications } }),
   updateConditions: (conditions) => request(endpoints.auth.conditions, { method: "PATCH", body: { conditions } }),
   updateConsent: () => request(endpoints.auth.meConsent, { method: "POST", body: { disclaimer_version: "1.0" } }),
+  deleteLocation: () => request(endpoints.auth.location, { method: "DELETE" }),
+  deleteAccount: (password) => request(endpoints.auth.me, { method: "DELETE", body: { password } }),
   updateLocation: (lat, lon, extra = {}) =>
     request(endpoints.auth.location, { method: "POST", body: { lat, lon, source: "gps", ...extra } }),
 };

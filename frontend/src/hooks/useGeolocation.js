@@ -15,14 +15,20 @@ export function useGeolocation({ autoRequest = true } = {}) {
     }
     dispatch(setPermission("prompt"));
     navigator.geolocation.getCurrentPosition(
-      (pos) => dispatch(setCoords({ lat: pos.coords.latitude, lon: pos.coords.longitude })),
+      // Two decimals are about 1 km: enough for sunrise and weather, too coarse to find a home.
+      (pos) => dispatch(setCoords({ lat: +pos.coords.latitude.toFixed(2), lon: +pos.coords.longitude.toFixed(2) })),
       () => dispatch(setPermission("denied")),
       { enableHighAccuracy: false, timeout: 10_000, maximumAge: 600_000 }
     );
   }, [dispatch]);
 
   useEffect(() => {
-    if (autoRequest && permission === "unknown") request();
+    if (!autoRequest || permission !== "unknown") return;
+    // Only when it was allowed before. Otherwise the user decides, with the button on the Dinacharya page.
+    navigator.permissions
+      ?.query({ name: "geolocation" })
+      .then((status) => status.state === "granted" && request())
+      .catch(() => {});
   }, [autoRequest, permission, request]);
 
   return { coords, permission, request };

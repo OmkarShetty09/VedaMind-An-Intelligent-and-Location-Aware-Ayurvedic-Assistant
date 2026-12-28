@@ -1,6 +1,4 @@
 import json
-import re
-import unicodedata
 from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
@@ -8,6 +6,8 @@ from pathlib import Path
 from .alias_graph import ResolvedEntity, get_default_graph
 from .constants import ALIAS_MATCH_THRESHOLD
 from .drug_lexicon import DrugLexicon, get_default_lexicon
+from .text import tokenize as _tokenize
+from .text import unreadable_words
 
 _TEXT_RULES_PATH = Path(__file__).resolve().parent / "data" / "text_rules.json"
 
@@ -41,7 +41,7 @@ def extract_entities(
 ) -> EntityExtraction:
     """Map free text (+ the user's declared medications) to canonical herb/drug ids deterministically.
 
-    Strategy: tokenize on alphanumeric runs; multi-word herb aliases ("winter cherry") are matched
+    Strategy: tokenize into words; multi-word names ("winter cherry", "blood thinner") are matched
     first, then each token is resolved as a known drug (DrugAlias table), a herb (HerbAlias graph),
     or a drug by its INN stem. Ordinary words are ignored - only recognisable drugs count as drugs,
     otherwise every question mentioning a herb ("turmeric for joint pain") would look like a novel
@@ -73,9 +73,14 @@ def extract_entities(
                 continue
             phrase = " ".join(tokens[start : start + size])
             entity = graph.resolve_exact(phrase)
+            drug = lexicon.resolve_exact(phrase)
             if entity is not None:
                 add_herb(entity)
-                consumed.update(range(start, start + size))
+            elif drug:
+                add_drug(drug, phrase, 1.0, True)
+            else:
+                continue
+            consumed.update(range(start, start + size))
 
     seen_tokens: set[str] = set()
     for i, tok in enumerate(tokens):
@@ -101,10 +106,18 @@ def extract_entities(
         else:
             add_herb(entity)
 
+    result.ambiguous += unreadable_words(text)
+
     skip = rules["filler"] | rules["dose_words"]
     for med in medications or []:
         med_tokens = [t.lower() for t in _tokenize(str(med)) if t.lower() not in skip]
+        phrase = lexicon.resolve_exact(" ".join(med_tokens))
+        if phrase:
+            add_drug(phrase, str(med), 1.0, True)
+            continue
         if not med_tokens:
+            if str(med).strip():
+                add_drug(str(med).strip().lower(), str(med), 0.5, False)
             continue
         known = [d for d in (lexicon.resolve(t) or (t if looks_like_drug(t) else None) for t in med_tokens) if d]
         if known:
@@ -119,12 +132,6 @@ def extract_entities(
 def looks_like_drug(key: str) -> bool:
     rules = text_rules()
     return len(key) >= rules["stem_min_length"] and key not in rules["not_drugs"] and key.endswith(rules["stems"])
-
-
-def _tokenize(text: str) -> list[str]:
-    # "Aśvagandhā" -> "Asvagandha": transliterated Sanskrit must not split at its accents.
-    text = "".join(c for c in unicodedata.normalize("NFKD", text) if not unicodedata.combining(c))
-    return re.findall(r"[A-Za-z][A-Za-z\-]{2,}", text)
 
 
 def _is_drug_like(tok: str) -> bool:

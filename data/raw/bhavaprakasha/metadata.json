@@ -1,6 +1,6 @@
 {
   "corpus_id": "bhavaprakasha",
-  "title": "Bhavaprakasha Nighantu",
+  "title": "Summary based on Bhavaprakasha Nighantu",
   "source_type": "DRAVYAGUNA",
   "original_language": "Sanskrit",
   "translation_language": "English",
@@ -12,5 +12,6 @@
   "source_url": null,
   "provenance": "Adapted from classical Nighantu sections on herb properties, formulations, and pharmacology.",
   "description": "Important Ayurvedic pharmacopeia classifying herbs by therapeutic groups. Covers immunomodulatory herbs (Guduchyadi Varga), digestive herbs (Haritakyadi Varga), anti-inflammatory herbs (Haridradi Varga), and neurological herbs (Vatadi Varga).",
-  "corpus_status": "READY"
+  "corpus_status": "READY",
+  "evidence_level": "unreferenced summary"
 }

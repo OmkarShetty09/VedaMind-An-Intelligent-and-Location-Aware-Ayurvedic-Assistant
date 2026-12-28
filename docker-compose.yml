@@ -1,4 +1,4 @@
-﻿name: vedamind
+name: vedamind
 
 # Values come from .env (copy .env.example). Hostnames in .env are for running without Docker,
 # so every service below overrides them with the compose service names.
@@ -12,6 +12,7 @@ x-backend-env: &backend-env
   CELERY_RESULT_BACKEND: redis://redis:6379/2
   RAG_SERVICE_URL: http://rag:8001
 
+# Development only. Ports are open to this computer alone: the default passwords are public.
 services:
   postgres:
     image: pgvector/pgvector:pg16
@@ -20,7 +21,7 @@ services:
       POSTGRES_USER: ${POSTGRES_USER:-vedamind}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-vedamind}
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
       - ./infra/postgres/init:/docker-entrypoint-initdb.d:ro
@@ -33,7 +34,7 @@ services:
   redis:
     image: redis:7-alpine
     ports:
-      - "6379:6379"
+      - "127.0.0.1:6379:6379"
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 5s
@@ -51,7 +52,7 @@ services:
       - ./backend:/app
       - ./data:/data
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
     depends_on:
       postgres:
         condition: service_healthy
@@ -109,7 +110,7 @@ services:
       - ./rag:/app
       - ./data:/data
     ports:
-      - "8001:8001"
+      - "127.0.0.1:8001:8001"
     depends_on:
       postgres:
         condition: service_healthy
@@ -117,7 +118,7 @@ services:
         condition: service_healthy
 
   frontend:
-    image: node:20-alpine
+    image: node:22-alpine
     command: sh -c "npm ci && npm run dev -- --host 0.0.0.0"
     working_dir: /app
     environment:
@@ -126,7 +127,7 @@ services:
       - ./frontend:/app
       - frontend_node_modules:/app/node_modules
     ports:
-      - "5173:5173"
+      - "127.0.0.1:5173:5173"
     depends_on:
       - backend
 

@@ -60,11 +60,31 @@ def corpus_info(source: str) -> dict:
         return {}
 
 
+def chapter_info(source: str, chapter: str) -> dict:
+    """What data/raw/<source>/chapters.json says about one chapter, or {}."""
+    info = _chapters(source).get(chapter)
+    if not info:
+        return {}
+    return {"source_url": info["url"], "chapter_url_template": None, "license": info["license"]}
+
+
+@lru_cache(maxsize=64)
+def _chapters(source: str) -> dict:
+    if not _SOURCE_NAME.match(source or ""):
+        return {}
+    path = get_settings().data_dir / "raw" / source / "chapters.json"
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
 def source_ref(meta: dict, text: str) -> SourceRef:
     """A citation for one retrieved passage (chunk metadata + chunk text)."""
     source = meta.get("source", "unknown")
     chapter = meta.get("chapter", "")
-    info = corpus_info(source)
+    # A journal article has its own link and licence; its collection only says where it was gathered.
+    info = {**corpus_info(source), **chapter_info(source, chapter)}
     return SourceRef(
         source=source,
         chapter=chapter,

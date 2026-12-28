@@ -37,7 +37,11 @@ class OpenAIProvider(LLMProvider):
         if self.requires_key and not usable_key(self._api_key):
             raise ProviderError("API key not configured", self.name)
 
-    def generate(self, messages, model=None) -> iter:
+    def _headers(self) -> dict[str, str]:
+        # A local Ollama has no key, and httpx refuses to send an empty "Bearer ".
+        return {"Authorization": f"Bearer {self._api_key}"} if self._api_key else {}
+
+    def generate(self, messages, model=None, usage=None) -> iter:
         model = model or self.default_model
         self._check_configured()
         payload = {
@@ -45,13 +49,15 @@ class OpenAIProvider(LLMProvider):
             "messages": messages,
             "stream": True,
             "temperature": 0.2,
+            "max_tokens": get_settings().llm_max_output_tokens,
         }
-        headers = {"Authorization": f"Bearer {self._api_key}"}
+        headers = self._headers()
         try:
             with httpx.stream("POST", self.base_url, json=payload, headers=headers, timeout=get_settings().llm_timeout_seconds) as resp:
                 if resp.status_code != 200:
                     resp.read()
-                    raise ProviderError(f"{self.name} http {resp.status_code} ({model}): {resp.text[:300]}", self.name)
+                    raise ProviderError(f"{self.name} http {resp.status_code} ({model}): {resp.text[:300]}", self.name, status=resp.status_code)
+                finish = None
                 for line in resp.iter_lines():
                     if not line.startswith("data:"):
                         continue
@@ -60,11 +66,21 @@ class OpenAIProvider(LLMProvider):
                         break
                     try:
                         chunk = json.loads(data)
-                        delta = chunk["choices"][0]["delta"].get("content")
-                    except (json.JSONDecodeError, KeyError, IndexError):
+                    except json.JSONDecodeError:
                         continue
+                    counts = chunk.get("usage") or (chunk.get("x_groq") or {}).get("usage")
+                    if usage is not None and counts:
+                        usage.update(input=counts.get("prompt_tokens", 0), output=counts.get("completion_tokens", 0))
+                    try:
+                        choice = chunk["choices"][0]
+                        delta = choice["delta"].get("content")
+                    except (KeyError, IndexError):
+                        continue
+                    finish = choice.get("finish_reason") or finish
                     if delta:
                         yield delta
+                if finish != "stop":
+                    raise ProviderError(f"answer ended early ({finish or 'connection closed'})", self.name)
         except httpx.HTTPError as exc:
             raise ProviderError(f"{self.name} transport: {exc}", self.name) from exc
 
@@ -79,7 +95,7 @@ class OpenAIProvider(LLMProvider):
         }
         if json_mode:
             payload["response_format"] = {"type": "json_object"}
-        headers = {"Authorization": f"Bearer {self._api_key}"}
+        headers = self._headers()
         try:
             resp = httpx.post(self.base_url, json=payload, headers=headers, timeout=get_settings().llm_timeout_seconds)
             resp.raise_for_status()

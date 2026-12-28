@@ -26,9 +26,9 @@ location/weather/season-aware Dinacharya (daily routine) engine, and dosha-perso
 ## Features
 
 - **Dosha assessment** — 11-question Prakriti quiz (+ informed-consent screen) before the first chat; result chart and dosha badge.
-- **Grounded RAG chat** — hybrid retrieval (pgvector dense + Postgres full-text) over 375 chunks from classical texts
-  (Charaka, Sushruta, Ashtanga Hridaya, Bhavaprakasha, Nighantus) and Ayurwiki; every claim carries an `[S#]` citation
-  you can click; answers stream token-by-token.
+- **Grounded RAG chat** — hybrid retrieval (pgvector dense + Postgres full-text) over 2,624 passages: 46 chapters of the
+  Charaka Samhita and 69 of the Sushruta Samhita in translation, Ayurwiki, 157 Ayurveda journal articles, a separate layer
+  of 24 modern medical reviews, and three short summaries that are labelled as unreferenced. Citations `[S#]` can be clicked; answers stream token-by-token.
 - **Herb–drug interaction guardrail** — deterministic rules engine (backend) checks the question, the finished answer,
   and the user's medications/conditions — whether saved on the profile or just mentioned in the chat — before anything
   reaches the screen; blocks / cautions show as red / amber banners with the matched pair and the rule's recommendation.
@@ -37,7 +37,7 @@ location/weather/season-aware Dinacharya (daily routine) engine, and dosha-perso
 - **Clarifying questions** — before recommending herbs to someone who hasn't disclosed medications, the assistant asks
   first (with quick-reply buttons).
 - **Location & season context** — browser location → Open-Meteo weather + Ritu (season); used in answers and routines.
-- **Dinacharya engine** — today's routine computed from local sunrise/sunset, season, weather and dosha, with classical citations.
+- **Dinacharya engine** — today's routine computed from local sunrise/sunset, season, weather and dosha, with the source each item is based on.
 - **LLM failover** — Gemini (primary) → Groq (live fallback) → Ollama (optional local fallback); answer cache in Redis.
 - **Conversation history** — saved per user; reopen or delete past chats.
 
@@ -47,7 +47,7 @@ location/weather/season-aware Dinacharya (daily routine) engine, and dosha-perso
 |---|---|---|
 | Windows 10/11 | — | macOS/Linux work with Docker or the manual steps |
 | Python | **3.12, 3.13 or 3.14** | tested on 3.12.10 and 3.14.6. Tick *“Add python.exe to PATH”* in the installer |
-| Node.js | **20 or newer** (LTS) | tested on 24.18 |
+| Node.js | **22 or newer** (LTS) | tested on 24.18 |
 | Git | any | to clone the repo |
 | **Gemini API key** | free | **required** — answers *and* the knowledge-base embeddings: <https://aistudio.google.com/apikey> |
 | Groq API key | free | recommended — used automatically when Gemini is busy (503/429): <https://console.groq.com/keys> |
@@ -140,7 +140,7 @@ copy .env.example .env          # then set GEMINI_API_KEY / GROQ_API_KEY in .env
 docker compose up -d --build    # postgres, redis, backend (runs migrations), rag, frontend, celery
 docker compose exec backend python manage.py seed_demo_data
 docker compose exec backend python manage.py create_superuser
-docker compose exec rag python -m app.ingestion ingest     # once, ~5 min
+docker compose exec rag python -m app.ingestion ingest     # once; goes on where it stopped if run again
 ```
 
 Open <http://localhost:5173>. Logs: `docker compose logs -f backend rag`. Stop: `docker compose down`
@@ -234,10 +234,19 @@ Redis: Django cache/throttling, RAG answer cache.  External: Gemini, Groq, Open-
 ## Running the tests
 
 ```powershell
-cd backend;  .\.venv\Scripts\python -m pytest      # 110 tests (needs PostgreSQL running)
-cd rag;      .\.venv\Scripts\python -m pytest      # 103 tests (no services needed)
-cd frontend; npm test; npm run lint; npm run build # 26 tests
+cd backend;  .\.venv\Scripts\python -m pytest      # needs PostgreSQL running
+cd rag;      .\.venv\Scripts\python -m pytest      # no services needed; store tests also need RAG_TEST_DATABASE_URL
+cd frontend; npm test; npm run lint; npm run build
 ```
+
+Measuring answers rather than code (all need a running stack):
+
+| Command (from `rag/`) | Measures |
+|---|---|
+| `python -m app.evaluation.retrieval` | Whether the right source is found for the 149 questions in `data/evaluation/cases.json`. **Run it once after ingesting with a Gemini key**: it shows whether `MIN_SIMILARITY` suits Gemini embeddings |
+| `python -m app.evaluation.end_to_end` | The same questions through the whole app: safety decisions, citations, speed |
+| `python -m app.evaluation.coverage` | Which Ayurvedic topics (`data/taxonomy.json`) have few sources |
+| `python -m app.evaluation.load` | How it holds up with many people at once. Never against the live site |
 
 ## Troubleshooting
 
@@ -248,7 +257,7 @@ cd frontend; npm test; npm run lint; npm run build # 26 tests
 | `Port 8000 is already in use` | Another app uses it: `start.ps1 -BackendPort 8010 -RagPort 8011 -FrontendPort 5180` |
 | Chat says *“knowledge base has not yet been populated”* | Run `scripts\windows\ingest.ps1` once |
 | Ingestion: `GEMINI_API_KEY not configured` / `http 400` | Put a valid key in `.env` (no quotes/spaces) |
-| Ingestion is slow / shows *rate limited, waiting* | Normal on the free tier — it retries; takes ~5 min |
+| Ingestion is slow / shows *rate limited, waiting* | Normal on the free tier — it retries. If the daily limit stops it, run it again the next day: finished passages are kept |
 | Answers fail: *Could not reach the answer engine* | The RAG service (8001) isn't running — check its window |
 | `gemini http 503 … high demand` in the RAG log | Gemini is overloaded; with `GROQ_API_KEY` set it falls back automatically |
 | `The pgvector extension is not enabled …` | Run `CREATE EXTENSION vector;` in the `vedamind` DB as the postgres superuser |
@@ -296,8 +305,9 @@ rag/          FastAPI: app/{core (orchestrator), llm (router + providers), retri
 frontend/     React 18 + Vite + Redux Toolkit: src/{api, components, contexts, hooks, pages, store, utils, tests}
 data/raw/     Corpus sources (source.md + metadata.json + rights_manifest.json per source) — see ADDING_DATA.md
 scripts/windows/  setup.ps1, infra.ps1, start.ps1, ingest.ps1, stop.ps1
-infra/        Production compose template, nginx, monitoring, postgres init
+infra/        Production compose file, nginx, monitoring, postgres init
 ```
 
-`infra/docker-compose.prod.yml` is a production template (nginx/TLS/monitoring); it needs real secrets and a domain
-and is not required for local use or the project demo.
+Going live: [deployment guide](docs/production/VEDAMIND_DEPLOYMENT_GUIDE.md),
+[checklist](docs/production/VEDAMIND_PRODUCTION_CHECKLIST.md) and
+[readiness report](docs/production/VEDAMIND_PRODUCTION_READINESS_REPORT.md).

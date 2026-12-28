@@ -1,0 +1,16 @@
+{
+  "corpus_id": "sushruta_bhishagratna",
+  "title": "Sushruta Samhita, translated by K. L. Bhishagratna",
+  "source_type": "CLASSICAL",
+  "evidence_level": "classical",
+  "original_language": "Sanskrit",
+  "translation_language": "English",
+  "author": "Sushruta (traditional attribution)",
+  "translator": "Kaviraj Kunja Lal Bhishagratna",
+  "edition": "First edition, three volumes, Calcutta 1907-1916",
+  "publication_year": 1907,
+  "source_url": "https://archive.org/details/b24758619_0001",
+  "license": "Public domain",
+  "corpus_status": "READY",
+  "description": "Chapters on principles, anatomy, causes and signs of disease, poisons, eye, ear, nose and head, children, mental illness and prevention. Recipes, doses and operations are left out. Text recognised from scans, so single words can be wrong."
+}

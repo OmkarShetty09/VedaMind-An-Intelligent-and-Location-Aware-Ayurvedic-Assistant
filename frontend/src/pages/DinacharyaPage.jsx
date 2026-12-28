@@ -63,7 +63,7 @@ export function DinacharyaPage() {
           />
         </div>
       )}
-      {!coords && !weather && permission === "unknown" && (
+      {!coords && !weather && (permission === "unknown" || permission === "off") && (
         <div className="card flex items-center gap-3 px-5 py-4">
           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand">
             <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">

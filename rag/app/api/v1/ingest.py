@@ -1,7 +1,8 @@
 
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, HTTPException, Request
 
 from app.config import get_settings
+from app.ingestion.embeddings import EmbeddingUnavailable
 from app.ingestion.indexer import run_ingestion, corpus_status
 
 router = APIRouter()
@@ -16,7 +17,10 @@ def ingest(request: Request):
     chunks = get_settings().data_dir / "processed" / "chunks"
     manifest_path = get_settings().data_dir / "processed" / "index_manifest.json"
     corpus_id = request.query_params.get("corpus")
-    count = run_ingestion(raw, chunks, manifest_path, corpus_id=corpus_id)
+    try:
+        count = run_ingestion(raw, chunks, manifest_path, corpus_id=corpus_id)
+    except (RuntimeError, EmbeddingUnavailable) as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
     return {"status": "ok", "chunks": count, "corpus": corpus_id}
 
 

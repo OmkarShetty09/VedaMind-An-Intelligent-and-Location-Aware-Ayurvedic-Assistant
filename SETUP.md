@@ -29,7 +29,7 @@ Install these three programs (all free). If you already have them, check the ver
 | Software | Version | Download | Important |
 |---|---|---|---|
 | **Python** | 3.12, 3.13 or 3.14 | <https://www.python.org/downloads/> | On the first installer screen, **tick "Add python.exe to PATH"** before clicking *Install Now*. |
-| **Node.js** | 20 or newer (choose **LTS**) | <https://nodejs.org/> | Keep the default options. |
+| **Node.js** | 22 or newer (choose **LTS**) | <https://nodejs.org/> | Keep the default options. |
 | **Git** | any | <https://git-scm.com/download/win> | Keep the default options. (Not needed if you download the project as a ZIP.) |
 
 **Check the installs:** open a **new** PowerShell window (Start menu → type `PowerShell` → Enter) and run:
@@ -110,7 +110,7 @@ The black START window says *"Knowledge base is empty"* the first time — that 
 
 ## 5. Build the knowledge base (one time)
 
-The chat answers from classical Ayurvedic texts that must be loaded into the database once.
+The chat answers from Ayurvedic and medical sources that must be loaded into the database once.
 Do this **while the app is running** (after step 4).
 
 1. In File Explorer, open the `VedaMind` folder, click the address bar, type `powershell` and press **Enter**.
@@ -121,8 +121,8 @@ Do this **while the app is running** (after step 4).
    powershell -ExecutionPolicy Bypass -File scripts\windows\ingest.ps1
    ```
 
-3. Wait about **5 minutes**. Messages like *"Gemini rate limited, waiting 10s"* are normal (free tier); it retries
-   automatically. It finishes with a report ending in **Total chunks: 375**.
+3. Wait about **10 to 20 minutes**. Messages like *"Gemini rate limited, waiting 10s"* are normal (free tier); it retries
+   automatically. It finishes with a report ending in **Total chunks: 2624**.
 
 You never need to do this again on this laptop (the data is kept in the `.localdev` folder).
 
@@ -192,7 +192,7 @@ If the project was cloned with Git (step 2, option A):
 | Problem | What to do |
 |---|---|
 | `Python 3.12, 3.13 or 3.14 is required` | Install Python (step 1) with **Add python.exe to PATH** ticked, then open a **new** window and try again. |
-| `Node.js 20 or newer is required` | Install the Node.js **LTS** version (step 1), then try again. |
+| `Node.js 22 or newer is required` | Install the Node.js **LTS** version (step 1), then try again. |
 | `... cannot be loaded because running scripts is disabled` | Use the exact commands shown here (they include `-ExecutionPolicy Bypass`), or use the `.bat` files. |
 | `Port 8000 is already in use` (or 8001 / 5173) | Another program uses that port. Close other projects, or start on other ports: `powershell -ExecutionPolicy Bypass -File scripts\windows\start.ps1 -BackendPort 8010 -RagPort 8011` (then stop with the same options on `stop.ps1`). |
 | `Port 5432 is used by another program` | You have PostgreSQL installed and running. Stop its Windows service (Services app → *postgresql* → Stop), or use it instead: see *"Manual setup (macOS / Linux / your own PostgreSQL)"* in [README.md](README.md) and start with `start.ps1 -SkipInfra`. |

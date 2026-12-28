@@ -26,10 +26,12 @@ def secondary_review(result: GuardrailResult, pair_text: str, context: dict) -> 
     if result.reason_code == "engine_error_fail_closed":
         return result
 
+    # Only what the reviewer needs: not the conversation, dosha or weather.
+    relevant = {k: context[k] for k in ("medications", "mentioned_medications", "conditions", "pregnancy") if context.get(k)}
     template = load_template("guardrail_secondary.j2")
     messages = [
         {"role": "system", "content": "You are a conservative safety reviewer. You never claim anything is safe."},
-        {"role": "user", "content": template.render(pair=pair_text[:500], context=json.dumps(context, ensure_ascii=False)[:800])},
+        {"role": "user", "content": template.render(pair=pair_text[:500], context=json.dumps(relevant, ensure_ascii=False)[:800])},
     ]
     try:
         raw = router.complete(messages, tier="cheap", json_mode=True)

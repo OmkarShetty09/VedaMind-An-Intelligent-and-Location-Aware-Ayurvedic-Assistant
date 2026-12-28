@@ -5,6 +5,9 @@ on:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   backend:
     runs-on: ubuntu-latest
@@ -42,9 +45,19 @@ jobs:
           POSTGRES_PASSWORD: vedamind
           POSTGRES_HOST: localhost
           POSTGRES_PORT: "5432"
+      - run: pip install pip-audit && pip-audit -r requirements/prod.txt
 
   rag:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_DB: rag_store_test
+          POSTGRES_USER: vedamind
+          POSTGRES_PASSWORD: vedamind
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U vedamind" --health-interval 5s --health-retries 10
     defaults:
       run:
         working-directory: rag
@@ -58,6 +71,8 @@ jobs:
       - run: pytest
         env:
           RAG_ADMIN_TOKEN: ci-only-rag-token
+          RAG_TEST_DATABASE_URL: postgresql://vedamind:vedamind@localhost:5432/rag_store_test
+      - run: pip install pip-audit && pip-audit -r requirements/prod.txt
 
   frontend:
     runs-on: ubuntu-latest
@@ -68,10 +83,68 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
           cache: npm
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci
       - run: npm run lint
       - run: npm test
       - run: npm run build
+      - run: npm audit --audit-level=high
+
+  infrastructure:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: vedamind
+          POSTGRES_PASSWORD: vedamind
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U vedamind" --health-interval 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: shellcheck -x -P infra/scripts infra/scripts/*.sh
+      - run: infra/scripts/check-nginx.sh
+      - name: Compose files
+        run: |
+          cp .env.example .env && docker compose config --quiet
+          ENV_FILE=/tmp/prod.env infra/scripts/generate-secrets.sh
+          sed -i 's/^DOMAIN=.*/DOMAIN=example.test/; s/^GEMINI_API_KEY=.*/GEMINI_API_KEY=ci/' /tmp/prod.env
+          docker compose --env-file /tmp/prod.env -f infra/docker-compose.prod.yml --profile monitoring config --quiet
+      - name: Alert rules
+        run: docker run --rm --entrypoint promtool -v "$PWD/infra/monitoring:/m:ro" prom/prometheus:v2.55.1 check rules /m/alerts.yml
+      - name: Backup and restore
+        # In the production database image, so that the tools have the version of the server.
+        run: >
+          docker run --rm --network host -v "$PWD:/repo:ro" -e PGHOST=localhost -e PGUSER=vedamind -e PGPASSWORD=vedamind
+          pgvector/pgvector:pg16 /repo/infra/scripts/test-backup.sh
+
+  # Builds the production images and starts all of them on the runner. Nothing is published or deployed.
+  production-stack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      ENV_FILE: /tmp/prod.env
+      CERTS_DIR: /tmp/certs
+    steps:
+      - uses: actions/checkout@v4
+      - name: Settings and a throwaway certificate
+        run: |
+          infra/scripts/generate-secrets.sh
+          sed -i 's/^DOMAIN=.*/DOMAIN=example.test/; s/^GEMINI_API_KEY=.*/GEMINI_API_KEY=ci/' "$ENV_FILE"
+          mkdir -p "$CERTS_DIR"
+          openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj "/CN=example.test" \
+            -keyout "$CERTS_DIR/privkey.pem" -out "$CERTS_DIR/fullchain.pem"
+      - name: Build and start
+        run: docker compose --env-file "$ENV_FILE" -f infra/docker-compose.prod.yml up -d --build --wait --wait-timeout 240
+      - name: Website, API, background worker and sources
+        run: |
+          site() { curl -sS --insecure --resolve example.test:443:127.0.0.1 "$@"; }
+          site --fail https://example.test/ | grep -q '<div id="root">'
+          test "$(site -o /dev/null -w '%{http_code}' https://example.test/api/v1/users/me)" = 401
+          docker compose --env-file "$ENV_FILE" -f infra/docker-compose.prod.yml exec -T celery-worker celery -A config inspect ping
+          docker compose --env-file "$ENV_FILE" -f infra/docker-compose.prod.yml exec -T rag python -m app.ingestion validate
+      - name: Logs
+        if: failure()
+        run: docker compose --env-file "$ENV_FILE" -f infra/docker-compose.prod.yml logs --tail 60

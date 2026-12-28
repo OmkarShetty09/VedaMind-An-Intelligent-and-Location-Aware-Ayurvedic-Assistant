@@ -43,3 +43,11 @@ Thumbs.db
 *.tar
 # Local Windows dev infra (scripts/windows/infra.ps1)
 .localdev/
+
+# Server: backups hold personal data, certificates and the alert address are secrets
+infra/backups/
+infra/nginx/certs/
+infra/monitoring/alert_webhook_url
+
+# Embeddings kept between ingestion runs
+data/processed/embeddings.sqlite3*

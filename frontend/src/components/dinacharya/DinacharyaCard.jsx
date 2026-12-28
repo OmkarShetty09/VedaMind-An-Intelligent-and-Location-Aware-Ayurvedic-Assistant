@@ -18,6 +18,11 @@ export function DinacharyaCard({ routine, weather, weatherLoading, onRefreshWeat
     <div className="space-y-4">
       {routine && <DoshaPersonalizationBanner personalization={routine.personalization} />}
       {weather && <WeatherContextBanner weather={weather} refreshing={weatherLoading} onRefresh={onRefreshWeather} />}
+      {routine?.inputs_snapshot?.approximate_location && (
+        <p className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-2.5 text-xs text-amber-700">
+          These times assume a typical sunrise and sunset. Set your location to fit them to where you are.
+        </p>
+      )}
       {routine && (
         <div className="flex justify-end">
           <button

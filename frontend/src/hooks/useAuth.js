@@ -3,6 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 
 import { clearError, fetchMe, login, logout, register, syncTimezone, updateConsent } from "../store/authSlice.js";
 import { getAccessToken } from "../api/client.js";
+import { abortStream } from "./useSSE.js";
 
 export function useAuth() {
   const dispatch = useDispatch();
@@ -25,7 +26,10 @@ export function useAuth() {
 
   const signIn = useCallback((payload) => dispatch(login(payload)), [dispatch]);
   const signUp = useCallback((payload) => dispatch(register(payload)), [dispatch]);
-  const signOut = useCallback(() => dispatch(logout()), [dispatch]);
+  const signOut = useCallback(() => {
+    abortStream();
+    return dispatch(logout());
+  }, [dispatch]);
   const acceptConsent = useCallback(() => dispatch(updateConsent(true)), [dispatch]);
   const dismissError = useCallback(() => dispatch(clearError()), [dispatch]);
 

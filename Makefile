@@ -54,8 +54,9 @@ format:
 
 # ---- evals ----
 eval:
-	docker compose exec rag python -m app.evaluation.scripts.eval_retrieval
-	docker compose exec rag python -m app.evaluation.scripts.eval_guardrails
+	docker compose exec rag python -m app.evaluation.retrieval
+	docker compose exec rag python -m app.evaluation.coverage
+	docker compose exec rag python -m app.evaluation.end_to_end --url http://backend:8000
 
 # ---- build / lifecycle ----
 build:
@@ -74,8 +75,9 @@ logs:
 backup:
 	bash infra/scripts/backup.sh
 
+# rehearsal only; see infra/scripts/restore.sh for a real restore
 restore:
-	bash infra/scripts/restore.sh
+	bash infra/scripts/restore.sh --check
 
 deploy:
 	bash infra/scripts/deploy.sh

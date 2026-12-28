@@ -46,7 +46,9 @@ def cmd_validate(args):
     for s in sources:
         if s["status"] == "NOT_AVAILABLE":
             continue
-        if not s["rights_ok"]:
+        if not s["rights_ok"] and "is quarantined" in s["rights_msg"]:
+            print(f"Left out on purpose: {s['rights_msg']}")  # a decision, not a mistake
+        elif not s["rights_ok"]:
             issues.append(f"  {s['name']}: {s['rights_msg']}")
         if not s["metadata_ok"]:
             issues.append(f"  {s['name']}: {s['metadata_msg']}")
@@ -69,7 +71,7 @@ def cmd_ingest(args):
     try:
         count = run_ingestion(
             raw_dir, chunks_dir, manifest_path,
-            corpus_id=args.corpus,
+            corpus_id=args.corpus, allow_shrink=args.allow_shrink,
         )
         print(f"\nIngestion complete: {count} chunks upserted.")
     except (RuntimeError, EmbeddingUnavailable) as e:
@@ -121,6 +123,7 @@ def main():
 
     ingest_p = sub.add_parser("ingest", help="Ingest corpus into pgvector")
     ingest_p.add_argument("--corpus", help="Only ingest this corpus ID")
+    ingest_p.add_argument("--allow-shrink", action="store_true", help="Allow removing over half of the stored passages")
 
     args = parser.parse_args()
     if args.command == "status":

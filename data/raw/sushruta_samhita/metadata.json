@@ -1,6 +1,6 @@
 {
   "corpus_id": "sushruta_samhita",
-  "title": "Sushruta Samhita",
+  "title": "Summary based on Sushruta Samhita",
   "source_type": "CLASSICAL",
   "original_language": "Sanskrit",
   "translation_language": "English",
@@ -12,5 +12,6 @@
   "source_url": null,
   "provenance": "Adapted from classical text sections on surgery, anatomy, and therapeutic procedures.",
   "description": "Foundational Ayurvedic text on surgery (Shalya Tantra), anatomy, therapeutic procedures, and ENT treatments. Covers surgical instruments, Kshara Sutra, rhinoplasty, and Marma theory.",
-  "corpus_status": "READY"
+  "corpus_status": "READY",
+  "evidence_level": "unreferenced summary"
 }

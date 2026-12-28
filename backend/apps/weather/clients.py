@@ -9,17 +9,24 @@ _WMO_DESCRIPTIONS = {
     45: "fog",
     48: "depositing rime fog",
     51: "light drizzle",
+    56: "light freezing drizzle",
+    57: "dense freezing drizzle",
     53: "moderate drizzle",
     55: "dense drizzle",
     61: "slight rain",
     63: "moderate rain",
     65: "heavy rain",
+    66: "light freezing rain",
+    67: "heavy freezing rain",
     71: "slight snow",
     73: "moderate snow",
     75: "heavy snow",
+    77: "snow grains",
     80: "slight rain showers",
     81: "moderate rain showers",
     82: "violent rain showers",
+    85: "slight snow showers",
+    86: "heavy snow showers",
     95: "thunderstorm",
     96: "thunderstorm with slight hail",
     99: "thunderstorm with heavy hail",
@@ -70,10 +77,11 @@ def _normalize(data: dict) -> dict:
     Expected:   current.temp, current.humidity, current.weather[0].description
     """
     raw = data["current"]
-    code = raw.get("weather_code", 0)
-    description = _WMO_DESCRIPTIONS.get(code, f"weather code {code}")
+    # A missing or unknown code stays blank: 0 would claim a clear sky nobody measured.
+    description = _WMO_DESCRIPTIONS.get(raw.get("weather_code"), "")
 
     return {
+        "timezone": data.get("timezone") or "",
         "current": {
             "temp": raw.get("temperature_2m"),
             "humidity": raw.get("relative_humidity_2m"),
@@ -136,6 +144,7 @@ def search_places(query: str, limit: int = 5) -> list[dict]:
                 "label": ", ".join(part for part in (item.get("name"), item.get("admin1")) if part),
                 "lat": item["latitude"],
                 "lon": item["longitude"],
+                "timezone": item.get("timezone") or "",
             }
         )
     return places

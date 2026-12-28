@@ -1,6 +1,6 @@
 {
   "corpus_id": "ashtanga_hridaya",
-  "title": "Ashtanga Hridaya",
+  "title": "Summary based on Ashtanga Hridaya",
   "source_type": "CLASSICAL",
   "original_language": "Sanskrit",
   "translation_language": "English",
@@ -12,5 +12,6 @@
   "source_url": null,
   "provenance": "Adapted from classical text sections on fever treatment, disease classification, and formulations.",
   "description": "Comprehensive Ayurvedic text covering Jwara (fever) treatment, Vata/Pitta/Kapha disorders, Prameha (diabetes) management, and classical formulations including Tribhuvankirti Rasa and Amritarishta.",
-  "corpus_status": "READY"
+  "corpus_status": "READY",
+  "evidence_level": "unreferenced summary"
 }

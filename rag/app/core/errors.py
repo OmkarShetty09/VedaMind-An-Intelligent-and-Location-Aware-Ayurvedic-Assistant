@@ -19,11 +19,17 @@ class GenerationError(PipelineError):
     code = "generation_failed"
 
 
+class BudgetExceeded(PipelineError):
+    code = "budget_exceeded"
+
+
 class ProviderError(GenerationError):
-    def __init__(self, message: str, provider: str, *, recoverable: bool = True):
+    def __init__(self, message: str, provider: str, *, recoverable: bool = True, status: int | None = None):
         super().__init__(f"[{provider}] {message}", recoverable=recoverable)
         self.provider = provider
+        self.status = status
 
-
-def to_event(exc: PipelineError) -> dict:
-    return {"type": "error", "code": exc.code, "message": exc.message}
+    @property
+    def worth_retrying(self) -> bool:
+        """Overload and brief outages pass; a wrong key, an unknown model or a used-up quota does not."""
+        return self.status in (500, 502, 503, 504)

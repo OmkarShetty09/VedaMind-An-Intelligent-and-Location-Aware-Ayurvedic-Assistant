@@ -24,8 +24,11 @@ def verify_source(source_dir: Path) -> tuple[bool, str]:
     except json.JSONDecodeError:
         return False, f"{manifest.name} is invalid JSON for {source_dir.name}"
 
-    # Extended format: check verification_status
     verification = data.get("verification_status", "").upper()
+    if verification == "QUARANTINED":
+        return False, f"{source_dir.name} is quarantined: {data.get('quarantine_reason', 'no reason given')}"
+
+    # Extended format: check verification_status
     if verification in ALLOWED_EXTENDED_STATUSES:
         return True, "ok"
 

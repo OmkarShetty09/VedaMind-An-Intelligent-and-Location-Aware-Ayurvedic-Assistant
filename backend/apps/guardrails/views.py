@@ -1,10 +1,9 @@
 import logging
 
-from django.conf import settings
 from rest_framework import generics, permissions
 from rest_framework.views import APIView
 
-from apps.core.throttling import GuardrailRateThrottle
+from apps.core.throttling import GuardrailRateThrottle, is_rag_service
 
 from .alias_graph import get_default_graph
 from .cautions import herbs_mentioned
@@ -36,7 +35,7 @@ class RAGOrAuthenticated(permissions.BasePermission):
         user = getattr(request, "user", None)
         if user is not None and getattr(user, "is_authenticated", False):
             return True
-        return request.headers.get("X-RAG-Admin-Token") == settings.RAG_ADMIN_TOKEN
+        return is_rag_service(request)
 
 
 class InteractionCheckView(APIView):
@@ -83,9 +82,10 @@ class InteractionCheckView(APIView):
         if data.get("conversation_id") or data.get("message_id"):
             from apps.conversations.models import Conversation, Message
 
-            request.conversation = Conversation.objects.filter(
-                id=data.get("conversation_id")
-            ).first()
+            conversations = Conversation.objects.all()
+            if request.user is not None:  # a user may only file a check under their own conversation
+                conversations = conversations.filter(user=request.user)
+            request.conversation = conversations.filter(id=data.get("conversation_id")).first()
             request.message = Message.objects.filter(
                 id=data.get("message_id"), conversation=request.conversation
             ).first() if request.conversation else None
@@ -120,10 +120,9 @@ class KnownInteractionsView(generics.ListAPIView):
     permission_classes = [permissions.IsAuthenticated]
 
     def get_queryset(self):
-        from .alias_graph import normalize
-
-        key = normalize(self.kwargs["herb"])
-        return InteractionRule.objects.filter(active=True, herb_a__iexact=key)
+        entity = get_default_graph().resolve(self.kwargs["herb"])  # "haldi" must find the turmeric rules
+        herb = entity.canonical if entity else self.kwargs["herb"]
+        return InteractionRule.objects.filter(active=True, herb_a__iexact=herb)
 
 
 def _declared_medications(request, raw_context: dict) -> list[str]:

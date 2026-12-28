@@ -52,11 +52,10 @@ def chunk_document(doc: dict, *, chunk_size: int = 500, overlap: int = 100) -> l
     chunks: list[dict] = []
     group: list[str] = []
     group_tokens = 0
-    verse_no = 0
     chunk_index = 0
 
     def emit(blocks_to_group: list[str], kind: str):
-        nonlocal verse_no, chunk_index
+        nonlocal chunk_index
         text = "\n".join(blocks_to_group)
         chunk_id = f"{doc['id']}:c{chunk_index}"
         chunks.append(
@@ -66,15 +65,14 @@ def chunk_document(doc: dict, *, chunk_size: int = 500, overlap: int = 100) -> l
                 "metadata": {
                     "source": doc["source"],
                     "chapter": doc.get("chapter", ""),
-                    "verse": _verse_label(doc, verse_no),
-                    "evidence_level": doc.get("evidence_level", "classical"),
+                    "verse": doc.get("verse_range_hint", ""),
+                    "evidence_level": doc.get("evidence_level", "unverified"),
                     "corpus_id": doc.get("corpus_id", doc["source"]),
                     "source_type": doc.get("source_type", "GENERAL"),
                     "chunk_index": chunk_index,
                 },
             }
         )
-        verse_no += 1
         chunk_index += 1
 
     for block in blocks:
@@ -103,7 +101,7 @@ def chunk_document(doc: dict, *, chunk_size: int = 500, overlap: int = 100) -> l
                             "source": doc["source"],
                             "chapter": doc.get("chapter", ""),
                             "verse": doc.get("verse_range_hint", ""),
-                            "evidence_level": doc.get("evidence_level", "classical"),
+                            "evidence_level": doc.get("evidence_level", "unverified"),
                             "corpus_id": doc.get("corpus_id", doc["source"]),
                             "source_type": doc.get("source_type", "GENERAL"),
                             "chunk_index": chunk_index,
@@ -116,7 +114,23 @@ def chunk_document(doc: dict, *, chunk_size: int = 500, overlap: int = 100) -> l
     return chunks
 
 
-def _verse_label(doc: dict, verse_no: int) -> str:
-    if doc.get("verse_range_hint"):
-        return doc["verse_range_hint"]
-    return f"vv. {verse_no + 1}"
+_LINK_LINE = re.compile(r"^\s*(?:\d+[.)]\s*)?\[.*https?://\S+\s*$")
+_MIN_WORDS = 8
+
+
+def clean_chunks(chunks: list[dict]) -> tuple[list[dict], int]:
+    """Drop chunks that cannot support an answer and exact repeats. Returns (kept, number dropped).
+
+    Wiki pages leave behind separators, bare reference links and boilerplate shared by many pages. Each one
+    that is retrieved takes the place of a real passage and gives the user a source with nothing in it.
+    """
+    kept, seen = [], set()
+    for chunk in chunks:
+        body = "\n".join(line for line in chunk["content"].splitlines() if not _LINK_LINE.match(line))
+        words = re.findall(r"[^\W\d_]{2,}", body)
+        fingerprint = " ".join(words).lower()
+        if len(words) < _MIN_WORDS or fingerprint in seen:
+            continue
+        seen.add(fingerprint)
+        kept.append(chunk)
+    return kept, len(chunks) - len(kept)

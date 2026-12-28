@@ -11,7 +11,7 @@ def context_flags(raw: dict) -> dict:
     flags = {k: bool(v) for k, v in raw_flags.items()}
     flags["pregnancy"] |= any("pregnan" in c or "breastfe" in c for c in conditions)
     flags["pediatric"] |= any("child" in c or "pediatric" in c for c in conditions)
-    flags["renal"] |= any("kidney" in c or "renal" in c or "ckd" in c for c in conditions)
+    flags["renal"] |= any("kidney" in c or "renal" in c or "ckd" in c or "dialysis" in c for c in conditions)
     flags["diabetes"] = bool({"diabetes", "type 2 diabetes", "type 1 diabetes"} & conditions) or any(
         "diabet" in c for c in conditions
     )

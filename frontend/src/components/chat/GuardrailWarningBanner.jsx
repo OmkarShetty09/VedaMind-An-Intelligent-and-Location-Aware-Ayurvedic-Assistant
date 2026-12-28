@@ -5,6 +5,13 @@ const config = {
   pass: { tone: "border-green-200 bg-green-50 text-green-800", icon: "✓" },
 };
 
+// These replies already say what to do, so the banner only names the subject.
+const urgent = {
+  emergency: "This may be an emergency. Please get medical help now.",
+  self_harm: "You don't have to face this alone. Please reach out for help now.",
+  medication_change: "Please don't stop or change a prescribed medicine without your doctor.",
+};
+
 const messages = {
   block: "This request was not answered for your safety. Please consult a qualified practitioner.",
   needs_review: "We could not safely verify this. Please consult a qualified practitioner.",
@@ -24,6 +31,9 @@ const reasonText = {
   ruleset_not_loaded: "The safety rules are not loaded on this server, so we didn't answer.",
   jailbreak_attempt: "This request looks like an attempt to bypass the safety checks.",
   secondary_escalation: "A safety concern was flagged by our secondary review.",
+  condition_contraindicated: "This herb is not advised with a condition you mentioned.",
+  low_relevance: "Nothing in our sources answers this question.",
+  llm_unavailable: "The AI service isn't responding, so only the passages we found are shown.",
   herb_drug_interaction: "A potential herb-drug interaction was detected.",
 };
 
@@ -34,10 +44,10 @@ export function GuardrailWarningBanner({ decision }) {
   const matches = (decision.matches || []).filter((m) => m.pair || m.recommendation);
 
   return (
-    <div className={`mb-3 flex items-start gap-3 rounded-xl border px-4 py-3 text-sm ${tone}`}>
-      <span className="mt-0.5 text-base">{icon}</span>
+    <div role="alert" className={`mb-3 flex items-start gap-3 rounded-xl border px-4 py-3 text-sm ${tone}`}>
+      <span className="mt-0.5 text-base" aria-hidden="true">{icon}</span>
       <div className="flex-1">
-        <p className="font-medium">{messages[decision.decision] || "Safety notice."}</p>
+        <p className="font-medium">{urgent[decision.reason_code] || messages[decision.decision] || "Safety notice."}</p>
         {reason && <p className="mt-1 text-xs opacity-90">{reason}</p>}
         {matches.length > 0 && (
           <ul className="mt-1.5 space-y-1 text-xs opacity-90">
@@ -50,7 +60,9 @@ export function GuardrailWarningBanner({ decision }) {
           </ul>
         )}
         {decision.message && <p className="mt-1 text-xs opacity-90">{decision.message}</p>}
-        {decision.reason_code && !reason && <p className="mt-0.5 text-xs opacity-80">Code: {decision.reason_code}</p>}
+        {decision.reason_code && !reason && !urgent[decision.reason_code] && (
+          <p className="mt-0.5 text-xs opacity-80">Code: {decision.reason_code}</p>
+        )}
       </div>
     </div>
   );

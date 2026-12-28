@@ -10,7 +10,7 @@
   --danger: #9b1c1c;
   --text: #2b2a26;
   --text-muted: #6b6a63;
-  --text-faint: #9a9890;
+  --text-faint: #706e67;
   --surface: #fffdf8;
   --surface-warm: #f7f4ec;
   --line: #e4dfd2;
@@ -22,7 +22,7 @@
 .dark {
   --text: #e8e6e1;
   --text-muted: #a0a09a;
-  --text-faint: #707068;
+  --text-faint: #93938b;
   --surface: #1a1a18;
   --surface-warm: #141412;
   --line: #2e2e2a;
@@ -47,4 +47,77 @@
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--text-muted);
+}
+
+/* The palette's fixed light shades, for the dark theme: typed text was near white on white. */
+.dark .bg-white,
+.dark .bg-white\/70,
+.dark .bg-white\/80 {
+  background-color: #232320;
+}
+
+.dark .bg-brand-50,
+.dark .bg-brand-50\/50,
+.dark .bg-brand-100,
+.dark .hover\:bg-brand-50\/50:hover {
+  background-color: var(--brand-light);
+}
+
+.dark .text-brand,
+.dark .text-brand-700,
+.dark .text-brand-800 {
+  color: #8ab17c;
+}
+
+/* Notices: dark tint with light text. Matching on the class prefix covers the /70 and /80 variants. */
+.dark :is([class*="bg-amber-50"], [class*="bg-amber-100"]):not([class*="bg-amber-500"]) {
+  background-color: #2b2414;
+}
+
+.dark :is([class*="bg-red-50"], [class*="bg-red-100"]):not([class*="bg-red-500"]) {
+  background-color: #341a1a;
+}
+
+.dark :is([class*="bg-green-50"], [class*="bg-green-100"], [class*="bg-emerald-100"]) {
+  background-color: #1a2c1c;
+}
+
+.dark .bg-gray-100 {
+  background-color: #2a2a27;
+}
+
+.dark .bg-blue-100 {
+  background-color: #1a2634;
+}
+
+.dark :is(.text-amber-600, .text-amber-700, .text-amber-800, .text-yellow-600, .text-orange-500, .text-caution) {
+  color: #f0b95a;
+}
+
+.dark :is(.text-red-600, .text-red-700, .text-red-800, .text-danger) {
+  color: #f5a3a3;
+}
+
+.dark :is(.text-green-600, .text-green-800, .text-emerald-600, .text-emerald-700, .text-teal-700) {
+  color: #86cfa0;
+}
+
+.dark :is(.text-gray-600, .text-gray-700) {
+  color: var(--text-muted);
+}
+
+.dark .text-blue-800 {
+  color: #9cc4f0;
+}
+
+.dark :is([class*="border-amber-200"]) {
+  border-color: #5a4a22;
+}
+
+.dark :is(.border-red-200, .border-red-300) {
+  border-color: #6b2f2f;
+}
+
+.dark :is(.border-green-200) {
+  border-color: #2f5a38;
 }

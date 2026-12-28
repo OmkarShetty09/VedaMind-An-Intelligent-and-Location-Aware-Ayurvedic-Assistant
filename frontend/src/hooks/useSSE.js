@@ -1,21 +1,26 @@
-import { useCallback, useRef, useState } from "react";
+import { useCallback } from "react";
 
 import { openSSE } from "../utils/sse.js";
 
+// One answer at a time for the whole app, so a page that did not start the stream can still end it.
+let current = null;
+
+/** Ends the running answer, if any. None of its handlers are called afterwards. */
+export function abortStream() {
+  current?.abort();
+  current = null;
+}
+
 /**
- * Returns { connect, abort, streaming }. connect(url, body, handlers).
+ * Returns { connect }. connect(url, body, handlers).
  * handlers: { onToken, onGuardrail, onCitation, onContextChip, onLowConfidence,
  *             onClarifyingQuestion, onDone, onError, onRetry }
  */
 export function useSSE() {
-  const [streaming, setStreaming] = useState(false);
-  const controllerRef = useRef(null);
-
   const connect = useCallback(async (url, body, handlers) => {
-    controllerRef.current?.abort();
+    abortStream();
     const controller = new AbortController();
-    controllerRef.current = controller;
-    setStreaming(true);
+    current = controller;
     let finished = false;
     try {
       await openSSE(url, {
@@ -23,6 +28,7 @@ export function useSSE() {
         signal: controller.signal,
         onRetry: handlers.onRetry,
         onEvent: ({ event, data }) => {
+          if (controller.signal.aborted) return;
           switch (event) {
             case "token":
               handlers.onToken?.(data.delta);
@@ -63,18 +69,11 @@ export function useSSE() {
         handlers.onError?.({ message: "The answer stream ended unexpectedly. Please try again." });
       }
     } catch (err) {
-      if (err.name !== "AbortError") {
-        handlers.onError?.({ message: "Could not reach the server. Is the backend running?" });
+      if (err.name !== "AbortError" && !controller.signal.aborted) {
+        handlers.onError?.({ message: "The connection was lost. Please check your internet and try again." });
       }
-    } finally {
-      if (controllerRef.current === controller) setStreaming(false);
     }
   }, []);
 
-  const abort = useCallback(() => {
-    controllerRef.current?.abort();
-    setStreaming(false);
-  }, []);
-
-  return { connect, abort, streaming };
+  return { connect };
 }

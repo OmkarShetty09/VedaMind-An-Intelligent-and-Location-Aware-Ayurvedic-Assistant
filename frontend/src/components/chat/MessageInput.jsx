@@ -2,7 +2,7 @@ import { useState } from "react";
 
 import { Spinner } from "../common/Button.jsx";
 
-export function MessageInput({ onSend, disabled, placeholder = "Ask about herbs, daily routines, seasons..." }) {
+export function MessageInput({ onSend, onStop, disabled, placeholder = "Ask about herbs, daily routines, seasons..." }) {
   const [text, setText] = useState("");
 
   const submit = (e) => {
@@ -26,8 +26,21 @@ export function MessageInput({ onSend, disabled, placeholder = "Ask about herbs,
         rows={2}
         disabled={disabled}
         placeholder={placeholder}
+        aria-label="Your question"
+        maxLength={4000}
         className="flex-1 resize-none rounded-xl border border-line bg-white px-4 py-3 text-sm leading-relaxed outline-none transition-all duration-150 placeholder:text-text-faint focus:border-brand focus:ring-2 focus:ring-brand/10 disabled:opacity-50"
       />
+      {onStop ? (
+        <button
+          type="button"
+          onClick={onStop}
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-line bg-white text-text shadow-sm transition-all duration-150 hover:bg-brand-50"
+          aria-label="Stop answering"
+          title="Stop answering"
+        >
+          <span className="h-3 w-3 rounded-sm bg-current" />
+        </button>
+      ) : (
       <button
         type="submit"
         disabled={!text.trim() || disabled}
@@ -42,6 +55,7 @@ export function MessageInput({ onSend, disabled, placeholder = "Ask about herbs,
           </svg>
         )}
       </button>
+      )}
     </form>
   );
 }

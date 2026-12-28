@@ -47,7 +47,7 @@ export function DoshaAssessmentPage() {
           </div>
           <div className="space-y-3 text-sm leading-relaxed text-text-muted">
             <p>
-              VedaMind provides educational wellness guidance based on classical Ayurvedic texts. It is <strong>not</strong>{" "}
+              VedaMind provides educational wellness guidance based on Ayurvedic texts and published articles. It is <strong>not</strong>{" "}
               a medical device and does not provide diagnosis, treatment, or medical advice.
             </p>
             <p>
@@ -167,8 +167,8 @@ export function DoshaAssessmentPage() {
       </div>
 
       <fieldset className="card p-6">
-        <legend className="text-base font-semibold text-text">{current.prompt}</legend>
-        <div className="mt-5 space-y-3">
+        <legend className="float-left w-full text-base font-semibold text-text">{current.prompt}</legend>
+        <div className="clear-both space-y-3 pt-5">
           {current.options.map((opt, idx) => (
             <button
               key={idx}

@@ -5,7 +5,7 @@ import { Link } from "react-router-dom";
 import request from "../../api/client.js";
 import { endpoints } from "../../api/endpoints.js";
 import { useChat } from "../../hooks/useChat.js";
-import { deleteSession, listSessions, loadSession } from "../../store/chatSlice.js";
+import { deleteSession, listSessions } from "../../store/chatSlice.js";
 import { DisclaimerInline } from "./DisclaimerInline.jsx";
 import { GuardrailWarningBanner } from "./GuardrailWarningBanner.jsx";
 import { MessageBubble } from "./MessageBubble.jsx";
@@ -13,7 +13,7 @@ import { MessageInput } from "./MessageInput.jsx";
 import { RetrievalProgress } from "./RetrievalProgress.jsx";
 
 
-function SessionHistory({ onClose }) {
+function SessionHistory({ onOpen }) {
   const dispatch = useDispatch();
   const { sessions, activeSessionId } = useSelector((s) => s.chat);
 
@@ -30,8 +30,7 @@ function SessionHistory({ onClose }) {
         <li key={s.id} className="flex items-center gap-2 px-4 py-2">
           <button
             onClick={() => {
-              dispatch(loadSession(s.id));
-              onClose();
+              onOpen(s.id);
             }}
             className={`flex-1 truncate text-left text-sm hover:text-brand ${
               s.id === activeSessionId ? "font-semibold text-brand" : "text-text"
@@ -57,7 +56,7 @@ function SessionHistory({ onClose }) {
 }
 
 export function ChatWindow() {
-  const { messages, streaming, error, retryState, send, newChat } = useChat();
+  const { messages, streaming, error, retryState, send, stop, openSession, newChat } = useChat();
   const bottomRef = useRef(null);
   const [showHistory, setShowHistory] = useState(false);
   // Starter questions are managed in the admin (ChatSuggestion).
@@ -82,6 +81,7 @@ export function ChatWindow() {
       <div className="flex items-center justify-end gap-2 border-b border-line px-4 py-2">
         <button
           onClick={() => setShowHistory((v) => !v)}
+          aria-expanded={showHistory}
           className="rounded-lg px-3 py-1 text-xs font-medium text-text-muted transition-colors hover:bg-brand-50 hover:text-brand"
         >
           {showHistory ? "Hide history" : "History"}
@@ -91,19 +91,27 @@ export function ChatWindow() {
             newChat();
             setShowHistory(false);
           }}
-          disabled={streaming}
-          className="rounded-lg px-3 py-1 text-xs font-medium text-text-muted transition-colors hover:bg-brand-50 hover:text-brand disabled:opacity-50"
+          className="rounded-lg px-3 py-1 text-xs font-medium text-text-muted transition-colors hover:bg-brand-50 hover:text-brand"
         >
           New chat
         </button>
       </div>
       {showHistory && (
         <div className="border-b border-line bg-surface-warm">
-          <SessionHistory onClose={() => setShowHistory(false)} />
+          <SessionHistory
+            onOpen={(id) => {
+              openSession(id);
+              setShowHistory(false);
+            }}
+          />
         </div>
       )}
 
-      <div className="flex-1 overflow-y-auto">
+      {/* Screen readers hear a finished answer once, not every piece of it as it arrives. */}
+      <p className="sr-only" role="status">
+        {streaming ? "VedaMind is answering." : lastMessage?.role === "assistant" ? "Answer ready." : ""}
+      </p>
+      <div className="flex-1 overflow-y-auto" tabIndex={0} role="region" aria-label="Conversation">
         {messages.length === 0 && !streaming && (
           <div className="flex h-full flex-col items-center justify-center px-6 py-12 text-center">
             <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-50 text-2xl">
@@ -137,7 +145,7 @@ export function ChatWindow() {
             ))}
             {streaming && <RetrievalProgress streaming={streaming} />}
             {error && (
-              <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+              <div role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
                 {error}
               </div>
             )}
@@ -177,7 +185,7 @@ export function ChatWindow() {
         </div>
       )}
 
-      <MessageInput onSend={send} disabled={streaming || !!retryState} />
+      <MessageInput onSend={send} onStop={streaming ? stop : null} disabled={streaming || !!retryState} />
 
       <div className="border-t border-line px-4 py-2">
         <DisclaimerInline />

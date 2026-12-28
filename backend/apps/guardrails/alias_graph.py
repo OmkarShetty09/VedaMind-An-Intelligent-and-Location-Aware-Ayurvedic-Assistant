@@ -4,6 +4,11 @@ from functools import lru_cache
 
 from .constants import ALIAS_MATCH_THRESHOLD, HERB_MIN_LENGTH
 from .models import HerbAlias
+from .text import normalize
+
+__all__ = ["AliasGraph", "ResolvedEntity", "get_default_graph", "normalize", "reset_graph_cache"]
+
+INDIC_PREFIX_MIN = 4
 
 
 @dataclass
@@ -14,8 +19,14 @@ class ResolvedEntity:
     is_exact: bool
 
 
-def normalize(text: str) -> str:
-    return " ".join("".join(c for c in text.lower() if c.isalnum() or c.isspace()).split())
+def indic_stem_match(key: str, names) -> str | None:
+    """The longest known name that starts `key`, for Hindi and Kannada, where case endings join the word.
+
+    "ಅರಿಶಿನವನ್ನು" (turmeric, as an object) must still be read as "ಅರಿಶಿನ".
+    """
+    if key.isascii():
+        return None
+    return max((n for n in names if len(n) >= INDIC_PREFIX_MIN and key.startswith(n)), key=len, default=None)
 
 
 class AliasGraph:
@@ -51,6 +62,9 @@ class AliasGraph:
             return None
         if key in self._by_alias:
             return self._by_alias[key]
+        stem = indic_stem_match(key, self._by_alias)
+        if stem:
+            return self._by_alias[stem]
         # fuzzy: best difflib match above threshold (handles typos/transliterations)
         best = difflib.get_close_matches(key, self._by_alias.keys(), n=1, cutoff=ALIAS_MATCH_THRESHOLD)
         if best:

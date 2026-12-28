@@ -1,26 +1,87 @@
+# Each alert says what to do first. More in docs/production/VEDAMIND_DEPLOYMENT_GUIDE.md, "When an alert fires".
 groups:
-  - name: vedamind
+  - name: availability
     rules:
-      - alert: BackendDown
-        expr: up{job="backend"} == 0
-        for: 1m
+      - alert: ServiceDown
+        expr: up{job=~"backend|rag"} == 0
+        for: 2m
+        labels: { severity: critical }
         annotations:
-          summary: "Backend is unreachable"
-
-      - alert: RAGDown
-        expr: up{job="rag"} == 0
-        for: 1m
+          summary: "{{ $labels.job }} is not answering"
+          action: "docker compose ps and logs for {{ $labels.job }}; roll back if a release just went out."
+      - alert: DependencyDown
+        expr: vedamind_dependency_up == 0
+        for: 3m
+        labels: { severity: critical }
         annotations:
-          summary: "RAG service is unreachable"
-
-      - alert: GuardrailFailClosedSpike
-        expr: sum(rate(vedamind_guardrail_needs_review_total[5m])) > 10
+          summary: "The backend cannot reach {{ $labels.name }}"
+          action: "Without rag or the database no question is answered. Without redis, limits and caching work per process."
+      - alert: ServerErrors
+        expr: |
+          sum(rate(vedamind_http_requests_total{status=~"5.."}[10m]))
+            / sum(rate(vedamind_http_requests_total[10m])) > 0.02
+          and sum(increase(vedamind_http_requests_total{status=~"5.."}[10m])) > 5
         for: 5m
+        labels: { severity: warning }
         annotations:
-          summary: "High volume of fail-closed guardrail decisions"
+          summary: "More than 2% of requests fail"
+          action: "Backend logs, level ERROR, around the same time."
+      - alert: DatabaseConnectionsHigh
+        expr: sum(pg_stat_activity_count) / max(pg_settings_max_connections) > 0.8
+        for: 5m
+        labels: { severity: warning }
+        annotations:
+          summary: "Over 80% of database connections are in use"
+          action: "Lower WEB_THREADS or raise max_connections."
 
-      - alert: HighTokenUsage
-        expr: sum(vedamind_llm_tokens_total) / 200000 > 0.8
-        for: 10m
+  - name: answers
+    rules:
+      - alert: KnowledgeBaseEmpty
+        expr: vedamind_rag_chunks < 100
+        for: 5m
+        labels: { severity: critical }
         annotations:
-          summary: "Approaching daily LLM token budget"
+          summary: "The knowledge base holds {{ $value }} passages"
+          action: "Index it again with infra/scripts/seed-rag-corpus.sh, or restore a backup."
+      - alert: AiProviderFailing
+        expr: sum by (provider) (increase(vedamind_llm_provider_failures_total[15m])) > 5
+        for: 5m
+        labels: { severity: warning }
+        annotations:
+          summary: "{{ $labels.provider }} keeps failing"
+          action: "Check the provider's status page, the key and the quota. Users still get answers from the next provider."
+      - alert: AnswersUnavailable
+        expr: sum(increase(vedamind_rag_answers_total{outcome=~"llm_unavailable|error"}[15m])) > 3
+        for: 5m
+        labels: { severity: critical }
+        annotations:
+          summary: "Questions are answered with sources only, or not at all"
+          action: "Every AI provider is failing. Check keys and quotas."
+      - alert: SlowAnswers
+        expr: histogram_quantile(0.95, sum by (le) (rate(vedamind_chat_turn_seconds_bucket[15m]))) > 30
+        for: 10m
+        labels: { severity: warning }
+        annotations:
+          summary: "The slowest 5% of answers take over 30 seconds"
+          action: "vedamind_rag_step_seconds shows which step is slow."
+      - alert: TokenBudgetNearlySpent
+        expr: sum(increase(vedamind_llm_tokens_total[24h])) > 160000
+        labels: { severity: warning }
+        annotations:
+          summary: "Over 160,000 of the 200,000 daily tokens are used"
+          action: "Look for unusual traffic, or raise DAILY_TOKEN_BUDGET."
+
+  - name: safety
+    rules:
+      - alert: SafetyCheckFailing
+        expr: sum(increase(vedamind_guardrail_decisions_total{reason=~"engine_error_fail_closed|ruleset_not_loaded"}[10m])) > 0
+        labels: { severity: critical }
+        annotations:
+          summary: "The herb and medicine check cannot run, so questions are refused"
+          action: "Are the interaction rules loaded? Run manage.py seed_demo_data, then read the backend logs."
+      - alert: UnsafeTextRemovedOften
+        expr: sum by (kind) (increase(vedamind_rag_output_edits_total[1h])) > 20
+        labels: { severity: warning }
+        annotations:
+          summary: "The answer filter removed {{ $labels.kind }} {{ $value }} times in an hour"
+          action: "The model ignores the prompt more than usual. Was the model or the prompt changed?"

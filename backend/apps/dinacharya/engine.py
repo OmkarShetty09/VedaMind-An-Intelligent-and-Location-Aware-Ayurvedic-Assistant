@@ -13,7 +13,9 @@ from functools import lru_cache
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from .kala import approx_sunrise, classify
+from django.db import transaction
+
+from .kala import classify, sun_times
 from .ritu import season_for
 
 
@@ -32,7 +34,7 @@ class RoutineContext:
     approximate_location: bool = False
 
 
-ENGINE_VERSION = "3.0.0"
+ENGINE_VERSION = "3.1.0"
 DOSHAS = ("vata", "pitta", "kapha")
 _TEMPLATES_PATH = Path(__file__).resolve().parent / "data" / "routine_templates.json"
 
@@ -82,21 +84,22 @@ def build_routine(
     lat: float | None = None,
     lon: float | None = None,
     northern: bool = True,
+    tz: ZoneInfo | None = None,
+    weather_source: str = "",
     templates: list[dict] | None = None,
 ) -> dict:
     """Compute today's routine for a user. Pure logic + deterministic rules.
 
+    `tz` is the zone of the place the routine is for; it defaults to the user's own.
     `templates` defaults to the active RoutineTemplate rows (tests pass them explicitly).
     """
-    tz = ZoneInfo(user.timezone)
+    tz = tz or ZoneInfo(user.timezone)
     local_now = local_now or datetime.now(tz)
     day = local_now.date()
 
     sunrise = sunset = None
     if lat is not None and lon is not None:
-        offset = local_now.utcoffset().total_seconds() / 3600 if local_now.utcoffset() else 0.0
-        sunrise = approx_sunrise(day, lat, lon, offset)
-        sunset = _approx_sunset(day, lat, lon, offset)
+        sunrise, sunset = sun_times(day, lat, lon, local_now.tzinfo or tz)
 
     current = (weather_payload or {}).get("current") or {}
     temp = current.get("temp")
@@ -115,7 +118,7 @@ def build_routine(
         secondary_dosha=personalization["secondary"],
         sunrise=sunrise,
         sunset=sunset,
-        approximate_location=lat is None,
+        approximate_location=sunrise is None or sunset is None,
     )
 
     templates = templates if templates is not None else load_templates()
@@ -132,11 +135,25 @@ def build_routine(
         "approximate_location": ctx.approximate_location,
         "kala": {"name": ctx.kala_name, "local_time": ctx.local_time},
         "personalization": personalization,
+        "conditions": {
+            "timezone": str(tz),
+            "sunrise": sunrise.strftime("%H:%M") if sunrise else None,
+            "sunset": sunset.strftime("%H:%M") if sunset else None,
+            "place": place_key(lat, lon),
+            "weather_source": weather_source or "unavailable",
+            "temperature_c": temp,
+        },
         "activities": activities,
     }
 
 
-def persist_routine(user, routine: dict) -> None:
+def place_key(lat: float | None, lon: float | None) -> str:
+    """Coarse (~10 km) key that tells whether a saved routine was built for somewhere else."""
+    return "" if lat is None or lon is None else f"{lat:.1f},{lon:.1f}"
+
+
+@transaction.atomic  # two tabs generating at once must not leave the activities doubled
+def persist_routine(user, routine: dict):
     from .models import DinacharyaRecommendation, RoutineActivity
 
     day = date.fromisoformat(routine["date"])
@@ -150,6 +167,7 @@ def persist_routine(user, routine: dict) -> None:
                 "kala": routine["kala"],
                 "approximate_location": routine["approximate_location"],
                 "personalization": routine.get("personalization", {}),
+                "conditions": routine.get("conditions", {}),
             },
         },
     )
@@ -170,15 +188,6 @@ def persist_routine(user, routine: dict) -> None:
             order=item["order"],
         )
     return rec
-
-
-def _approx_sunset(day, lat, lon, offset_hours) -> "time":
-    sr = approx_sunrise(day, lat, lon, offset_hours)
-
-    hours = 12.07  # mean day length; fine for wellness windows
-    total = sr.hour + sr.minute / 60 + hours
-    total = total % 24
-    return time(int(total), int(round((total - int(total)) * 60)) % 60)
 
 
 def _render(template: dict, ctx: RoutineContext) -> dict | None:

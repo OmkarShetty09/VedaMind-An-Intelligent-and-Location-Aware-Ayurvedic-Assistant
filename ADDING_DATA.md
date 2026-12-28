@@ -212,3 +212,20 @@ data/raw/
 | Source shows `FAILED` | Ensure `metadata.json` has `corpus_id` field |
 | Ruff CI fails | Run `ruff check .` locally before pushing |
 | `makemigrations --check` fails | Generate any missing migrations with `python manage.py makemigrations` |
+
+---
+
+## Adding open-access journal articles
+
+Articles from PubMed Central are not converted by hand:
+
+1. Add the article's PMC number to `data/raw/ayurveda_journals/articles.json` (Ayurveda) or
+   `data/raw/modern_medicine/articles.json` (modern medicine; the two are kept apart on purpose).
+2. From `rag/`, run `python -m app.ingestion.pmc ayurveda_journals`. It refuses articles that are retracted, unreadable,
+   or whose licence does not allow changes, and records authors, journal, link and licence for the citation.
+3. Ingest as usual, then run `python -m app.evaluation.coverage` and `python -m app.evaluation.retrieval`.
+
+The two classical translations are built the same way, from the chapters named in their `selection.json`:
+`python -m app.ingestion.charaka` and `python -m app.ingestion.sushruta`.
+
+Topics are in `data/taxonomy.json`. Add spellings and Hindi/Kannada names there; a passage gets its topics when ingested.

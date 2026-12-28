@@ -1,14 +1,58 @@
+# Production and staging. Always run it through infra/scripts/deploy.sh, which passes the settings file:
+#   docker compose --env-file .env.production -f infra/docker-compose.prod.yml ...
+# A setting written ${NAME:?} has no default on purpose: starting without it is refused.
+
+x-logging: &logging
+  driver: json-file
+  options: { max-size: "10m", max-file: "5" }
+
+x-service: &service
+  restart: unless-stopped
+  logging: *logging
+  security_opt: ["no-new-privileges:true"]
+  networks: [internal]
+
+x-backend: &backend
+  <<: *service
+  image: vedamind-backend:${RELEASE:-latest}
+  build:
+    context: ../backend
+    dockerfile: docker/Dockerfile
+  environment: &backend_env
+    DJANGO_SETTINGS_MODULE: config.settings.prod
+    DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?}
+    JWT_SIGNING_KEY: ${JWT_SIGNING_KEY:?}
+    DEBUG: "false"
+    # "backend" is how the RAG service and Prometheus address it on the internal network.
+    ALLOWED_HOSTS: ${DOMAIN:?},backend,localhost
+    CORS_ALLOWED_ORIGINS: https://${DOMAIN:?}
+    NUM_PROXIES: "1"
+    DATABASE_URL: postgres://${POSTGRES_USER:?}:${POSTGRES_PASSWORD:?}@postgres:5432/${POSTGRES_DB:?}
+    REDIS_URL: redis://redis:6379/0
+    CELERY_BROKER_URL: redis://redis:6379/1
+    CELERY_RESULT_BACKEND: redis://redis:6379/2
+    RAG_SERVICE_URL: http://rag:8001
+    RAG_ADMIN_TOKEN: ${RAG_ADMIN_TOKEN:?}
+    GEOCODER_USER_AGENT: ${GEOCODER_USER_AGENT:-VedaMind/1.0}
+    WEB_CONCURRENCY: ${WEB_CONCURRENCY:-3}
+    WEB_THREADS: ${WEB_THREADS:-32}
+    CHAT_STREAMS_PER_PROCESS: ${CHAT_STREAMS_PER_PROCESS:-24}
+
 services:
   postgres:
+    <<: *service
     image: pgvector/pgvector:pg16
-    restart: unless-stopped
+    command: postgres -c max_connections=200  # 3 web workers x 32 threads, the RAG service, Celery
     environment:
-      POSTGRES_DB: ${POSTGRES_DB}
-      POSTGRES_USER: ${POSTGRES_USER}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:?}
+      POSTGRES_USER: ${POSTGRES_USER:?}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
     volumes:
       - pgdata:/var/lib/postgresql/data
       - ./postgres/init:/docker-entrypoint-initdb.d:ro
+    shm_size: 256m
+    mem_limit: 1g
+    stop_grace_period: 1m
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
       interval: 10s
@@ -16,104 +60,125 @@ services:
       retries: 5
 
   redis:
+    <<: *service
     image: redis:7-alpine
-    restart: unless-stopped
-    command: redis-server --appendonly yes
-    volumes:
-      - redisdata:/data
+    # Cache, rate limits and the task queue. When memory is full only entries with an expiry are dropped,
+    # so queued tasks (which have none) survive.
+    command: redis-server --appendonly yes --maxmemory 256mb --maxmemory-policy volatile-lru
+    volumes: ["redisdata:/data"]
+    mem_limit: 384m
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
 
   backend:
-    build:
-      context: ../backend
-      dockerfile: docker/Dockerfile
-    restart: unless-stopped
+    <<: *backend
     command: gunicorn config.wsgi:application -c docker/gunicorn.conf.py
-    environment: &backend_env
-      DJANGO_SETTINGS_MODULE: config.settings.prod
-      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY}
-      DEBUG: "false"
-      ALLOWED_HOSTS: ${DOMAIN}
-      CORS_ALLOWED_ORIGINS: https://${DOMAIN}
-      JWT_SIGNING_KEY: ${JWT_SIGNING_KEY}
-      DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
-      REDIS_URL: redis://redis:6379/0
-      CELERY_BROKER_URL: redis://redis:6379/1
-      CELERY_RESULT_BACKEND: redis://redis:6379/2
-      RAG_SERVICE_URL: http://rag:8001
-      RAG_ADMIN_TOKEN: ${RAG_ADMIN_TOKEN}
+    environment:
+      <<: *backend_env
+      # Requests are counted per worker process; this folder is where the counts are added up.
+      PROMETHEUS_MULTIPROC_DIR: /tmp/prometheus
+    tmpfs: ["/tmp:mode=1777"]
+    mem_limit: 1g
     depends_on:
-      postgres:
-        condition: service_healthy
-      redis:
-        condition: service_started
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+    healthcheck:
+      # /livez: a dead AI service must not restart the backend, which still answers without it.
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/livez"]
+      interval: 15s
+      timeout: 5s
+      start_period: 60s
+      retries: 4
 
   celery-worker:
-    build:
-      context: ../backend
-      dockerfile: docker/Dockerfile
-    restart: unless-stopped
-    command: celery -A config worker --loglevel=INFO
-    environment: *backend_env
+    <<: *backend
+    command: worker
+    mem_limit: 512m
     depends_on:
-      - backend
+      backend: { condition: service_healthy }
 
   celery-beat:
-    build:
-      context: ../backend
-      dockerfile: docker/Dockerfile
-    restart: unless-stopped
-    command: celery -A config beat --loglevel=INFO
-    environment: *backend_env
+    <<: *backend
+    command: beat
+    mem_limit: 256m
     depends_on:
-      - backend
+      backend: { condition: service_healthy }
 
   rag:
+    <<: *service
+    image: vedamind-rag:${RELEASE:-latest}
     build:
       context: ../rag
-    restart: unless-stopped
-    command: uvicorn app.main:app --host 0.0.0.0 --port 8001 --workers 2
+    # One process: its counters and the daily token budget would otherwise be split. It mostly waits for others.
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8001 --no-access-log
     environment:
       ENV: prod
-      DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+      DATABASE_URL: postgres://${POSTGRES_USER:?}:${POSTGRES_PASSWORD:?}@postgres:5432/${POSTGRES_DB:?}
       REDIS_URL: redis://redis:6379/0
-      RAG_ADMIN_TOKEN: ${RAG_ADMIN_TOKEN}
+      RAG_ADMIN_TOKEN: ${RAG_ADMIN_TOKEN:?}
       BACKEND_GUARDRAIL_URL: http://backend:8000/api/v1/guardrails/check
-      OPENAI_API_KEY: ${OPENAI_API_KEY}
-      GEMINI_API_KEY: ${GEMINI_API_KEY}
-      GROQ_API_KEY: ${GROQ_API_KEY}
-      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://localhost:11434/v1}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:?}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://127.0.0.1:11434/v1}
+      LLM_PRIMARY_MODEL: ${LLM_PRIMARY_MODEL:?}
+      LLM_CHEAP_MODEL: ${LLM_CHEAP_MODEL:?}
+      LLM_FALLBACK_MODEL: ${LLM_FALLBACK_MODEL:?}
+      LLM_THINKING_LEVEL: ${LLM_THINKING_LEVEL:-minimal}
+      GEMINI_EMBEDDING_MODEL: ${GEMINI_EMBEDDING_MODEL:?}
+      EMBEDDING_DIM: ${EMBEDDING_DIM:?}
+      MIN_SIMILARITY: ${MIN_SIMILARITY:-0.70}
+      DAILY_TOKEN_BUDGET: ${DAILY_TOKEN_BUDGET:-200000}
+      RERANKER_ENABLED: "false"
+    volumes:
+      - ../data/raw:/data/raw:ro
+      - ../data/taxonomy.json:/data/taxonomy.json:ro
+      - ../data/evaluation:/data/evaluation:ro
+      - ragindex:/data/processed
+    mem_limit: 1g
     depends_on:
-      postgres:
-        condition: service_healthy
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
 
   frontend:
+    <<: *service
+    image: vedamind-frontend:${RELEASE:-latest}
     build:
       context: ../frontend
-    restart: unless-stopped
-    environment:
-      VITE_API_PROXY_TARGET: http://backend:8000
-    depends_on:
-      - backend
+    mem_limit: 128m
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
 
   nginx:
-    image: nginx:1.27-alpine
-    restart: unless-stopped
+    <<: *service
+    image: nginx:1.28-alpine
+    networks: [internal, public]
     ports:
-      - "80:80"
-      - "443:443"
+      - "${HTTP_PORT:-80}:80"
+      - "${HTTPS_PORT:-443}:443"
     volumes:
       - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
-      - ./nginx/conf.d:/etc/nginx/conf.d:ro
-      - ./nginx/certs:/etc/nginx/certs:ro
+      - ./nginx/snippets:/etc/nginx/snippets:ro
+      - ${CERTS_DIR:-./nginx/certs}:/etc/nginx/certs:ro
       - certbot-webroot:/var/www/certbot:ro
+    mem_limit: 128m
     depends_on:
-      - backend
-      - rag
-      - frontend
+      backend: { condition: service_healthy }
+      frontend: { condition: service_healthy }
 
+  # ---- monitoring: started with `--profile monitoring`, reachable only from this machine (ssh tunnel) ----
   prometheus:
+    <<: *service
+    profiles: [monitoring]
     image: prom/prometheus:v2.55.1
-    restart: unless-stopped
+    ports: ["127.0.0.1:${PROMETHEUS_PORT:-9090}:9090"]
+    networks: [internal, public]
     volumes:
       - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
       - ./monitoring/alerts.yml:/etc/prometheus/alerts.yml:ro
@@ -121,28 +186,48 @@ services:
     command:
       - --config.file=/etc/prometheus/prometheus.yml
       - --storage.tsdb.retention.time=30d
+    mem_limit: 512m
+
+  alertmanager:
+    <<: *service
+    profiles: [monitoring]
+    image: prom/alertmanager:v0.27.0
+    networks: [internal, public]
+    volumes:
+      - ./monitoring/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
+      # One line: the address that receives alerts. Kept out of the repository.
+      - ${ALERT_WEBHOOK_FILE:-./monitoring/alert_webhook_url}:/etc/alertmanager/webhook_url:ro
+    mem_limit: 128m
 
   grafana:
+    <<: *service
+    profiles: [monitoring]
     image: grafana/grafana:11.2.0
-    restart: unless-stopped
-    ports:
-      - "3000:3000"
+    ports: ["127.0.0.1:${GRAFANA_PORT:-3000}:3000"]
+    networks: [internal, public]
     environment:
-      GF_SECURITY_ADMIN_PASSWORD: ${GF_ADMIN_PASSWORD:-change-me}
-    volumes:
-      - grafanadata:/var/lib/grafana
-    depends_on:
-      - prometheus
+      GF_SECURITY_ADMIN_PASSWORD: ${GF_ADMIN_PASSWORD:-}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes: ["grafanadata:/var/lib/grafana"]
+    mem_limit: 256m
 
   postgres-exporter:
+    <<: *service
+    profiles: [monitoring]
     image: prometheuscommunity/postgres-exporter:v0.15.0
-    restart: unless-stopped
     environment:
-      DATA_SOURCE_NAME: postgres://${POSTGRES_USER:-vedamind}:${POSTGRES_PASSWORD:-vedamind}@postgres:5432/${POSTGRES_DB:-vedamind}?sslmode=disable
+      DATA_SOURCE_NAME: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}?sslmode=disable
+    mem_limit: 128m
+
+networks:
+  # The database, Redis and the RAG service publish no ports, so only this network reaches them.
+  internal:
+  public:
 
 volumes:
   pgdata:
   redisdata:
+  ragindex:
   certbot-webroot:
   promdata:
   grafanadata:

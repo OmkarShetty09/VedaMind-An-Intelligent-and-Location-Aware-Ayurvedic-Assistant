@@ -7,12 +7,13 @@ from rest_framework.views import APIView
 
 from apps.core.middleware.request_context import request_correlation_id
 from apps.core.throttling import ChatRateThrottle
+from apps.guardrails.triage import triage
 from apps.users.permissions import HasAcceptedDisclaimer
 
 from .models import ChatSuggestion, Conversation, Message
 from .serializers import ChatRequestSerializer, ConversationSerializer, MessageSerializer
 from .services import build_context_bundle
-from .streaming import stream_chat
+from .streaming import stream_chat, stream_triage
 
 logger = logging.getLogger(__name__)
 
@@ -43,8 +44,11 @@ class ChatView(APIView):
         user_message = Message.objects.create(
             conversation=conversation, role="user", content=data["message"]
         )
-        request.conversation = conversation
-        request.message = user_message
+
+        # Before anything that can fail or be talked round: context, weather, the RAG service, the AI.
+        urgent = triage(data["message"])
+        if urgent:
+            return stream_triage(conversation, user_message, urgent)
 
         history = list(
             Message.objects.filter(conversation=conversation, role__in=("user", "assistant"))
@@ -64,7 +68,7 @@ class ChatView(APIView):
             user_id=str(request.user.id),
             user_message=data["message"],
             context_bundle=bundle,
-            session_id=conversation.id,
+            conversation=conversation,
             correlation_id=correlation_id,
             user_message_id=user_message.id,
         )

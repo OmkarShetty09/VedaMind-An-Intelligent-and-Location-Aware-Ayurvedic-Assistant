@@ -2,6 +2,8 @@
 
 import json
 
+import pytest
+
 from app.core.orchestrator import _greeting_response, _is_greeting
 
 
@@ -130,40 +132,12 @@ class TestGreetingResponse:
 
 
 class TestOrchestratorGreetingIntegration:
-    def test_greeting_skips_retrieval_and_rag(self, monkeypatch):
-        from app.core import orchestrator
+    def test_greeting_skips_retrieval_and_rag(self, pipeline, monkeypatch):
+        monkeypatch.setattr("app.core.orchestrator.retrieve", lambda q: pytest.fail("no retrieval for a greeting"))
+        pipeline.answers = ["Hey there!"]
+        events = pipeline.run("hi", {"has_dosha_profile": False})
+        assert pipeline.last(events, "done")["reason_code"] == "greeting"
 
-        retrieval_called = {"called": False}
-
-        def fake_hybrid(*a, **kw):
-            retrieval_called["called"] = True
-            return []
-
-        monkeypatch.setattr(orchestrator, "get_store", lambda: None)
-        monkeypatch.setattr(orchestrator, "hybrid_search", fake_hybrid)
-        monkeypatch.setattr(
-            orchestrator.router, "generate", lambda messages, tier, **kw: iter(["Hey there!"])
-        )
-
-        events = collect(list(orchestrator.run("hi", {"has_dosha_profile": False})))
-        done = next(e for e in events if e["type"] == "done")
-        assert done["reason_code"] == "greeting"
-        assert not retrieval_called["called"], "retrieval must not be called for greetings"
-
-    def test_non_greeting_proceeds_normally(self, monkeypatch):
-        from app.core import orchestrator
-        from app.retrieval.stores.base import Passage
-
-        monkeypatch.setattr(orchestrator, "get_store", lambda: type("S", (), {"count_chunks": lambda self: 100})())
-        monkeypatch.setattr(orchestrator, "embed_query", lambda q: [0.5] * 8)
-        monkeypatch.setattr(
-            orchestrator,
-            "hybrid_search",
-            lambda e, q, f: [Passage(chunk_id="c1", text="passage", metadata={}, score=0.9)],
-        )
-        monkeypatch.setattr(orchestrator, "rerank", lambda ps, q: ps)
-        monkeypatch.setattr(orchestrator, "_is_greeting", lambda q: False)
-
-        events = collect(list(orchestrator.run("what is ashwagandha?", {})))
-        done = next(e for e in events if e["type"] == "done")
-        assert done["reason_code"] != "greeting"
+    def test_non_greeting_proceeds_normally(self, pipeline):
+        done = pipeline.last(pipeline.run("what is ashwagandha?"), "done")
+        assert done.get("reason_code") != "greeting"

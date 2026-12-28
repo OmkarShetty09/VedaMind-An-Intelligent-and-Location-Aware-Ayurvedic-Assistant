@@ -22,7 +22,7 @@ def seasons() -> list[dict]:
 
 def season_for(d: date, northern: bool = True) -> str:
     if not northern:
-        d = (d + timedelta(days=183)).replace(year=d.year)
+        d += timedelta(days=183)  # only the month and day are used below
     ordered = seasons()
     result = ordered[-1]["key"]  # before the first start date we are still in the year's last ritu
     for item in ordered:

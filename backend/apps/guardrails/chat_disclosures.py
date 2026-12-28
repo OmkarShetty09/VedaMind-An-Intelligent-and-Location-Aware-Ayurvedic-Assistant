@@ -18,7 +18,11 @@ _NEGATED = re.compile(
     r"(?=\s*(?:$|[.,;!?\n]|(?:any\s?more|now|currently|but|and)\b))",
     re.IGNORECASE,
 )
-_PREGNANT = re.compile(r"\b(?:pregnan(?:t|cy)|breast-?\s?feeding)\b", re.IGNORECASE)
+_PREGNANT = re.compile(
+    r"\b(?:pregnan(?:t|cy)|breast-?\s?feeding|garbhvati|garbhavati)\b"
+    r"|गर्भवती|गर्भावस्था|स्तनपान|ಗರ್ಭಿಣಿ|ಗರ್ಭಾವಸ್ಥೆ|ಸ್ತನ್ಯಪಾನ",
+    re.IGNORECASE,
+)
 _NOT_PREGNANT = re.compile(
     r"\b(?:not|never been|isn'?t|aren'?t)\s+(?:currently\s+)?(?:pregnant|breast-?\s?feeding)"
     r"(?:\s+(?:or|nor)\s+(?:pregnant|breast-?\s?feeding))?",
@@ -45,6 +49,28 @@ def medications_in_chat(user_turns: list[str]) -> list[str]:
         for drug in extract_entities(_NEGATED.sub(" ", text), graph).drugs:
             found[drug.canonical] = None
     return list(found)
+
+
+_CHILD = re.compile(
+    r"\bmy\s+(?:\w+\s+){0,3}(?:baby|infant|toddler|newborn|child|kid|son|daughter)\b"
+    r"|\b(?:[1-9]|1[0-7])[\s-]*(?:years?|yrs?|yr)[\s-]*old\b|\b\d{1,2}[\s-]*months?[\s-]*old\b"
+    r"|\b(?:mer[aei]|hamare)\s+(?:bacch[aei]|bet[aei])\b|बच्च|शिशु|ಮಗು|ಮಗುವ",
+    re.IGNORECASE,
+)
+_KIDNEY = re.compile(
+    r"\b(?:kidney\s+(?:disease|failure|problems?|patient)|ckd|dialysis|renal\s+(?:failure|disease))\b"
+    r"|\bkidney\s+kharab|किडनी|गुर्द|ಕಿಡ್ನಿ|ಮೂತ್ರಪಿಂಡ",
+    re.IGNORECASE,
+)
+
+
+def child_in_chat(user_turns: list[str]) -> bool:
+    """True once the conversation is about a child, whose herbs are held to the paediatric rules."""
+    return any(_CHILD.search(_plain(t)) for t in user_turns)
+
+
+def kidney_disease_in_chat(user_turns: list[str]) -> bool:
+    return any(_KIDNEY.search(_plain(t)) for t in user_turns)
 
 
 def pregnancy_in_chat(user_turns: list[str]) -> bool:

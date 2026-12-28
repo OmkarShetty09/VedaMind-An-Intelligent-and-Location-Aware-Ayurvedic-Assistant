@@ -68,16 +68,15 @@ class GeminiProvider(LLMProvider):
 
     def _payload(self, messages, model: str, *, json_mode: bool = False) -> dict:
         payload = _to_gemini_payload(messages)
-        config = {}
+        config = {"maxOutputTokens": get_settings().llm_max_output_tokens}
         if json_mode:
             config["responseMimeType"] = "application/json"
         if self.thinking_level and model not in _NO_THINKING_LEVEL:
             config["thinkingConfig"] = {"thinkingLevel": self.thinking_level}
-        if config:
-            payload["generationConfig"] = config
+        payload["generationConfig"] = config
         return payload
 
-    def generate(self, messages, model=None) -> iter:
+    def generate(self, messages, model=None, usage=None) -> iter:
         model = model or self.default_model
         if not usable_key(self._api_key):
             raise ProviderError("GEMINI_API_KEY not configured", "gemini")
@@ -90,29 +89,39 @@ class GeminiProvider(LLMProvider):
                 ) as resp:
                     if resp.status_code != 200:
                         resp.read()
-                        if attempt == 0 and "generationConfig" in payload and _rejects_thinking_level(resp):
+                        if attempt == 0 and "thinkingConfig" in payload["generationConfig"] and _rejects_thinking_level(resp):
                             logger.info("%s rejects thinking level %r; using its default.", model, self.thinking_level)
                             _NO_THINKING_LEVEL.add(model)
                             continue
-                        raise ProviderError(f"gemini http {resp.status_code} ({model}): {_error_detail(resp)}", "gemini")
-                    yield from self._stream_text(resp)
+                        raise ProviderError(f"gemini http {resp.status_code} ({model}): {_error_detail(resp)}", "gemini",
+                                            status=resp.status_code)
+                    yield from self._stream_text(resp, usage)
                     return
         except httpx.HTTPError as exc:
             raise ProviderError(f"gemini transport: {exc}", "gemini") from exc
 
     @staticmethod
-    def _stream_text(resp: httpx.Response):
+    def _stream_text(resp: httpx.Response, usage: dict | None = None):
+        finish = None
         for line in resp.iter_lines():
             if not line.startswith("data:"):
                 continue
             try:
                 chunk = json.loads(line[5:].strip())
-                parts = chunk["candidates"][0]["content"]["parts"]
-            except (json.JSONDecodeError, KeyError, IndexError):
+            except json.JSONDecodeError:
                 continue
+            counts = chunk.get("usageMetadata")
+            if usage is not None and counts:
+                output = counts.get("candidatesTokenCount", 0) + counts.get("thoughtsTokenCount", 0)
+                usage.update(input=counts.get("promptTokenCount", 0), output=output)
+            candidate = (chunk.get("candidates") or [{}])[0]
+            finish = candidate.get("finishReason") or finish
+            parts = (candidate.get("content") or {}).get("parts") or []
             text = _answer_text(parts)
             if text:
                 yield text
+        if finish != "STOP":
+            raise ProviderError(f"answer ended early ({finish or 'connection closed'})", "gemini")
 
     def complete(self, messages, model=None, *, json_mode=False) -> str:
         model = model or self.default_model
@@ -122,7 +131,7 @@ class GeminiProvider(LLMProvider):
         try:
             payload = self._payload(messages, model, json_mode=json_mode)
             resp = httpx.post(url, json=payload, headers={"x-goog-api-key": self._api_key}, timeout=get_settings().llm_timeout_seconds)
-            if _rejects_thinking_level(resp) and "thinkingConfig" in payload.get("generationConfig", {}):
+            if _rejects_thinking_level(resp) and "thinkingConfig" in payload["generationConfig"]:
                 _NO_THINKING_LEVEL.add(model)
                 payload = self._payload(messages, model, json_mode=json_mode)
                 resp = httpx.post(url, json=payload, headers={"x-goog-api-key": self._api_key}, timeout=get_settings().llm_timeout_seconds)

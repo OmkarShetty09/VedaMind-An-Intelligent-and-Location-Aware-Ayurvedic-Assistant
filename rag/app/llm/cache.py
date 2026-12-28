@@ -1,4 +1,9 @@
-"""Identical-query cache: normalized query + context ids + prompt/model version."""
+"""Answers to identical prompts.
+
+The key covers the complete prompt (question, earlier turns, passages, dosha, season, weather, medicines), so
+an answer is only reused for exactly the same input, and a change to any of them cannot return a stale one.
+Entries hold the answer and its token count, nothing about who asked.
+"""
 
 import hashlib
 import json
@@ -13,14 +18,15 @@ _cache: redis.Redis | None = None
 def _redis():
     global _cache
     if _cache is None:
-        _cache = redis.Redis.from_url(get_settings().redis_url, decode_responses=True)
+        # Short timeouts: the cache saves time, so waiting for a broken one makes no sense.
+        _cache = redis.Redis.from_url(
+            get_settings().redis_url, decode_responses=True, socket_timeout=1, socket_connect_timeout=1
+        )
     return _cache
 
 
-def cache_key(query: str, context_ids: list[str], prompt_version: str, model: str, personalization: str = "") -> str:
-    blob = json.dumps(
-        [query.lower().strip(), sorted(context_ids), prompt_version, model, personalization], sort_keys=True
-    )
+def cache_key(messages: list[dict], model: str) -> str:
+    blob = json.dumps([messages, model], sort_keys=True, ensure_ascii=False)
     return "rag:q:" + hashlib.sha256(blob.encode()).hexdigest()
 
 

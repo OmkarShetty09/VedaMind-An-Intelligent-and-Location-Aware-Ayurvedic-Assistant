@@ -57,7 +57,7 @@ export function ChatPage() {
         <div>
           <h1 className="page-title">Ask VedaMind</h1>
           <p className="page-subtitle">
-            Grounded in classical texts, with safety checks on every answer.
+            Answers from cited sources, with safety checks on every answer.
           </p>
         </div>
         <span className="shrink-0 rounded-full border border-brand/20 bg-brand-50 px-3 py-1 text-xs font-medium text-brand">

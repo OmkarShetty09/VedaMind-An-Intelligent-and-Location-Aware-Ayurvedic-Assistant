@@ -2,7 +2,7 @@
 
 import difflib
 
-from .alias_graph import normalize
+from .alias_graph import indic_stem_match, normalize
 from .constants import DRUG_FUZZY_MIN_LENGTH, DRUG_FUZZY_THRESHOLD
 from .models import DrugAlias
 
@@ -30,10 +30,17 @@ class DrugLexicon:
         """
         key = normalize(token)
         exact = self._canonical.get(key)
+        if exact is None:
+            stem = indic_stem_match(key, self._canonical)
+            exact = self._canonical[stem] if stem else None
         if exact is not None or len(key) < DRUG_FUZZY_MIN_LENGTH:
             return exact
         near = difflib.get_close_matches(key, self._long_aliases, n=1, cutoff=DRUG_FUZZY_THRESHOLD)
         return self._canonical[near[0]] if near else None
+
+    def resolve_exact(self, phrase: str) -> str | None:
+        """Exact name only, for phrases such as "blood thinner"."""
+        return self._canonical.get(normalize(phrase))
 
     def classes_for(self, drug: str) -> set[str]:
         return set(self._classes.get(normalize(drug), set()))

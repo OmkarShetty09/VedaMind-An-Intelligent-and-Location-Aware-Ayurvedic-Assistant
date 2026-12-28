@@ -43,9 +43,7 @@ export function CitationMarker({ id, citation, onOpenSource }) {
     };
   }, [open]);
 
-  if (!citation) {
-    return <span className="text-brand-600 font-medium">{id}</span>;
-  }
+  if (!citation) return null;
 
   const label = `[${id}]`;
 
@@ -55,6 +53,8 @@ export function CitationMarker({ id, citation, onOpenSource }) {
         ref={triggerRef}
         role="button"
         tabIndex={0}
+        aria-expanded={open}
+        aria-label={`${label} Source ${id.slice(1)}: ${citation.title || citation.source}`}
         onClick={() => setOpen((prev) => !prev)}
         onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setOpen((prev) => !prev); } }}
         className="inline-flex items-center rounded bg-brand-50 px-1 text-[11px] font-semibold text-brand-700 cursor-pointer transition-colors hover:bg-brand-100 select-none align-baseline"

@@ -38,7 +38,7 @@ _MAX_EXAMPLES = 3
 def herbs_mentioned(text: str, graph=None) -> list[str]:
     """Canonical herbs named in `text` (exact alias hits on 1-3 word windows), in order of mention."""
     graph = graph or get_default_graph()
-    tokens = _tokenize((text or "").replace("-", " "))  # "turmeric-based" names turmeric
+    tokens = _tokenize(text or "")
     found: list[str] = []
     consumed: set[int] = set()
     for size in (3, 2, 1):

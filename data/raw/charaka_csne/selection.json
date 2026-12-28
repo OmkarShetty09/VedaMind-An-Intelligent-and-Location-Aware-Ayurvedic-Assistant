@@ -1,0 +1,275 @@
+{
+ "_comment": "Chapters on principles, causes and signs of disease, the body and prevention. Treatment, preparations and procedures (Chikitsa, Kalpa, Siddhi) are left out on purpose. 'page' is the page name on carakasamhitaonline.com.",
+ "chapters": [
+  {
+   "page": "Matrashiteeya_Adhyaya",
+   "section": "Sutrasthana",
+   "number": 5,
+   "title": "Measured food and daily regimen (Dinacharya)"
+  },
+  {
+   "page": "Tasyashiteeya_Adhyaya",
+   "section": "Sutrasthana",
+   "number": 6,
+   "title": "Seasonal regimen (Ritucharya)"
+  },
+  {
+   "page": "Naveganadharaniya_Adhyaya",
+   "section": "Sutrasthana",
+   "number": 7,
+   "title": "Natural urges not to be suppressed"
+  },
+  {
+   "page": "Indriyopakramaniya_Adhyaya",
+   "section": "Sutrasthana",
+   "number": 8,
+   "title": "The senses, mind and good conduct (Sadvritta)"
+  },
+  {
+   "page": "Khuddakachatushpada_Adhyaya",
+   "section": "Sutrasthana",
+   "number": 9,
+   "title": "The four pillars of treatment"
+  },
+  {
+   "page": "Mahachatushpada_Adhyaya",
+   "section": "Sutrasthana",
+   "number": 10,
+   "title": "The four pillars and prognosis"
+  },
+  {
+   "page": "Tistraishaniya_Adhyaya",
+   "section": "Sutrasthana",
+   "number": 11,
+   "title": "The three pursuits of life, the three supports and the paths of disease"
+  },
+  {
+   "page": "Vatakalakaliya_Adhyaya",
+   "section": "Sutrasthana",
+   "number": 12,
+   "title": "Qualities and effects of Vata, Pitta and Kapha"
+  },
+  {
+   "page": "Kiyanta_Shiraseeya_Adhyaya",
+   "section": "Sutrasthana",
+   "number": 17,
+   "title": "Diseases of the head and heart; loss of Dosha, Dhatu and Ojas"
+  },
+  {
+   "page": "Trishothiya_Adhyaya",
+   "section": "Sutrasthana",
+   "number": 18,
+   "title": "Three kinds of swelling (Shotha)"
+  },
+  {
+   "page": "Ashtodariya_Adhyaya",
+   "section": "Sutrasthana",
+   "number": 19,
+   "title": "Numbers of diseases"
+  },
+  {
+   "page": "Maharoga_Adhyaya",
+   "section": "Sutrasthana",
+   "number": 20,
+   "title": "Diseases of single Doshas (Nanatmaja)"
+  },
+  {
+   "page": "Ashtauninditiya_Adhyaya",
+   "section": "Sutrasthana",
+   "number": 21,
+   "title": "Eight undesirable body types; obesity, leanness and sleep"
+  },
+  {
+   "page": "Langhanabrimhaniya_Adhyaya",
+   "section": "Sutrasthana",
+   "number": 22,
+   "title": "The six kinds of treatment"
+  },
+  {
+   "page": "Santarpaniya_Adhyaya",
+   "section": "Sutrasthana",
+   "number": 23,
+   "title": "Diseases of over- and under-nourishment"
+  },
+  {
+   "page": "Vidhishonitiya_Adhyaya",
+   "section": "Sutrasthana",
+   "number": 24,
+   "title": "Blood and its disorders"
+  },
+  {
+   "page": "Yajjah_Purushiya_Adhyaya",
+   "section": "Sutrasthana",
+   "number": 25,
+   "title": "Origin of the person and of disease; wholesome food"
+  },
+  {
+   "page": "Atreyabhadrakapyiya_Adhyaya",
+   "section": "Sutrasthana",
+   "number": 26,
+   "title": "Taste, potency and incompatible foods (Viruddha)"
+  },
+  {
+   "page": "Vividhashitapitiya_Adhyaya",
+   "section": "Sutrasthana",
+   "number": 28,
+   "title": "Food, tissues and diseases of each Dhatu"
+  },
+  {
+   "page": "Dashapranayataneeya_Adhyaya",
+   "section": "Sutrasthana",
+   "number": 29,
+   "title": "The ten seats of life"
+  },
+  {
+   "page": "Arthedashmahamooliya_Adhyaya",
+   "section": "Sutrasthana",
+   "number": 30,
+   "title": "The heart, Ojas and the meaning of Ayurveda"
+  },
+  {
+   "page": "Jwara_Nidana",
+   "section": "Nidanasthana",
+   "number": 1,
+   "title": "Means of knowing disease; fever (Jwara)"
+  },
+  {
+   "page": "Raktapitta_Nidana",
+   "section": "Nidanasthana",
+   "number": 2,
+   "title": "Raktapitta (bleeding disorders)"
+  },
+  {
+   "page": "Gulma_Nidana",
+   "section": "Nidanasthana",
+   "number": 3,
+   "title": "Gulma (abdominal lumps)"
+  },
+  {
+   "page": "Prameha_Nidana",
+   "section": "Nidanasthana",
+   "number": 4,
+   "title": "Prameha (urinary disorders)"
+  },
+  {
+   "page": "Kushtha_Nidana",
+   "section": "Nidanasthana",
+   "number": 5,
+   "title": "Kushtha (skin diseases)"
+  },
+  {
+   "page": "Shosha_Nidana",
+   "section": "Nidanasthana",
+   "number": 6,
+   "title": "Shosha (wasting)"
+  },
+  {
+   "page": "Unmada_Nidana",
+   "section": "Nidanasthana",
+   "number": 7,
+   "title": "Unmada (insanity)"
+  },
+  {
+   "page": "Apasmara_Nidana",
+   "section": "Nidanasthana",
+   "number": 8,
+   "title": "Apasmara (epilepsy)"
+  },
+  {
+   "page": "Rasa_Vimana",
+   "section": "Vimanasthana",
+   "number": 1,
+   "title": "Taste, Dosha and rules of eating"
+  },
+  {
+   "page": "Trividhakukshiya_Vimana",
+   "section": "Vimanasthana",
+   "number": 2,
+   "title": "Quantity of food and Ama"
+  },
+  {
+   "page": "Janapadodhvansaniya_Vimana",
+   "section": "Vimanasthana",
+   "number": 3,
+   "title": "Epidemics"
+  },
+  {
+   "page": "Trividha_Roga_Vishesha_Vijnaniya_Vimana",
+   "section": "Vimanasthana",
+   "number": 4,
+   "title": "Three ways of knowing disease"
+  },
+  {
+   "page": "Sroto_Vimana",
+   "section": "Vimanasthana",
+   "number": 5,
+   "title": "Srotas, the channels of the body, and their disorders"
+  },
+  {
+   "page": "Roganika_Vimana",
+   "section": "Vimanasthana",
+   "number": 6,
+   "title": "Classification of diseases; Agni and Prakriti"
+  },
+  {
+   "page": "Vyadhita_Rupiya_Vimana",
+   "section": "Vimanasthana",
+   "number": 7,
+   "title": "Judging the severity of disease; Krimi"
+  },
+  {
+   "page": "Rogabhishagjitiya_Vimana",
+   "section": "Vimanasthana",
+   "number": 8,
+   "title": "Study, debate and examination of the patient"
+  },
+  {
+   "page": "Katidhapurusha_Sharira",
+   "section": "Sharirasthana",
+   "number": 1,
+   "title": "The person, mind and self"
+  },
+  {
+   "page": "Atulyagotriya_Sharira",
+   "section": "Sharirasthana",
+   "number": 2,
+   "title": "Conception"
+  },
+  {
+   "page": "Khuddika_Garbhavakranti_Sharira",
+   "section": "Sharirasthana",
+   "number": 3,
+   "title": "Formation of the embryo"
+  },
+  {
+   "page": "Mahatigarbhavakranti_Sharira",
+   "section": "Sharirasthana",
+   "number": 4,
+   "title": "Growth of the embryo; types of mind"
+  },
+  {
+   "page": "Purusha_Vichaya_Sharira",
+   "section": "Sharirasthana",
+   "number": 5,
+   "title": "The person and the universe"
+  },
+  {
+   "page": "Sharira_Vichaya_Sharira",
+   "section": "Sharirasthana",
+   "number": 6,
+   "title": "Analysis of the body; Dhatus and their balance"
+  },
+  {
+   "page": "Sharira_Sankhya_Sharira",
+   "section": "Sharirasthana",
+   "number": 7,
+   "title": "Counting the parts of the body"
+  },
+  {
+   "page": "Jatisutriya_Sharira",
+   "section": "Sharirasthana",
+   "number": 8,
+   "title": "Pregnancy, birth and the newborn"
+  }
+ ]
+}

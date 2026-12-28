@@ -1,0 +1,11 @@
+{
+  "corpus_id": "modern_medicine",
+  "title": "Modern medical reviews",
+  "source_type": "MODERN_MEDICINE",
+  "description": "Medical review articles on herb safety, herb-drug interactions and common conditions. Kept apart from the Ayurvedic collections.",
+  "evidence_level": "medical review",
+  "language": "en",
+  "author": "The authors named on each article",
+  "source_url": "https://pmc.ncbi.nlm.nih.gov/",
+  "license": "Creative Commons, see each article"
+}

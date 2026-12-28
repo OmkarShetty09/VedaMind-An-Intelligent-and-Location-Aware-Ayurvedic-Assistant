@@ -1,0 +1,824 @@
+{
+ "_comment": "Topics the knowledge base should cover. Each term is a spelling the texts use, followed by other spellings and translations people type. A passage belongs to a topic when it uses its terms (rag/app/core/taxonomy.py). `python -m app.evaluation.coverage` shows what is still thin.",
+ "domains": [
+  {
+   "id": "A",
+   "label": "Ayurvedic foundations",
+   "topics": [
+    {
+     "id": "A.1",
+     "label": "History and development of Ayurveda",
+     "terms": {
+      "history of ayurveda": [
+       "आयुर्वेद का इतिहास",
+       "ಆಯುರ್ವೇದದ ಇತಿಹಾಸ"
+      ],
+      "origin of ayurveda": [],
+      "development of ayurveda": [],
+      "ayurvedic literature": [],
+      "atharvaveda": [],
+      "vedic": [],
+      "commentator": [],
+      "charaka samhita": [
+       "caraka samhita",
+       "चरक संहिता",
+       "ಚರಕ ಸಂಹಿತೆ"
+      ],
+      "sushruta samhita": [
+       "susruta samhita",
+       "सुश्रुत संहिता",
+       "ಸುಶ್ರುತ ಸಂಹಿತೆ"
+      ]
+     }
+    },
+    {
+     "id": "A.2",
+     "label": "Basic Ayurvedic philosophy",
+     "terms": {
+      "samkhya": [
+       "sankhya",
+       "sāṃkhya",
+       "सांख्य",
+       "ಸಾಂಖ್ಯ"
+      ],
+      "vaisheshika": [
+       "vaisesika"
+      ],
+      "nyaya": [],
+      "darshana": [
+       "darsana",
+       "दर्शन",
+       "ದರ್ಶನ"
+      ],
+      "purusha": [
+       "purusa",
+       "पुरुष",
+       "ಪುರುಷ"
+      ],
+      "padartha": [],
+      "philosophy": []
+     }
+    },
+    {
+     "id": "A.3",
+     "label": "Panchamahabhuta",
+     "terms": {
+      "mahabhuta": [
+       "panchamahabhuta",
+       "pancha mahabhuta",
+       "panchabhuta",
+       "mahabhutas",
+       "पंचमहाभूत",
+       "पञ्चमहाभूत",
+       "ಪಂಚಮಹಾಭೂತ",
+       "ಪಂಚಭೂತ"
+      ],
+      "five elements": [],
+      "akasha": [
+       "akasa"
+      ],
+      "prithvi": [
+       "prthvi"
+      ]
+     }
+    },
+    {
+     "id": "A.4",
+     "label": "Tridosha",
+     "terms": {
+      "tridosha": [
+       "tridosa",
+       "त्रिदोष",
+       "ತ್ರಿದೋಷ"
+      ],
+      "dosha": [
+       "doshas",
+       "dosa",
+       "dosas",
+       "दोष",
+       "ದೋಷ"
+      ]
+     }
+    },
+    {
+     "id": "A.5",
+     "label": "Vata",
+     "terms": {
+      "vata": [
+       "vaata",
+       "वात",
+       "ವಾತ"
+      ],
+      "vayu": [
+       "वायु",
+       "ವಾಯು"
+      ]
+     }
+    },
+    {
+     "id": "A.6",
+     "label": "Pitta",
+     "terms": {
+      "pitta": [
+       "पित्त",
+       "ಪಿತ್ತ"
+      ]
+     }
+    },
+    {
+     "id": "A.7",
+     "label": "Kapha",
+     "terms": {
+      "kapha": [
+       "कफ",
+       "ಕಫ"
+      ],
+      "shleshma": [
+       "slesma",
+       "sleshma"
+      ]
+     }
+    },
+    {
+     "id": "A.8",
+     "label": "Sapta Dhatu",
+     "terms": {
+      "dhatu": [
+       "dhatus",
+       "sapta dhatu",
+       "saptadhatu",
+       "धातु",
+       "सप्तधातु",
+       "ಧಾತು",
+       "ಸಪ್ತಧಾತು"
+      ],
+      "seven tissues": []
+     }
+    },
+    {
+     "id": "A.9",
+     "label": "Trimalas",
+     "terms": {
+      "mala": [
+       "malas",
+       "trimala",
+       "trimalas",
+       "मल",
+       "त्रिमल",
+       "ತ್ರಿಮಲ"
+      ],
+      "purisha": [
+       "purisa"
+      ],
+      "mutra": [
+       "मूत्र",
+       "ಮೂತ್ರ"
+      ],
+      "sveda": [
+       "sweda"
+      ]
+     }
+    },
+    {
+     "id": "A.10",
+     "label": "Agni",
+     "terms": {
+      "agni": [
+       "अग्नि",
+       "ಅಗ್ನಿ"
+      ],
+      "jatharagni": [
+       "जठराग्नि",
+       "ಜಠರಾಗ್ನಿ"
+      ],
+      "dhatvagni": [],
+      "bhutagni": [],
+      "digestive fire": []
+     }
+    },
+    {
+     "id": "A.11",
+     "label": "Ama",
+     "terms": {
+      "ama": [
+       "aama",
+       "aam",
+       "आम दोष",
+       "ಆಮದೋಷ",
+       "ಆಮ ದೋಷ"
+      ]
+     }
+    },
+    {
+     "id": "A.12",
+     "label": "Srotas",
+     "terms": {
+      "srotas": [
+       "srotasa",
+       "srotamsi",
+       "srota",
+       "स्रोतस",
+       "स्रोतस्",
+       "ಸ್ರೋತಸ್"
+      ],
+      "channels of the body": []
+     }
+    },
+    {
+     "id": "A.13",
+     "label": "Ojas",
+     "terms": {
+      "ojas": [
+       "ओज",
+       "ओजस",
+       "ಓಜಸ್"
+      ],
+      "vyadhikshamatva": [
+       "vyadhiksamatva",
+       "vyadhikshamatwa"
+      ]
+     }
+    },
+    {
+     "id": "A.14",
+     "label": "Prakriti",
+     "terms": {
+      "prakriti": [
+       "prakruti",
+       "prakrti",
+       "prakritis",
+       "प्रकृति",
+       "ಪ್ರಕೃತಿ"
+      ],
+      "body constitution": []
+     }
+    },
+    {
+     "id": "A.15",
+     "label": "Vikriti",
+     "terms": {
+      "vikriti": [
+       "vikruti",
+       "vikrti",
+       "विकृति",
+       "ವಿಕೃತಿ"
+      ]
+     }
+    },
+    {
+     "id": "A.16",
+     "label": "Manas",
+     "terms": {
+      "manas": [
+       "मनस",
+       "मनस्",
+       "ಮನಸ್ಸು",
+       "ಮನಸ್"
+      ],
+      "manasa": [],
+      "sattva": [
+       "satva",
+       "sattwa",
+       "सत्त्व",
+       "ಸತ್ವ"
+      ],
+      "rajas": [
+       "रजस"
+      ],
+      "tamas": [
+       "तमस"
+      ]
+     }
+    },
+    {
+     "id": "A.17",
+     "label": "Ayurvedic anatomy and physiology",
+     "terms": {
+      "sharira": [
+       "sarira",
+       "shareera",
+       "शरीर रचना",
+       "ಶಾರೀರ"
+      ],
+      "marma": [
+       "मर्म",
+       "ಮರ್ಮ"
+      ],
+      "sira": [],
+      "dhamani": [],
+      "asthi": [],
+      "anatomy": [],
+      "physiology": []
+     }
+    },
+    {
+     "id": "A.18",
+     "label": "Ayurvedic terminology",
+     "terms": {
+      "terminology": [
+       "परिभाषा",
+       "ಪರಿಭಾಷೆ"
+      ],
+      "nomenclature": [],
+      "synonyms": [],
+      "paribhasha": []
+     }
+    },
+    {
+     "id": "A.19",
+     "label": "Concepts of health and disease",
+     "terms": {
+      "swastha": [
+       "svastha",
+       "स्वस्थ",
+       "ಸ್ವಸ್ಥ"
+      ],
+      "swasthavritta": [
+       "svasthavritta",
+       "swasthavrtta"
+      ],
+      "arogya": [
+       "aarogya",
+       "आरोग्य",
+       "ಆರೋಗ್ಯ"
+      ],
+      "dinacharya": [
+       "dinacarya",
+       "दिनचर्या",
+       "ದಿನಚರ್ಯ",
+       "ದಿನಚರಿ"
+      ],
+      "ritucharya": [
+       "rtucarya",
+       "rutucharya",
+       "ऋतुचर्या",
+       "ಋತುಚರ್ಯ"
+      ],
+      "definition of health": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "B",
+   "label": "Ashtanga Ayurveda, the eight branches",
+   "topics": [
+    {
+     "id": "B.1",
+     "label": "Kaya Chikitsa",
+     "terms": {
+      "kayachikitsa": [
+       "kaya chikitsa",
+       "kaya cikitsa",
+       "कायचिकित्सा",
+       "ಕಾಯಚಿಕಿತ್ಸೆ"
+      ],
+      "panchakarma": [
+       "pancakarma",
+       "पंचकर्म",
+       "ಪಂಚಕರ್ಮ"
+      ],
+      "vamana": [
+       "वमन",
+       "ವಮನ"
+      ],
+      "virechana": [
+       "विरेचन",
+       "ವಿರೇಚನ"
+      ],
+      "basti": [
+       "vasti",
+       "बस्ति",
+       "ಬಸ್ತಿ"
+      ]
+     }
+    },
+    {
+     "id": "B.2",
+     "label": "Shalya Tantra",
+     "terms": {
+      "shalya": [
+       "salya",
+       "शल्य",
+       "शल्यतंत्र",
+       "ಶಲ್ಯ"
+      ],
+      "kshara sutra": [
+       "ksharasutra",
+       "ksara sutra",
+       "क्षारसूत्र",
+       "ಕ್ಷಾರಸೂತ್ರ"
+      ],
+      "agnikarma": [
+       "agni karma",
+       "अग्निकर्म"
+      ],
+      "raktamokshana": [
+       "raktamoksana",
+       "रक्तमोक्षण"
+      ],
+      "surgery": [
+       "surgical"
+      ]
+     }
+    },
+    {
+     "id": "B.3",
+     "label": "Shalakya Tantra",
+     "terms": {
+      "shalakya": [
+       "salakya",
+       "शालाक्य",
+       "ಶಾಲಾಕ್ಯ"
+      ],
+      "netra": [
+       "netra roga",
+       "नेत्र रोग",
+       "ನೇತ್ರ"
+      ],
+      "linganasha": [
+       "linganasa"
+      ],
+      "abhishyanda": [
+       "abhisyanda"
+      ],
+      "cataract": [],
+      "gandusha": [
+       "gandoosha"
+      ],
+      "kavala": [],
+      "krimidanta": [],
+      "nasya": [
+       "नस्य",
+       "ನಸ್ಯ"
+      ]
+     }
+    },
+    {
+     "id": "B.4",
+     "label": "Kaumarabhritya",
+     "terms": {
+      "kaumarabhritya": [
+       "kaumarabhrtya",
+       "kaumarbhritya",
+       "kaumara bhritya",
+       "कौमारभृत्य",
+       "ಕೌಮಾರಭೃತ್ಯ"
+      ],
+      "bala roga": [
+       "balaroga",
+       "balroga",
+       "बालरोग",
+       "ಬಾಲರೋಗ"
+      ],
+      "kashyapa samhita": [
+       "kasyapa samhita"
+      ],
+      "garbhini": [
+       "गर्भिणी",
+       "ಗರ್ಭಿಣಿ"
+      ],
+      "garbhini paricharya": [],
+      "pediatric": [
+       "paediatric"
+      ],
+      "children": []
+     }
+    },
+    {
+     "id": "B.5",
+     "label": "Agada Tantra",
+     "terms": {
+      "agada tantra": [
+       "agadatantra",
+       "agada",
+       "अगद",
+       "अगदतंत्र",
+       "ಅಗದ"
+      ],
+      "visha": [
+       "visa chikitsa",
+       "विष",
+       "ವಿಷ"
+      ],
+      "vishaghna": [],
+      "toxicology": [],
+      "poisonous": [
+       "poison",
+       "poisons"
+      ],
+      "viruddha ahara": [
+       "viruddhahara",
+       "विरुद्ध आहार",
+       "ವಿರುದ್ಧ ಆಹಾರ"
+      ]
+     }
+    },
+    {
+     "id": "B.6",
+     "label": "Bhuta Vidya",
+     "terms": {
+      "bhuta vidya": [
+       "bhutavidya",
+       "bhootavidya",
+       "bhoota vidya",
+       "भूतविद्या",
+       "ಭೂತವಿದ್ಯೆ"
+      ],
+      "unmada": [
+       "उन्माद",
+       "ಉನ್ಮಾದ"
+      ],
+      "apasmara": [
+       "अपस्मार"
+      ],
+      "graha": [],
+      "psychiatry": [],
+      "mental diseases": []
+     }
+    },
+    {
+     "id": "B.7",
+     "label": "Rasayana Tantra",
+     "terms": {
+      "rasayana": [
+       "rasayanas",
+       "रसायन",
+       "ರಸಾಯನ"
+      ],
+      "jara": [
+       "जरा",
+       "ಜರಾ"
+      ],
+      "medhya": [
+       "मेध्य",
+       "ಮೇಧ್ಯ"
+      ],
+      "ageing": [
+       "aging"
+      ]
+     }
+    },
+    {
+     "id": "B.8",
+     "label": "Vajikarana Tantra",
+     "terms": {
+      "vajikarana": [
+       "vajeekarana",
+       "vajikara",
+       "वाजीकरण",
+       "ವಾಜೀಕರಣ"
+      ],
+      "vrishya": [
+       "vrsya",
+       "वृष्य"
+      ],
+      "shukra": [
+       "sukra",
+       "शुक्र",
+       "ಶುಕ್ರ"
+      ],
+      "infertility": [],
+      "aphrodisiac": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "C",
+   "label": "Roga Nidana, the study of disease",
+   "topics": [
+    {
+     "id": "C.1",
+     "label": "Disease classification",
+     "terms": {
+      "classification of diseases": [
+       "classification of disease",
+       "disease classification",
+       "रोग वर्गीकरण",
+       "ರೋಗ ವರ್ಗೀಕರಣ"
+      ],
+      "types of diseases": [],
+      "nija": [],
+      "agantuja": [
+       "agantu"
+      ]
+     }
+    },
+    {
+     "id": "C.2",
+     "label": "Nidana",
+     "terms": {
+      "nidana": [
+       "निदान",
+       "ನಿದಾನ"
+      ],
+      "hetu": [],
+      "etiology": [
+       "aetiology"
+      ],
+      "causative factors": []
+     }
+    },
+    {
+     "id": "C.3",
+     "label": "Purvarupa",
+     "terms": {
+      "purvarupa": [
+       "poorvarupa",
+       "purva rupa",
+       "poorva roopa",
+       "poorvaroopa",
+       "पूर्वरूप",
+       "ಪೂರ್ವರೂಪ"
+      ],
+      "prodromal": [],
+      "premonitory": []
+     }
+    },
+    {
+     "id": "C.4",
+     "label": "Rupa",
+     "terms": {
+      "rupa": [
+       "roopa",
+       "रूप",
+       "ರೂಪ"
+      ],
+      "lakshana": [
+       "laksana",
+       "lakshanas",
+       "लक्षण",
+       "ಲಕ್ಷಣ"
+      ],
+      "signs and symptoms": []
+     }
+    },
+    {
+     "id": "C.5",
+     "label": "Samprapti",
+     "terms": {
+      "samprapti": [
+       "संप्राप्ति",
+       "सम्प्राप्ति",
+       "ಸಂಪ್ರಾಪ್ತಿ"
+      ],
+      "pathogenesis": [],
+      "kriyakala": [
+       "shatkriyakala",
+       "shat kriya kala",
+       "षट्क्रियाकाल",
+       "ಕ್ರಿಯಾಕಾಲ"
+      ]
+     }
+    },
+    {
+     "id": "C.6",
+     "label": "Upashaya and Anupashaya",
+     "terms": {
+      "upashaya": [
+       "upasaya",
+       "उपशय",
+       "ಉಪಶಯ"
+      ],
+      "anupashaya": [
+       "anupasaya",
+       "अनुपशय",
+       "ಅನುಪಶಯ"
+      ]
+     }
+    },
+    {
+     "id": "C.7",
+     "label": "Dosha involvement in disease",
+     "terms": {
+      "dushya": [
+       "dusya",
+       "दूष्य",
+       "ದೂಷ್ಯ"
+      ],
+      "prakopa": [
+       "प्रकोप",
+       "ಪ್ರಕೋಪ"
+      ],
+      "vitiated": [],
+      "vitiation": [],
+      "sannipata": [
+       "सन्निपात",
+       "ಸನ್ನಿಪಾತ"
+      ]
+     }
+    },
+    {
+     "id": "C.8",
+     "label": "Dhatu involvement in disease",
+     "terms": {
+      "dhatu kshaya": [
+       "dhatukshaya",
+       "dhatuksaya",
+       "धातु क्षय",
+       "ಧಾತು ಕ್ಷಯ"
+      ],
+      "dhatu dushti": [],
+      "dhatugata": [],
+      "sarata": [
+       "dhatu sarata"
+      ],
+      "raktagata": [],
+      "disorders of rasa": [],
+      "disorders of rakta": [],
+      "disorders of mamsa": [],
+      "disorders of meda": [],
+      "disorders of asthi": [],
+      "disorders of majja": [],
+      "disorders of shukra": [],
+      "vitiation of dhatu": []
+     }
+    },
+    {
+     "id": "C.9",
+     "label": "Srotas involvement in disease",
+     "terms": {
+      "srotodushti": [
+       "sroto dushti",
+       "srotodusti",
+       "स्रोतोदुष्टि",
+       "ಸ್ರೋತೋದುಷ್ಟಿ"
+      ],
+      "srotorodha": [
+       "srotavarodha",
+       "srotorodh"
+      ],
+      "khavaigunya": [
+       "kha vaigunya"
+      ],
+      "sanga": [],
+      "pranavaha": [],
+      "udakavaha": [],
+      "annavaha": [],
+      "rasavaha": [],
+      "raktavaha": [],
+      "mamsavaha": [],
+      "medovaha": [],
+      "asthivaha": [],
+      "majjavaha": [],
+      "shukravaha": [],
+      "mutravaha": [],
+      "purishavaha": [],
+      "swedavaha": [],
+      "dhatuvaha": []
+     }
+    },
+    {
+     "id": "C.10",
+     "label": "Ayurvedic diagnostic principles",
+     "terms": {
+      "pariksha": [
+       "pariksa",
+       "परीक्षा",
+       "ಪರೀಕ್ಷೆ"
+      ],
+      "nadi pariksha": [
+       "nadi pariksa",
+       "nadipariksha",
+       "नाड़ी परीक्षा",
+       "ನಾಡಿ ಪರೀಕ್ಷೆ"
+      ],
+      "taila bindu": [],
+      "pulse diagnosis": [],
+      "diagnostic methods": [],
+      "trividha": [],
+      "ashtavidha": [],
+      "dashavidha": [
+       "dasavidha"
+      ]
+     }
+    },
+    {
+     "id": "C.11",
+     "label": "Differential concepts",
+     "terms": {
+      "sapeksha nidana": [
+       "vyavachedaka nidana",
+       "सापेक्ष निदान"
+      ],
+      "differential diagnosis": [],
+      "vyadhi sankara": [],
+      "sadhya": [
+       "साध्य",
+       "ಸಾಧ್ಯ"
+      ],
+      "asadhya": [
+       "असाध्य",
+       "ಅಸಾಧ್ಯ"
+      ],
+      "prognosis": [],
+      "arista": [
+       "arishta"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

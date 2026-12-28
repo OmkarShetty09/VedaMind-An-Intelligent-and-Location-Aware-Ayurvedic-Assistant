@@ -62,7 +62,7 @@ def test_gemini_retries_without_unsupported_thinking_level(monkeypatch):
 
     def post(url, json, headers, timeout):
         sent.append(json)
-        if "generationConfig" in json:
+        if "thinkingConfig" in json["generationConfig"]:
             return _Resp(400, {"error": {"message": "Thinking level MINIMAL is not supported for this model."}})
         return _Resp(200, {"candidates": [{"content": {"parts": [{"text": "ok"}]}}]})
 
@@ -70,7 +70,7 @@ def test_gemini_retries_without_unsupported_thinking_level(monkeypatch):
     provider = GeminiProvider("A" * 30, "gemini-x", thinking_level="minimal")
     assert provider.complete([{"role": "user", "content": "hi"}]) == "ok"
     assert sent[0]["generationConfig"]["thinkingConfig"] == {"thinkingLevel": "minimal"}
-    assert "generationConfig" not in sent[1]
+    assert "thinkingConfig" not in sent[1]["generationConfig"]
     assert "gemini-x" in gemini_provider._NO_THINKING_LEVEL
     gemini_provider._NO_THINKING_LEVEL.clear()
 
@@ -101,7 +101,7 @@ class _FakeProvider:
         self.default_model = f"{name}-model"
         self._tokens, self._exc = tokens or [], exc
 
-    def generate(self, messages, model=None):
+    def generate(self, messages, model=None, usage=None):
         if self._exc:
             raise self._exc
         yield from self._tokens
@@ -170,12 +170,22 @@ def test_citations_only_cover_passages_that_fit_the_budget(monkeypatch):
     assert len(kept) == len(citations.refs) == 1
 
 
-def test_cache_key_depends_on_personalisation():
-    base = ("what is good for me", ["c1"], "v2", "m")
-    assert llm_cache.cache_key(*base, personalization="vata") != llm_cache.cache_key(*base, personalization="kapha")
-    vata = orchestrator._personalization_fingerprint({"dosha": {"dominant_dosha": "vata"}}, [])
-    kapha = orchestrator._personalization_fingerprint({"dosha": {"dominant_dosha": "kapha"}}, [])
-    assert vata != kapha
+def test_cache_key_covers_everything_the_prompt_depends_on():
+    passage = {"chunk_id": "c1", "content": "text", "metadata": {}}
+
+    def key(passages=(passage,), model="m", **context):
+        return llm_cache.cache_key(render_system_grounded(list(passages), "what is good for me", **context), model)
+
+    variants = [
+        key(), key(model="other"), key(season="Vasant"), key(weather="Rain, 20°C"), key(medications=["aspirin"]),
+        key(conditions=["asthma"]), key(dosha={"dominant_dosha": "vata"}),
+        key(dosha={"dominant_dosha": "vata", "secondary_dosha": "pitta"}),
+        key(history=[{"role": "user", "content": "earlier"}]), key(passages=[{**passage, "content": "edited text"}]),
+        key(passages=[{**passage, "chunk_id": "c2", "content": "b"}, passage]),
+        key(passages=[passage, {**passage, "chunk_id": "c2", "content": "b"}]),
+    ]
+    assert len(set(variants)) == len(variants)
+    assert key() == key()
 
 
 def test_keyword_query_ors_words_for_sparse_search():
@@ -214,30 +224,11 @@ def test_guardrail_event_includes_matches_for_the_banner():
     assert event["matches"] == [{"pair": "turmeric <-> warfarin", "recommendation": "Avoid."}]
 
 
-class _Store:
-    def count_chunks(self):
-        return 10
-
-    def search_sparse(self, q, k, f=None):
-        return []
-
-
-def test_secondary_review_skipped_when_no_herb_is_involved(monkeypatch):
-    monkeypatch.setattr(orchestrator, "get_store", lambda: _Store())
-    monkeypatch.setattr(orchestrator, "embed_query", lambda q: [0.1])
-    monkeypatch.setattr(orchestrator, "hybrid_search",
-                        lambda e, q, f: [Passage("c1", "Wake before sunrise.", {"source": "s"}, 0.9)])
-    monkeypatch.setattr(orchestrator, "rerank", lambda ps, q: ps)
-    monkeypatch.setattr(orchestrator.rules_client, "check",
-                        lambda *a, **k: GuardrailResult("pass", "none", "no_rule_found", [], entities={"herbs": []}))
+def test_secondary_review_skipped_when_no_herb_is_involved(pipeline, monkeypatch):
     monkeypatch.setattr(orchestrator.secondary_check, "secondary_review",
                         lambda *a: pytest.fail("secondary review must not run without a herb"))
-    monkeypatch.setattr(orchestrator.router, "generate", lambda messages, tier, **kw: iter(["Rise early [S1]."]))
-    monkeypatch.setattr(llm_cache, "get_cached", lambda key: None)
-    monkeypatch.setattr(llm_cache, "set_cached", lambda key, payload, ttl: None)
-
-    events = [json.loads(e[6:]) for e in orchestrator.run("what is a good morning routine", {"medications": ["x"]})]
-    assert next(e for e in events if e["type"] == "done")["blocked"] is False
+    events = pipeline.run("what is a good morning routine", {"medications": ["x"]})
+    assert pipeline.last(events, "done")["blocked"] is False
 
 
 def test_citations_carry_title_link_passage_and_references():
