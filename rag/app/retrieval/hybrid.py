@@ -3,8 +3,10 @@
 import logging
 
 from app.config import get_settings
+from app.ingestion.embeddings import EmbeddingUnavailable, embed_query, embedding_model_name
 
 from .deps_store import get_store
+from .reranker import rerank
 from .stores.base import Passage
 
 logger = logging.getLogger("rag.retrieval.hybrid")
@@ -19,7 +21,7 @@ def hybrid_search(query_embedding: list[float], query_text: str, filters: dict |
     store = get_store()
     k = settings.retrieval_candidates
 
-    dense = store.search_dense(query_embedding, k, filters)
+    dense = store.search_dense(query_embedding, k, {**(filters or {}), "embedding_model": embedding_model_name()})
     sparse = store.search_sparse(query_text, k, filters)
 
     scores: dict[str, dict] = {}
@@ -36,3 +38,15 @@ def hybrid_search(query_embedding: list[float], query_text: str, filters: dict |
         e["passage"].score = e["rrf"]
     logger.info("hybrid: dense=%s sparse=%s fused=%s", len(dense), len(sparse), len(fused))
     return [e["passage"] for e in fused]
+
+
+def retrieve(query: str) -> list[Passage]:
+    """The best passages for a question. Falls back to full-text search when it cannot be embedded."""
+    try:
+        embedding = embed_query(query)
+    except EmbeddingUnavailable as exc:
+        logger.warning("Question not embedded, using full-text search only: %s", exc)
+        passages = get_store().search_sparse(query, get_settings().retrieval_candidates, {})
+    else:
+        passages = hybrid_search(embedding, query)
+    return rerank(passages, query)

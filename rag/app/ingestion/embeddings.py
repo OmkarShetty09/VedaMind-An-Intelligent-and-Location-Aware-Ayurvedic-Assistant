@@ -27,7 +27,12 @@ def _validate_dimensions(embeddings: list[list[float]], expected_dim: int, batch
             )
 
 
-def _embed_openai(texts: list[str], model: str, dim: int) -> list[list[float]]:
+def _patience(task: str, attempts: int) -> tuple[int, float]:
+    """(attempts, timeout). Someone is waiting on a question, and full-text search still works without it."""
+    return (1, 8.0) if task == "query" else (attempts, 120.0)
+
+
+def _embed_openai(texts: list[str], model: str, dim: int, task: str = "document") -> list[list[float]]:
     settings = get_settings()
     if not settings.openai_api_key:
         raise EmbeddingUnavailable("OPENAI_API_KEY not configured")
@@ -36,13 +41,14 @@ def _embed_openai(texts: list[str], model: str, dim: int) -> list[list[float]]:
     batch = 100
     for start in range(0, len(texts), batch):
         chunk = texts[start : start + batch]
-        for attempt in range(3):
+        attempts, timeout = _patience(task, 3)
+        for attempt in range(attempts):
             try:
                 resp = httpx.post(
                     settings.openai_embeddings_url,
                     json={"model": model, "input": chunk, "dimensions": dim},
                     headers=headers,
-                    timeout=120.0,
+                    timeout=timeout,
                 )
                 resp.raise_for_status()
                 data = resp.json()["data"]
@@ -51,9 +57,9 @@ def _embed_openai(texts: list[str], model: str, dim: int) -> list[list[float]]:
                 out.extend(batch_embeddings)
                 break
             except httpx.HTTPError as exc:
-                if attempt == 2:
-                    raise EmbeddingUnavailable(f"embedding failed after 3 attempts: {exc}") from exc
-                logger.warning("Embedding retry %s/3: %s", attempt + 1, exc)
+                if attempt == attempts - 1:
+                    raise EmbeddingUnavailable(f"embedding failed after {attempts} attempts: {exc}") from exc
+                logger.warning("Embedding retry %s/%s: %s", attempt + 1, attempts, exc)
     return out
 
 
@@ -75,15 +81,16 @@ def _embed_gemini(texts: list[str], model: str, dim: int, task: str = "document"
     for start in range(0, len(texts), batch):
         chunk = texts[start : start + batch]
         success = False
-        for attempt in range(5):
+        attempts, timeout = _patience(task, 5)
+        for attempt in range(attempts):
             try:
                 resp = httpx.post(
                     f"{settings.gemini_api_base}/{model}:batchEmbedContents",
                     json={"requests": [_gemini_request(model, t, dim, task) for t in chunk]},
                     headers={"x-goog-api-key": settings.gemini_api_key},
-                    timeout=120.0,
+                    timeout=timeout,
                 )
-                if resp.status_code == 429:
+                if resp.status_code == 429 and task != "query":
                     wait = min(2 ** attempt * 5, 60)
                     logger.warning("Gemini rate limited, waiting %ss (attempt %s/5)", wait, attempt + 1)
                     time.sleep(wait)
@@ -98,9 +105,9 @@ def _embed_gemini(texts: list[str], model: str, dim: int, task: str = "document"
                 success = True
                 break
             except httpx.HTTPError as exc:
-                if attempt == 4:
-                    raise EmbeddingUnavailable(f"embedding failed after 5 attempts: {exc}") from exc
-                logger.warning("Embedding retry %s/5: %s", attempt + 1, exc)
+                if attempt == attempts - 1:
+                    raise EmbeddingUnavailable(f"embedding failed after {attempts} attempts: {exc}") from exc
+                logger.warning("Embedding retry %s/%s: %s", attempt + 1, attempts, exc)
                 time.sleep(2 ** attempt)
         if not success:
             raise EmbeddingUnavailable(f"embedding batch starting at {start} failed after 5 attempts (rate limited)")
@@ -117,7 +124,7 @@ def embed_texts(texts: list[str], task: str = "document") -> list[list[float]]:
     if usable_key(settings.gemini_api_key):
         return _embed_gemini(texts, settings.gemini_embedding_model, settings.embedding_dim, task)
     if usable_key(settings.openai_api_key):
-        return _embed_openai(texts, settings.embedding_model, settings.embedding_dim)
+        return _embed_openai(texts, settings.embedding_model, settings.embedding_dim, task)
     raise EmbeddingUnavailable("No valid embedding API key configured (set GEMINI_API_KEY or OPENAI_API_KEY)")
 
 

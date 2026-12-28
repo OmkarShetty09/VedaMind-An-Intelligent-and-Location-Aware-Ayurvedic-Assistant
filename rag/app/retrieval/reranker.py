@@ -6,8 +6,6 @@ from .stores.base import Passage
 
 logger = logging.getLogger("rag.retrieval.rerank")
 
-MIN_RELEVANCE_SCORE = 0.001  # below this, treat as unsupported -> refusal
-
 
 def rerank(passages: list[Passage], query: str) -> list[Passage]:
     settings = get_settings()
@@ -15,7 +13,6 @@ def rerank(passages: list[Passage], query: str) -> list[Passage]:
         return passages[: settings.retrieval_top_k]
 
     try:
-
         model = _get_model(settings.reranker_model)
         pairs = [(query, p.text) for p in passages[:50]]
         scores = model.predict(pairs)

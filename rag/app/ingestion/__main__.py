@@ -69,7 +69,7 @@ def cmd_ingest(args):
     try:
         count = run_ingestion(
             raw_dir, chunks_dir, manifest_path,
-            corpus_id=args.corpus,
+            corpus_id=args.corpus, allow_shrink=args.allow_shrink,
         )
         print(f"\nIngestion complete: {count} chunks upserted.")
     except (RuntimeError, EmbeddingUnavailable) as e:
@@ -121,6 +121,7 @@ def main():
 
     ingest_p = sub.add_parser("ingest", help="Ingest corpus into pgvector")
     ingest_p.add_argument("--corpus", help="Only ingest this corpus ID")
+    ingest_p.add_argument("--allow-shrink", action="store_true", help="Allow removing over half of the stored passages")
 
     args = parser.parse_args()
     if args.command == "status":

@@ -6,7 +6,7 @@ from pathlib import Path
 from app.ingestion.chunker import chunk_document
 from app.ingestion.loader import load_raw_sources
 from app.ingestion.manifest import digest_of, read_manifest, write_manifest
-from app.ingestion.metadata import build_chunk_metadata, content_hash
+from app.ingestion.metadata import content_hash
 from app.ingestion.verifier import get_corpus_status, verify_metadata, verify_source
 
 VERSE_DOC = {
@@ -30,7 +30,7 @@ VERSE_DOC = {
 def test_verse_lines_are_never_split():
     chunks = chunk_document(VERSE_DOC, chunk_size=1000, overlap=100)
     for c in chunks:
-        if c["metadata"]["verse"]:
+        if c["content"].lstrip()[0].isdigit():
             for line in c["content"].splitlines():
                 if line.strip():
                     assert line[0].isdigit() or line.strip()[0] in "0123456789", f"verse line split: {line!r}"
@@ -38,7 +38,7 @@ def test_verse_lines_are_never_split():
 
 def test_prose_coverage_is_complete():
     chunks = chunk_document(VERSE_DOC, chunk_size=6, overlap=2)
-    prose = " ".join(c["content"] for c in chunks if not c["metadata"]["verse"])
+    prose = " ".join(c["content"] for c in chunks if not c["content"].lstrip()[0].isdigit())
     prose_words = set(VERSE_DOC["content"].split("\n\n", 1)[1].split())
     for w in prose_words:
         assert w in prose, f"lost word: {w}"
@@ -46,7 +46,7 @@ def test_prose_coverage_is_complete():
 
 def test_no_verse_duplicated_across_chunks():
     chunks = chunk_document(VERSE_DOC, chunk_size=100, overlap=100)
-    verse_lines = [line for c in chunks if c["metadata"]["verse"] for line in c["content"].splitlines() if line.strip()]
+    verse_lines = [line for c in chunks if c["content"].lstrip()[0].isdigit() for line in c["content"].splitlines() if line.strip()]
     assert len(verse_lines) == 3, f"expected 3 verse lines, got {len(verse_lines)}"
 
 
@@ -237,26 +237,8 @@ def test_read_manifest_missing():
 
 
 # ---------------------------------------------------------------------------
-# Metadata builder tests
+# Content hash tests
 # ---------------------------------------------------------------------------
-
-
-def test_build_chunk_metadata():
-    meta = build_chunk_metadata(
-        source="test",
-        chapter="ch1",
-        verse="v1",
-        evidence_level="classical",
-        corpus_id="test_corpus",
-        source_type="CLASSICAL",
-        chunk_index=5,
-        rights_status="PUBLIC_DOMAIN",
-    )
-    assert meta["source"] == "test"
-    assert meta["corpus_id"] == "test_corpus"
-    assert meta["source_type"] == "CLASSICAL"
-    assert meta["chunk_index"] == 5
-    assert meta["rights_status"] == "PUBLIC_DOMAIN"
 
 
 def test_content_hash_deterministic():

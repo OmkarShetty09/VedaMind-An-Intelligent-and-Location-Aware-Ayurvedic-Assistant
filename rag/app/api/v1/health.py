@@ -1,6 +1,7 @@
 from fastapi import APIRouter, Request
 
 from app.config import get_settings
+from app.ingestion.embeddings import embedding_model_name
 
 router = APIRouter()
 
@@ -27,7 +28,7 @@ def health(request: Request):
         "rag_chunks": chunk_count,
         "chunks_by_source": [{"source": s, "count": c} for s, c in chunks_by_source],
         "knowledge_base": kb_status,
-        "embedding_model": settings.embedding_model,
+        "embedding_model": embedding_model_name(),
         "embedding_dim": settings.embedding_dim,
         "correlation_id": request.state.correlation_id,
     }

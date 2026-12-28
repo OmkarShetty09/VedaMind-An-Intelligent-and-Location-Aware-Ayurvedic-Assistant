@@ -29,6 +29,10 @@ class Settings(BaseSettings):
     reranker_enabled: bool = False  # requires sentence-transformers installed
 
     retrieval_top_k: int = 8
+    # A question is only answered when the best passage reaches one of these (see retrieval/relevance.py).
+    # Both were set with `python -m app.evaluation.run`; min_similarity depends on the embedding model.
+    min_word_coverage: float = 0.45
+    min_similarity: float = 0.62
     retrieval_candidates: int = 50
     context_max_tokens: int = 6000
     query_cache_ttl_hours: int = 24
@@ -50,7 +54,8 @@ class Settings(BaseSettings):
     llm_thinking_level: str = "minimal"
 
     daily_token_budget: int = 200_000
-    llm_timeout_seconds: float = 60.0
+    llm_max_output_tokens: int = 4096
+    llm_timeout_seconds: float = 30.0  # longest wait for the next piece of text from a provider
     guardrail_timeout_seconds: float = 15.0
 
     # Corpus root (raw/ sources, processed/ chunks + manifest). Default: <repo>/data.

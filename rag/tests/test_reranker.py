@@ -1,5 +1,5 @@
 
-from app.retrieval.reranker import MIN_RELEVANCE_SCORE, rerank
+from app.retrieval.reranker import rerank
 from app.retrieval.stores.base import Passage
 
 
@@ -16,7 +16,3 @@ def test_rerank_preserves_order_when_disabled():
 def test_top_k_applied():
     passages = [make_passage(str(i), f"text {i}", 0.5) for i in range(10)]
     assert len(rerank(passages, "q")) == 8
-
-
-def test_relevance_gate_constant_sane():
-    assert 0.0 < MIN_RELEVANCE_SCORE < 1.0

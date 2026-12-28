@@ -1,6 +1,7 @@
 """End-to-end ingestion: raw -> chunks -> embeddings -> store + manifest.
 
-Idempotent: re-running ingestion replaces existing chunks (ON CONFLICT DO UPDATE).
+Idempotent: a run replaces everything stored for the corpora it covers, in one transaction, so a failed
+run changes nothing and passages removed from the sources do not linger.
 Validates rights, metadata, source content, and embedding dimensions before inserting.
 """
 
@@ -10,9 +11,10 @@ from pathlib import Path
 
 from app.config import get_settings
 
-from .chunker import chunk_document
+from .chunker import chunk_document, clean_chunks
 from .embeddings import EmbeddingUnavailable, embed_texts, embedding_model_name
 from .manifest import write_manifest
+from .metadata import searchable_text
 from .verifier import verify_source, verify_metadata, get_corpus_status
 
 logger = logging.getLogger("rag.ingestion.indexer")
@@ -41,10 +43,13 @@ def scan_sources(raw_dir: Path) -> list[dict]:
     return sources
 
 
-def run_ingestion(raw_dir: Path, chunks_dir: Path, manifest_path: Path, *, corpus_id: str | None = None) -> int:
+def run_ingestion(
+    raw_dir: Path, chunks_dir: Path, manifest_path: Path, *, corpus_id: str | None = None, allow_shrink: bool = False
+) -> int:
     """Verify -> load -> chunk -> embed -> upsert -> write manifest.
 
-    If corpus_id is provided, only ingest that specific corpus.
+    If corpus_id is provided, only that corpus is replaced. A run that would remove more than half of the
+    stored passages is refused unless allow_shrink is set: that is usually a broken source file.
     """
     settings = get_settings()
 
@@ -88,15 +93,17 @@ def run_ingestion(raw_dir: Path, chunks_dir: Path, manifest_path: Path, *, corpu
 
     logger.info("Chunked into %d chunks", len(chunks))
 
-    # 4. Filter out empty chunks
-    empty_count = sum(1 for c in chunks if not c["content"].strip())
-    if empty_count:
-        logger.warning("Filtered out %d empty chunks", empty_count)
-        chunks = [c for c in chunks if c["content"].strip()]
+    # 4. Drop separators, bare links and repeats
+    chunks, dropped = clean_chunks(chunks)
+    logger.info("Dropped %d chunks without usable text; %d left", dropped, len(chunks))
+    if not chunks:
+        raise RuntimeError("No chunk has usable text.")
+    for c in chunks:
+        c["metadata"]["embedding_model"] = embedding_model_name()
 
     # 5. Embed
     try:
-        embeddings = embed_texts([c["content"] for c in chunks])
+        embeddings = embed_texts([searchable_text(c) for c in chunks])
     except EmbeddingUnavailable:
         logger.error("Embedding unavailable; nothing written. Set GEMINI_API_KEY (or OPENAI_API_KEY) in .env and re-run.")
         raise
@@ -108,7 +115,7 @@ def run_ingestion(raw_dir: Path, chunks_dir: Path, manifest_path: Path, *, corpu
     from app.retrieval.deps_store import get_store
 
     store = get_store()
-    upserted = store.upsert(chunks, embeddings)
+    upserted = store.replace(chunks, embeddings, corpus_id=corpus_id, allow_shrink=allow_shrink)
 
     # 7. Write chunks to disk (for inspection)
     chunks_dir.mkdir(parents=True, exist_ok=True)

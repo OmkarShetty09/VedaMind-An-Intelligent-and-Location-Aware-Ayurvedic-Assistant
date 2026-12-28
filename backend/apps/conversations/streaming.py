@@ -18,7 +18,7 @@ from apps.core.metrics import CHAT_SECONDS, CHAT_TURNS, EMERGENCIES
 logger = logging.getLogger(__name__)
 
 # Turns that are not an answer about Ayurveda: no "what not to take it with" panel.
-_NO_CAUTIONS_REASONS = {"greeting", "empty_kb"}
+_NO_CAUTIONS_REASONS = {"greeting", "empty_kb", "llm_unavailable"}
 
 # What the user reads for each failure. The service's own text can name providers and models; it stays in the log.
 _ERROR_MESSAGES = {

@@ -75,6 +75,7 @@ def _make_doc(source: str, chapter: str, content: str, meta: dict) -> dict:
         "content": content,
         "corpus_id": meta.get("corpus_id", source),
         "source_type": meta.get("source_type", "GENERAL"),
+        "evidence_level": meta.get("evidence_level", "unverified"),
     }
 
 

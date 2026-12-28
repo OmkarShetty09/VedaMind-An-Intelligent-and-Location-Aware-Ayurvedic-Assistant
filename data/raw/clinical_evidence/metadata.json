@@ -12,5 +12,6 @@
   "source_url": null,
   "provenance": "Compiled from published clinical trials and systematic reviews in peer-reviewed journals.",
   "description": "Modern clinical research evidence supporting Ayurvedic interventions for fever, diabetes, digestive disorders, skin conditions, and respiratory disorders. Includes RCTs, systematic reviews, and meta-analyses.",
-  "corpus_status": "READY"
+  "corpus_status": "READY",
+  "evidence_level": "unverified"
 }
