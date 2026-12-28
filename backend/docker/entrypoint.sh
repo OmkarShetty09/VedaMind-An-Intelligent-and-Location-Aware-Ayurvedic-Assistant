@@ -24,9 +24,10 @@ else:
 EOF
 
 # Only the web process migrates; worker/beat start after it (running migrate in parallel races).
+# These commands keep no metrics: the folder for them is only made ready afterwards.
 migrate_and_collect() {
-    python manage.py migrate --noinput
-    python manage.py collectstatic --noinput
+    env -u PROMETHEUS_MULTIPROC_DIR python manage.py migrate --noinput
+    env -u PROMETHEUS_MULTIPROC_DIR python manage.py collectstatic --noinput
 }
 
 if [ "$1" = "worker" ]; then

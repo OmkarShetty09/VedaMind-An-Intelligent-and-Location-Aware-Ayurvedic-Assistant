@@ -115,11 +115,10 @@ jobs:
       - name: Alert rules
         run: docker run --rm --entrypoint promtool -v "$PWD/infra/monitoring:/m:ro" prom/prometheus:v2.55.1 check rules /m/alerts.yml
       - name: Backup and restore
-        run: infra/scripts/test-backup.sh
-        env:
-          PGHOST: localhost
-          PGUSER: vedamind
-          PGPASSWORD: vedamind
+        # In the production database image, so that the tools have the version of the server.
+        run: >
+          docker run --rm --network host -v "$PWD:/repo:ro" -e PGHOST=localhost -e PGUSER=vedamind -e PGPASSWORD=vedamind
+          pgvector/pgvector:pg16 /repo/infra/scripts/test-backup.sh
 
   # Builds the production images and starts all of them on the runner. Nothing is published or deployed.
   production-stack:
