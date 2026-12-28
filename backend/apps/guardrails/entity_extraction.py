@@ -1,5 +1,6 @@
 import json
 import re
+import unicodedata
 from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
@@ -121,6 +122,8 @@ def looks_like_drug(key: str) -> bool:
 
 
 def _tokenize(text: str) -> list[str]:
+    # "Aśvagandhā" -> "Asvagandha": transliterated Sanskrit must not split at its accents.
+    text = "".join(c for c in unicodedata.normalize("NFKD", text) if not unicodedata.combining(c))
     return re.findall(r"[A-Za-z][A-Za-z\-]{2,}", text)
 
 

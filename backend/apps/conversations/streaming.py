@@ -120,7 +120,11 @@ def stream_chat(user_id, user_message, context_bundle, session_id, correlation_i
                 answer = "".join(content_parts)
                 cautions = {}
                 if answer and not blocked and not clarifying_question and rag_reason not in _NO_CAUTIONS_REASONS:
-                    cautions = turn_cautions(user_message, answer, context_bundle.get("medications") or [])
+                    own_medicines = [
+                        *(context_bundle.get("medications") or []),
+                        *(context_bundle.get("mentioned_medications") or []),
+                    ]
+                    cautions = turn_cautions(user_message, answer, own_medicines)
                 assistant = Message.objects.create(
                     conversation=conversation,
                     role="assistant",

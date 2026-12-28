@@ -23,6 +23,8 @@ def render_system_grounded(
     conditions: list[str] | None = None,
     location_context: str | None = None,
     history: list[dict] | None = None,
+    mentioned_medications: list[str] | None = None,
+    avoid_herbs: list[dict] | None = None,
 ) -> list[dict]:
     """history: earlier turns of this conversation (oldest first, current message excluded)."""
     template = load_template("system_grounded.j2")
@@ -40,7 +42,8 @@ def render_system_grounded(
         user_message=user_message,
         dosha=dosha_data,
         season=season,
-        medications=medications or [],
+        medications=list(dict.fromkeys([*(medications or []), *(mentioned_medications or [])])),
+        avoid_herbs=avoid_herbs or [],
         conditions=conditions or [],
         location_context=location_context,
     )

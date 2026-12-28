@@ -21,6 +21,7 @@ const reasonText = {
   novel_pair_unverified: "This herb–medication combination is not in our verified interaction database.",
   entity_ambiguous: "We couldn't identify one of the herbs or medicines with confidence.",
   engine_error_fail_closed: "The safety check could not run, so we didn't answer.",
+  ruleset_not_loaded: "The safety rules are not loaded on this server, so we didn't answer.",
   jailbreak_attempt: "This request looks like an attempt to bypass the safety checks.",
   secondary_escalation: "A safety concern was flagged by our secondary review.",
   herb_drug_interaction: "A potential herb-drug interaction was detected.",
