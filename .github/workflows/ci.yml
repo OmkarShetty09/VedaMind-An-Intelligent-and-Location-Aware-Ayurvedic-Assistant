@@ -120,3 +120,31 @@ jobs:
           PGHOST: localhost
           PGUSER: vedamind
           PGPASSWORD: vedamind
+
+  # Builds the production images and starts all of them on the runner. Nothing is published or deployed.
+  production-stack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      ENV_FILE: /tmp/prod.env
+      CERTS_DIR: /tmp/certs
+    steps:
+      - uses: actions/checkout@v4
+      - name: Settings and a throwaway certificate
+        run: |
+          infra/scripts/generate-secrets.sh
+          sed -i 's/^DOMAIN=.*/DOMAIN=example.test/; s/^GEMINI_API_KEY=.*/GEMINI_API_KEY=ci/' "$ENV_FILE"
+          mkdir -p "$CERTS_DIR"
+          openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj "/CN=example.test" \
+            -keyout "$CERTS_DIR/privkey.pem" -out "$CERTS_DIR/fullchain.pem"
+      - name: Build and start
+        run: docker compose --env-file "$ENV_FILE" -f infra/docker-compose.prod.yml up -d --build --wait --wait-timeout 240
+      - name: Website and API answer through nginx; the sources are readable
+        run: |
+          site() { curl -sS --insecure --resolve example.test:443:127.0.0.1 "$@"; }
+          site --fail https://example.test/ | grep -q '<div id="root">'
+          test "$(site -o /dev/null -w '%{http_code}' https://example.test/api/v1/conversations/)" = 401
+          docker compose --env-file "$ENV_FILE" -f infra/docker-compose.prod.yml exec -T rag python -m app.ingestion validate
+      - name: Logs
+        if: failure()
+        run: docker compose --env-file "$ENV_FILE" -f infra/docker-compose.prod.yml logs --tail 60
