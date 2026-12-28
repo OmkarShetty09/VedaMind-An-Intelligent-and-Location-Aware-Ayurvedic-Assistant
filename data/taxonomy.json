@@ -724,7 +724,15 @@
       "sarata": [
        "dhatu sarata"
       ],
-      "raktagata": []
+      "raktagata": [],
+      "disorders of rasa": [],
+      "disorders of rakta": [],
+      "disorders of mamsa": [],
+      "disorders of meda": [],
+      "disorders of asthi": [],
+      "disorders of majja": [],
+      "disorders of shukra": [],
+      "vitiation of dhatu": []
      }
     },
     {
@@ -744,7 +752,21 @@
       "khavaigunya": [
        "kha vaigunya"
       ],
-      "sanga": []
+      "sanga": [],
+      "pranavaha": [],
+      "udakavaha": [],
+      "annavaha": [],
+      "rasavaha": [],
+      "raktavaha": [],
+      "mamsavaha": [],
+      "medovaha": [],
+      "asthivaha": [],
+      "majjavaha": [],
+      "shukravaha": [],
+      "mutravaha": [],
+      "purishavaha": [],
+      "swedavaha": [],
+      "dhatuvaha": []
      }
     },
     {

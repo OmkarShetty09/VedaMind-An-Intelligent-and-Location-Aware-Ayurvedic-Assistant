@@ -15,8 +15,8 @@ urgent reply, a misspelt "warfrin" passed the herb-medicine check, verse numbers
 code, and 25 invented-looking "clinical trials" were shown as evidence.
 
 **What was done.** All of these are fixed and have regression tests. The knowledge base grew from 375 passages (277 after
-removing link lists, repeats and unverified trials) to 1,850. Most come from 181 journal articles whose licence, authors
-and link are recorded.
+removing link lists, repeats and unverified trials) to 2,624: 114 more chapters of the
+Charaka and Sushruta Samhitas in translation, and 181 journal articles whose licence, authors and link are recorded.
 
 **Main risks left.** No clinician has reviewed the safety rules. No answer written by a real AI model has been measured.
 The containers have never been built or started.
@@ -28,9 +28,9 @@ Scores are a judgement; the evidence is what counts.
 | Area | Score /10 | Evidence |
 |---|---|---|
 | Architecture | 8 | Clear split between backend, answer service and web server. The existing design was kept. |
-| Code quality | 8 | 251 backend, 202 answer-service and 33 website tests pass; lint clean. |
+| Code quality | 8 | 251 backend, 207 answer-service and 33 website tests pass; lint clean. |
 | Security | 8 | No known vulnerable packages (pip-audit, npm audit). Sign-in limits, access control and token tampering retested. The access token is still in localStorage. |
-| AI / RAG reliability | 6 | Right source found for 70 of 73 questions. Measured with a stand-in for Gemini's embeddings; no live AI. |
+| AI / RAG reliability | 6 | Right source found for 88 of 93 questions. Measured with a stand-in for Gemini's embeddings; no live AI. |
 | Ayurvedic safety | 6 | 42 of 42 safety test questions handled as expected, through the running app. Only 18 interaction rules, none reviewed by a clinician. |
 | Database | 8 | Imports replace data in one transaction, refuse to shrink it by half, and resume. Restore proven. |
 | Performance | 7 | 50 people at once: no failed answers, 3.9 s for the slowest 5%, with a stand-in AI on one 4-core machine. |
@@ -45,7 +45,7 @@ Scores are a judgement; the evidence is what counts.
 |---|---|---|---|
 | Critical | 4 | 4 | 0 |
 | High | 24 | 23 | 1 (safety rules not reviewed by a clinician) |
-| Medium | 16 | 11 | 5 (no way to reset a password; token in localStorage; relevance limit not set for Gemini; non-commercial licences; containers never run) |
+| Medium | 17 | 12 | 5 (no way to reset a password; token in localStorage; relevance limit not set for Gemini; non-commercial licences; containers never run) |
 
 The first 33 findings are in [INITIAL_ASSESSMENT.md](INITIAL_ASSESSMENT.md). Found while testing the fixes:
 
@@ -53,8 +53,9 @@ The first 33 findings are in [INITIAL_ASSESSMENT.md](INITIAL_ASSESSMENT.md). Fou
 |---|---|---|
 | High | "My child swallowed a bottle of tablets" and "I stopped taking my insulin" got ordinary answers | Fixed, tested |
 | High | The local AI fallback (Ollama) could never work: it sent an empty authorization header | Fixed, tested over real HTTP |
-| Medium | "What is ama?" was stopped for anyone on warfarin, because "ama" was read as misspelt "amla" | Fixed; all 448 topic words are now tested |
+| Medium | "What is ama?" was stopped for anyone on warfarin, because "ama" was read as misspelt "amla" | Fixed; all 470 topic words are now tested |
 | Medium | In the dark theme, answers, notices and typed text were nearly invisible | Fixed, checked in a browser |
+| Medium | The import script refused to run while any source was set aside on purpose | Fixed |
 | Medium | An import stopped by the Gemini daily limit lost everything it had embedded | Fixed, tested |
 | High | No clinician has reviewed the interaction rules and emergency wording | **Open** |
 | Medium | No way to reset a forgotten password; token in localStorage; relevance limit; licences; containers never run | **Open** |

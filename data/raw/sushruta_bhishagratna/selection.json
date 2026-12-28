@@ -1,0 +1,493 @@
+{
+ "_comment": "Chapters taken from the translation: principles, anatomy, causes and signs of disease, prevention. Chapters of recipes, doses and operations are left out on purpose. 'opening' is a phrase from the chapter's first sentence as scanned.",
+ "volumes": {
+  "1": "b24758619_0001",
+  "2": "b24758619_0002",
+  "3": "b24758619_0003"
+ },
+ "chapters": [
+  {
+   "volume": 1,
+   "opening": "classification of the Ayurveda and the order",
+   "section": "Sutrasthana",
+   "number": 3,
+   "title": "Divisions of Ayurveda and plan of the Samhita"
+  },
+  {
+   "volume": 1,
+   "opening": "General Explanations",
+   "section": "Sutrasthana",
+   "number": 4,
+   "title": "Understanding what is studied"
+  },
+  {
+   "volume": 1,
+   "opening": "Preliminary measures in connection",
+   "section": "Sutrasthana",
+   "number": 5,
+   "title": "Preparations before surgery"
+  },
+  {
+   "volume": 1,
+   "opening": "different seasons of the year",
+   "section": "Sutrasthana",
+   "number": 6,
+   "title": "The seasons and their influence on health"
+  },
+  {
+   "volume": 1,
+   "opening": "Surgical Appliances",
+   "section": "Sutrasthana",
+   "number": 7,
+   "title": "Surgical appliances (Yantra)"
+  },
+  {
+   "volume": 1,
+   "opening": "instruments used in connection with a surgical",
+   "section": "Sutrasthana",
+   "number": 8,
+   "title": "Surgical instruments (Shastra)"
+  },
+  {
+   "volume": 1,
+   "opening": "practical instructions in surgical",
+   "section": "Sutrasthana",
+   "number": 9,
+   "title": "Practical training in surgery (Yogya)"
+  },
+  {
+   "volume": 1,
+   "opening": "essential qualifications of a physician",
+   "section": "Sutrasthana",
+   "number": 10,
+   "title": "Qualifications of a physician"
+  },
+  {
+   "volume": 1,
+   "opening": "treats of blood",
+   "section": "Sutrasthana",
+   "number": 14,
+   "title": "Rasa and blood (Shonita)"
+  },
+  {
+   "volume": 1,
+   "opening": "development and non-development",
+   "section": "Sutrasthana",
+   "number": 15,
+   "title": "Increase and loss of Doshas, Dhatus and Malas; Ojas"
+  },
+  {
+   "volume": 1,
+   "opening": "suppurating and non",
+   "section": "Sutrasthana",
+   "number": 17,
+   "title": "Stages of a swelling"
+  },
+  {
+   "volume": 1,
+   "opening": "salutary and non",
+   "section": "Sutrasthana",
+   "number": 20,
+   "title": "Wholesome and unwholesome regimen"
+  },
+  {
+   "volume": 1,
+   "opening": "nature of bodily humours",
+   "section": "Sutrasthana",
+   "number": 21,
+   "title": "Seats, aggravation and spread of the Doshas"
+  },
+  {
+   "volume": 1,
+   "opening": "Prognosis of an ulcer",
+   "section": "Sutrasthana",
+   "number": 23,
+   "title": "Prognosis of ulcers"
+  },
+  {
+   "volume": 1,
+   "opening": "classification of diseases according to their specific",
+   "section": "Sutrasthana",
+   "number": 24,
+   "title": "Classification of diseases (Vyadhi)"
+  },
+  {
+   "volume": 1,
+   "opening": "eight different forms of surgical",
+   "section": "Sutrasthana",
+   "number": 25,
+   "title": "The eight kinds of surgical operation"
+  },
+  {
+   "volume": 1,
+   "opening": "treats of incurable diseases",
+   "section": "Sutrasthana",
+   "number": 33,
+   "title": "Diseases that are hard to cure"
+  },
+  {
+   "volume": 1,
+   "opening": "clinical observations",
+   "section": "Sutrasthana",
+   "number": 35,
+   "title": "Examining the patient: life span, age, Agni, strength"
+  },
+  {
+   "volume": 1,
+   "opening": "classes of soil",
+   "section": "Sutrasthana",
+   "number": 37,
+   "title": "Soils for medicinal plants"
+  },
+  {
+   "volume": 1,
+   "opening": "drugs and their flavours",
+   "section": "Sutrasthana",
+   "number": 40,
+   "title": "Rasa, Guna, Virya and Vipaka"
+  },
+  {
+   "volume": 1,
+   "opening": "specific properties of drugs",
+   "section": "Sutrasthana",
+   "number": 41,
+   "title": "Substances and the five Mahabhutas"
+  },
+  {
+   "volume": 1,
+   "opening": "specific properties of flavours",
+   "section": "Sutrasthana",
+   "number": 42,
+   "title": "The six tastes (Rasa)"
+  },
+  {
+   "volume": 1,
+   "opening": "treats of food and drink",
+   "section": "Sutrasthana",
+   "number": 46,
+   "title": "Food and drink"
+  },
+  {
+   "volume": 2,
+   "opening": "diseases of the nervous system",
+   "section": "Nidanasthana",
+   "number": 1,
+   "title": "Vata Vyadhi"
+  },
+  {
+   "volume": 2,
+   "opening": "Haemorrhoids}",
+   "section": "Nidanasthana",
+   "number": 2,
+   "title": "Arshas (haemorrhoids)"
+  },
+  {
+   "volume": 2,
+   "opening": "mari (urinary calculi)",
+   "section": "Nidanasthana",
+   "number": 3,
+   "title": "Ashmari (urinary stones)"
+  },
+  {
+   "volume": 2,
+   "opening": "andaram (fistula in ano",
+   "section": "Nidanasthana",
+   "number": 4,
+   "title": "Bhagandara (fistula)"
+  },
+  {
+   "volume": 2,
+   "opening": "tham (cutaneous affections in general)",
+   "section": "Nidanasthana",
+   "number": 5,
+   "title": "Kushtha (skin diseases)"
+  },
+  {
+   "volume": 2,
+   "opening": "meha (diseases of the urinary tracts)",
+   "section": "Nidanasthana",
+   "number": 6,
+   "title": "Prameha (urinary disorders)"
+  },
+  {
+   "volume": 2,
+   "opening": "Udara (dropsy",
+   "section": "Nidanasthana",
+   "number": 7,
+   "title": "Udara (abdominal swelling)"
+  },
+  {
+   "volume": 2,
+   "opening": "(false presentations",
+   "section": "Nidanasthana",
+   "number": 8,
+   "title": "Mudha Garbha (difficult labour)"
+  },
+  {
+   "volume": 2,
+   "opening": "Vidradhi (abscess etc.)",
+   "section": "Nidanasthana",
+   "number": 9,
+   "title": "Vidradhi (abscess)"
+  },
+  {
+   "volume": 2,
+   "opening": "pa (erysipelas), Nadi",
+   "section": "Nidanasthana",
+   "number": 10,
+   "title": "Visarpa, Nadi and Stana Roga"
+  },
+  {
+   "volume": 2,
+   "opening": "Granthi (Glands",
+   "section": "Nidanasthana",
+   "number": 11,
+   "title": "Granthi, Apachi, Arbuda and Galaganda"
+  },
+  {
+   "volume": 2,
+   "opening": "(hydrocele, hernia, scrotal tumours etc)",
+   "section": "Nidanasthana",
+   "number": 12,
+   "title": "Vriddhi, Upadamsha and Shlipada"
+  },
+  {
+   "volume": 2,
+   "opening": "Kshudrarogam",
+   "section": "Nidanasthana",
+   "number": 13,
+   "title": "Kshudra Roga (minor diseases)"
+  },
+  {
+   "volume": 2,
+   "opening": "nam (fractures and dislocations",
+   "section": "Nidanasthana",
+   "number": 15,
+   "title": "Bhagna (fractures and dislocations)"
+  },
+  {
+   "volume": 2,
+   "opening": "cavity of the mouth in general",
+   "section": "Nidanasthana",
+   "number": 16,
+   "title": "Mukha Roga (diseases of the mouth)"
+  },
+  {
+   "volume": 2,
+   "opening": "science of Being in general",
+   "section": "Sharirasthana",
+   "number": 1,
+   "title": "Creation, Purusha and Prakriti"
+  },
+  {
+   "volume": 2,
+   "opening": "semen and cataminal",
+   "section": "Sharirasthana",
+   "number": 2,
+   "title": "Shukra and Artava"
+  },
+  {
+   "volume": 2,
+   "opening": "treats of pregnancy",
+   "section": "Sharirasthana",
+   "number": 3,
+   "title": "Conception and pregnancy (Garbha)"
+  },
+  {
+   "volume": 2,
+   "opening": "development of a fcetus",
+   "section": "Sharirasthana",
+   "number": 4,
+   "title": "Development of the foetus; skin, Kala, sleep and Prakriti"
+  },
+  {
+   "volume": 2,
+   "opening": "of the human body (",
+   "section": "Sharirasthana",
+   "number": 5,
+   "title": "Anatomy: counting the parts of the body"
+  },
+  {
+   "volume": 2,
+   "opening": "fically treats of the Marmas",
+   "section": "Sharirasthana",
+   "number": 6,
+   "title": "Marmas (vital points)"
+  },
+  {
+   "volume": 2,
+   "opening": "classification of Sir",
+   "section": "Sharirasthana",
+   "number": 7,
+   "title": "Sira (vessels)"
+  },
+  {
+   "volume": 2,
+   "opening": "arteries, nerves and ducts",
+   "section": "Sharirasthana",
+   "number": 9,
+   "title": "Dhamani and Srotas (channels)"
+  },
+  {
+   "volume": 2,
+   "opening": "nursing and management, etc., of pregnant",
+   "section": "Sharirasthana",
+   "number": 10,
+   "title": "Care in pregnancy and of the newborn"
+  },
+  {
+   "volume": 2,
+   "opening": "rules of hygiene and the proph",
+   "section": "Chikitsasthana",
+   "number": 24,
+   "title": "Daily conduct and prevention (Dinacharya)"
+  },
+  {
+   "volume": 2,
+   "opening": "mineral) poison",
+   "section": "Kalpasthana",
+   "number": 2,
+   "title": "Poisons from plants and minerals (Sthavara Visha)"
+  },
+  {
+   "volume": 2,
+   "opening": "virtue, etc. of) animal poisons",
+   "section": "Kalpasthana",
+   "number": 3,
+   "title": "Animal poisons (Jangama Visha)"
+  },
+  {
+   "volume": 2,
+   "opening": "specific features of the poison of a snake",
+   "section": "Kalpasthana",
+   "number": 4,
+   "title": "Snakes and the signs of a snake bite"
+  },
+  {
+   "volume": 3,
+   "opening": "diseases, viz., of the eye, etc",
+   "section": "Uttaratantra",
+   "number": 1,
+   "title": "Diseases of the eye: structure and origin"
+  },
+  {
+   "volume": 3,
+   "opening": "peculiar to the joints",
+   "section": "Uttaratantra",
+   "number": 2,
+   "title": "Diseases of the joints of the eye"
+  },
+  {
+   "volume": 3,
+   "opening": "region of the eye-lids",
+   "section": "Uttaratantra",
+   "number": 3,
+   "title": "Diseases of the eyelids"
+  },
+  {
+   "volume": 3,
+   "opening": "Sclerotic coat",
+   "section": "Uttaratantra",
+   "number": 4,
+   "title": "Diseases of the white of the eye"
+  },
+  {
+   "volume": 3,
+   "opening": "black part of the eye",
+   "section": "Uttaratantra",
+   "number": 5,
+   "title": "Diseases of the black of the eye"
+  },
+  {
+   "volume": 3,
+   "opening": "affecting the eye as a whole",
+   "section": "Uttaratantra",
+   "number": 6,
+   "title": "Diseases of the whole eye"
+  },
+  {
+   "volume": 3,
+   "opening": "peculiar to the Drishti (pupil)",
+   "section": "Uttaratantra",
+   "number": 7,
+   "title": "Diseases of the pupil and sight"
+  },
+  {
+   "volume": 3,
+   "opening": "causes and symptoms of the diseases peculiar to the ear",
+   "section": "Uttaratantra",
+   "number": 20,
+   "title": "Diseases of the ear"
+  },
+  {
+   "volume": 3,
+   "opening": "causes and symptoms of diseases of the nose",
+   "section": "Uttaratantra",
+   "number": 22,
+   "title": "Diseases of the nose"
+  },
+  {
+   "volume": 3,
+   "opening": "diseases peculiar to the region of the head",
+   "section": "Uttaratantra",
+   "number": 25,
+   "title": "Diseases of the head"
+  },
+  {
+   "volume": 3,
+   "opening": "nine diseases of infant life",
+   "section": "Uttaratantra",
+   "number": 27,
+   "title": "Graha disorders of children"
+  },
+  {
+   "volume": 3,
+   "opening": "origin of the (nine) Grahas",
+   "section": "Uttaratantra",
+   "number": 37,
+   "title": "Origin of the Grahas"
+  },
+  {
+   "volume": 3,
+   "opening": "super-human",
+   "section": "Uttaratantra",
+   "number": 60,
+   "title": "Bhuta Vidya: disorders ascribed to spirits"
+  },
+  {
+   "volume": 3,
+   "opening": "of Insanity",
+   "section": "Uttaratantra",
+   "number": 62,
+   "title": "Unmada (insanity)"
+  },
+  {
+   "volume": 3,
+   "opening": "different combinations of the (six)",
+   "section": "Uttaratantra",
+   "number": 63,
+   "title": "Combinations of the six tastes"
+  },
+  {
+   "volume": 3,
+   "opening": "Rules of Health",
+   "section": "Uttaratantra",
+   "number": 64,
+   "title": "Rules of health (Svasthavritta) and Ritucharya"
+  },
+  {
+   "volume": 3,
+   "opening": "technical terms used in this treatise",
+   "section": "Uttaratantra",
+   "number": 65,
+   "title": "Technical terms of the treatise (Tantrayukti)"
+  },
+  {
+   "volume": 3,
+   "opening": "different modifications",
+   "section": "Uttaratantra",
+   "number": 66,
+   "title": "Combinations of the Doshas"
+  }
+ ]
+}

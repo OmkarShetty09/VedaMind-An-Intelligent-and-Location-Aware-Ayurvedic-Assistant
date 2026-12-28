@@ -6,8 +6,8 @@
   "attribution_text": "Based on Sushruta Samhita, ancient Ayurvedic surgical text. Adapted for educational purposes.",
   "translation_rights": "PUBLIC_DOMAIN (classical text, adapted)",
   "text_rights": "PUBLIC_DOMAIN (original content adapted from classical sources)",
-  "verification_status": "VERIFIED",
+  "verification_status": "QUARANTINED",
   "verification_date": "2026-08-28",
   "verification_method": "Content adapted from public domain classical Ayurvedic texts for educational use",
-  "notes": "Educational adaptation of classical Ayurvedic surgical text. Original text is public domain."
+  "quarantine_reason": "Replaced by the real translation in data/raw/sushruta_bhishagratna. This summary names no edition or chapters."
 }

@@ -121,8 +121,8 @@ Do this **while the app is running** (after step 4).
    powershell -ExecutionPolicy Bypass -File scripts\windows\ingest.ps1
    ```
 
-3. Wait about **5 minutes**. Messages like *"Gemini rate limited, waiting 10s"* are normal (free tier); it retries
-   automatically. It finishes with a report ending in **Total chunks: 1850**.
+3. Wait about **10 to 20 minutes**. Messages like *"Gemini rate limited, waiting 10s"* are normal (free tier); it retries
+   automatically. It finishes with a report ending in **Total chunks: 2624**.
 
 You never need to do this again on this laptop (the data is kept in the `.localdev` folder).
 

@@ -46,7 +46,9 @@ def cmd_validate(args):
     for s in sources:
         if s["status"] == "NOT_AVAILABLE":
             continue
-        if not s["rights_ok"]:
+        if not s["rights_ok"] and "is quarantined" in s["rights_msg"]:
+            print(f"Left out on purpose: {s['rights_msg']}")  # a decision, not a mistake
+        elif not s["rights_ok"]:
             issues.append(f"  {s['name']}: {s['rights_msg']}")
         if not s["metadata_ok"]:
             issues.append(f"  {s['name']}: {s['metadata_msg']}")

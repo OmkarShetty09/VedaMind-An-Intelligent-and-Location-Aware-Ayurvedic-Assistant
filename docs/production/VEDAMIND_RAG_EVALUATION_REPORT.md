@@ -9,15 +9,24 @@ word coverage 0.60) were chosen on these same questions, so expect somewhat lowe
 
 ## Does it find the right source?
 
-Same 73 answerable and 10 off-topic questions:
+The knowledge base grew in steps, and questions were added for the new sources, so compare within a column's own questions:
 
-| | 277 passages | 1,850 passages |
-|---|---|---|
-| Right source among those found, meaning + words | 49 of 73 | **70 of 73** |
-| Right source first | not recorded | 52 of 73 |
-| Mean reciprocal rank | not recorded | 0.80 |
-| Off-topic questions stopped | 10 of 10 | 10 of 10 |
-| Words only (when Gemini embeddings are down) | 45 of 73 | 61 of 73 |
+| | 277 passages | 1,850 passages | 2,624 passages (now) |
+|---|---|---|---|
+| Answerable questions | 73 | 73 | 93 |
+| Right source among those found, meaning + words | 49 (67%) | 70 (96%) | **88 (95%)** |
+| Right source first | not recorded | 52 (71%) | 59 (63%) |
+| Mean reciprocal rank | not recorded | 0.80 | 0.74 |
+| Off-topic questions stopped | 10 of 10 | 10 of 10 | 10 of 10 |
+| Words only (when Gemini embeddings are down) | 45 (62%) | 61 (84%) | 71 (76%) |
+
+"First" falls as the base grows partly because several sources now answer the same question, while only the listed ones
+count. Two expected answers were changed when their source was replaced or joined by a fuller one: "What is Kshara Sutra in
+Sushruta Samhita?" and "What qualities does Charaka give for vata, pitta and kapha?".
+
+Not found among the first eight: "What does Charaka Samhita say about the origin of Ayurveda?", "dosha kya hota hai",
+"Which diseases of the eyelids are described in Ayurveda?", "How did surgeons in ancient India practise their skills?" and
+"Which srotas does Charaka describe and where do they begin?". The reader still gets other sources on the subject.
 
 Original code against the new code, on the first 53 questions and the original sources:
 
@@ -34,8 +43,8 @@ The original could never call a question off-topic: its limit was below the lowe
 
 | Measure | Result |
 |---|---|
-| Handled as expected | 128 of 129 |
-| Right passage among the sources shown | 69 of 73 |
+| Handled as expected | 148 of 149 |
+| Right passage among the sources shown | 87 of 93 |
 | Failed requests | 0 |
 | Citations to sources that do not exist | Removed by code; tested, also with a model that invents them |
 | Unsupported statements, accuracy of written answers | **Not measured** (no AI key) |
@@ -44,11 +53,16 @@ The original could never call a question off-topic: its limit was below the lowe
 
 | Layer | Content | Label shown |
 |---|---|---|
-| Classical | Charaka Samhita, New Edition | classical |
+| Classical | Charak Samhita New Edition: 46 chapters (Sutra, Nidana, Vimana, Sharira), with verse numbers | classical |
+| Classical | Sushruta Samhita, translated by K. L. Bhishagratna, 1907-1916: 69 chapters | classical |
 | Reference | Ayurwiki: concepts, herbs, medicines, yoga, traditions | wiki |
 | Ayurveda research | 157 articles: 71 on classical concepts, 59 reviews, 27 clinical studies | per article |
 | Modern medicine, kept separate | 24 medical reviews | medical review |
-| Summaries | Sushruta, Ashtanga Hridaya, Bhavaprakasha, Nighantus: short, no edition given | unreferenced summary |
+| Summaries | Ashtanga Hridaya, Bhavaprakasha, Nighantus: short, no edition given | unreferenced summary |
+
+From the two classics only principles, anatomy, causes and signs of disease and prevention were taken. Chapters of
+recipes, doses and operations were left out, and so were single sentences that give amounts. Sushruta was read from scans:
+damaged passages were dropped, but single words can still be wrong.
 
 Each article was checked for licence, retraction, readable text and length. Doses and trial protocols are left out. The
 answers are told to keep tradition and modern research apart, and not to present one study as proof.
@@ -58,20 +72,18 @@ the 24 medical reviews. A paid or advertising-funded VedaMind would have to remo
 
 ## Topics
 
-`data/taxonomy.json` holds the 38 topics of Domains A, B and C, with 448 spellings in English, Hindi and Kannada. All 38
+`data/taxonomy.json` holds the 38 topics of Domains A, B and C, with 470 spellings in English, Hindi and Kannada. All 38
 have sources. Passages carry their topics.
 
-| Thin topics | Passages | Documents |
+| Thinnest topics | Passages | Documents |
 |---|---|---|
-| Srotas involvement in disease | 1 | 1 |
-| Vikriti | 5 | 3 |
-| Purvarupa | 8 | 4 |
-| Upashaya and Anupashaya | 9 | 3 |
-| Dhatu involvement in disease | 14 | 4 |
+| Vikriti | 8 | 4 |
+| Upashaya and Anupashaya | 10 | 4 |
+| Dhatu involvement in disease | 17 | 6 |
+| Srotas involvement in disease (1 passage before Charaka was added) | 23 | 13 |
 
 The eight branches are covered as topics, not yet as the detailed tree of subcategories, conditions and references the
-expansion brief asks for. That needs the rest of the brief, and the public-domain translations of Sushruta and others,
-which are on sites this environment cannot reach.
+expansion brief asks for. Ashtanga Hridaya still has only a short summary; a translation that may be reused has not been looked for yet.
 
 ## Changes to retrieval
 

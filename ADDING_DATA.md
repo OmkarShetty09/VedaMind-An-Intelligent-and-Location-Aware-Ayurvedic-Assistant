@@ -225,4 +225,7 @@ Articles from PubMed Central are not converted by hand:
    or whose licence does not allow changes, and records authors, journal, link and licence for the citation.
 3. Ingest as usual, then run `python -m app.evaluation.coverage` and `python -m app.evaluation.retrieval`.
 
+The two classical translations are built the same way, from the chapters named in their `selection.json`:
+`python -m app.ingestion.charaka` and `python -m app.ingestion.sushruta`.
+
 Topics are in `data/taxonomy.json`. Add spellings and Hindi/Kannada names there; a passage gets its topics when ingested.

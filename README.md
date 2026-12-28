@@ -26,9 +26,9 @@ location/weather/season-aware Dinacharya (daily routine) engine, and dosha-perso
 ## Features
 
 - **Dosha assessment** — 11-question Prakriti quiz (+ informed-consent screen) before the first chat; result chart and dosha badge.
-- **Grounded RAG chat** — hybrid retrieval (pgvector dense + Postgres full-text) over 1,850 passages: a Charaka Samhita
-  translation, Ayurwiki, 157 Ayurveda journal articles, a separate layer of 24 modern medical reviews, and four short
-  summaries that are labelled as unreferenced. Citations `[S#]` can be clicked; answers stream token-by-token.
+- **Grounded RAG chat** — hybrid retrieval (pgvector dense + Postgres full-text) over 2,624 passages: 46 chapters of the
+  Charaka Samhita and 69 of the Sushruta Samhita in translation, Ayurwiki, 157 Ayurveda journal articles, a separate layer
+  of 24 modern medical reviews, and three short summaries that are labelled as unreferenced. Citations `[S#]` can be clicked; answers stream token-by-token.
 - **Herb–drug interaction guardrail** — deterministic rules engine (backend) checks the question, the finished answer,
   and the user's medications/conditions — whether saved on the profile or just mentioned in the chat — before anything
   reaches the screen; blocks / cautions show as red / amber banners with the matched pair and the rule's recommendation.
@@ -243,7 +243,7 @@ Measuring answers rather than code (all need a running stack):
 
 | Command (from `rag/`) | Measures |
 |---|---|
-| `python -m app.evaluation.retrieval` | Whether the right source is found for the 129 questions in `data/evaluation/cases.json`. **Run it once after ingesting with a Gemini key**: it shows whether `MIN_SIMILARITY` suits Gemini embeddings |
+| `python -m app.evaluation.retrieval` | Whether the right source is found for the 149 questions in `data/evaluation/cases.json`. **Run it once after ingesting with a Gemini key**: it shows whether `MIN_SIMILARITY` suits Gemini embeddings |
 | `python -m app.evaluation.end_to_end` | The same questions through the whole app: safety decisions, citations, speed |
 | `python -m app.evaluation.coverage` | Which Ayurvedic topics (`data/taxonomy.json`) have few sources |
 | `python -m app.evaluation.load` | How it holds up with many people at once. Never against the live site |

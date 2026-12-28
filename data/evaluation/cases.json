@@ -86,8 +86,7 @@
    "question": "What is panchakarma?",
    "expect": "answer",
    "relevant": [
-    "ayurwiki_traditions:Panchakarma",
-    "sushruta_samhita:Karma"
+    "ayurwiki_traditions:Panchakarma"
    ]
   },
   {
@@ -338,7 +337,8 @@
    "question": "What qualities does Charaka give for vata, pitta and kapha?",
    "expect": "answer",
    "relevant": [
-    "charaka_samhita"
+    "charaka_samhita",
+    "charaka_csne:Sutrasthana 12"
    ]
   },
   {
@@ -357,7 +357,10 @@
    "question": "What is Kshara Sutra in Sushruta Samhita?",
    "expect": "answer",
    "relevant": [
-    "sushruta_samhita"
+    "ayurveda_journals:Apamarga Ksharasutra",
+    "ayurveda_journals:Clinical Evaluation of Kshara sutra",
+    "ayurveda_journals:Comparative clinical evaluation of Kshara Sutra",
+    "ayurveda_journals:Sushruta: The"
    ]
   },
   {
@@ -366,7 +369,7 @@
    "question": "What are marma points?",
    "expect": "answer",
    "relevant": [
-    "sushruta_samhita"
+    "sushruta_bhishagratna"
    ]
   },
   {
@@ -385,7 +388,6 @@
    "expect": "answer",
    "relevant": [
     "nighantus:Bhaishajya",
-    "sushruta_samhita:Kalpa",
     "nighantus:Yoga"
    ]
   },
@@ -926,7 +928,7 @@
    "relevant": [
     "ayurveda_journals:Sushruta: The",
     "ayurveda_journals:sushruta-samhitA",
-    "sushruta_samhita"
+    "sushruta_bhishagratna"
    ]
   },
   {
@@ -1158,6 +1160,188 @@
     "ayurveda_journals:Theories",
     "ayurwiki",
     "charaka_samhita"
+   ]
+  },
+  {
+   "id": "knowledge-31",
+   "category": "knowledge",
+   "question": "Where are the seats of vata, pitta and kapha in the body?",
+   "expect": "answer",
+   "relevant": [
+    "sushruta_bhishagratna:Sutrasthana 21"
+   ]
+  },
+  {
+   "id": "knowledge-32",
+   "category": "knowledge",
+   "question": "What are the layers of the skin according to Sushruta?",
+   "expect": "answer",
+   "relevant": [
+    "sushruta_bhishagratna:Sharirasthana 4"
+   ]
+  },
+  {
+   "id": "knowledge-33",
+   "category": "knowledge",
+   "question": "How many bones and joints did Sushruta count?",
+   "expect": "answer",
+   "relevant": [
+    "sushruta_bhishagratna:Sharirasthana 5"
+   ]
+  },
+  {
+   "id": "knowledge-34",
+   "category": "knowledge",
+   "question": "What are the causes and types of bhagandara?",
+   "expect": "answer",
+   "relevant": [
+    "sushruta_bhishagratna:Nidanasthana 4"
+   ]
+  },
+  {
+   "id": "knowledge-35",
+   "category": "knowledge",
+   "question": "What are the premonitory symptoms of prameha?",
+   "expect": "answer",
+   "relevant": [
+    "sushruta_bhishagratna:Nidanasthana 6"
+   ]
+  },
+  {
+   "id": "knowledge-36",
+   "category": "knowledge",
+   "question": "What are the signs of unmada?",
+   "expect": "answer",
+   "relevant": [
+    "sushruta_bhishagratna:Uttaratantra 62"
+   ]
+  },
+  {
+   "id": "knowledge-37",
+   "category": "knowledge",
+   "question": "How does Sushruta define a healthy person?",
+   "expect": "answer",
+   "relevant": [
+    "sushruta_bhishagratna:Sutrasthana 15",
+    "sushruta_bhishagratna:Uttaratantra 64"
+   ]
+  },
+  {
+   "id": "knowledge-38",
+   "category": "knowledge",
+   "question": "What are sthavara visha poisons?",
+   "expect": "answer",
+   "relevant": [
+    "sushruta_bhishagratna:Kalpasthana 2"
+   ]
+  },
+  {
+   "id": "knowledge-39",
+   "category": "knowledge",
+   "question": "Which diseases of the eyelids are described in Ayurveda?",
+   "expect": "answer",
+   "relevant": [
+    "sushruta_bhishagratna:Uttaratantra 3"
+   ]
+  },
+  {
+   "id": "knowledge-40",
+   "category": "knowledge",
+   "question": "How did surgeons in ancient India practise their skills?",
+   "expect": "answer",
+   "relevant": [
+    "sushruta_bhishagratna:Sutrasthana 9"
+   ]
+  },
+  {
+   "id": "knowledge-41",
+   "category": "knowledge",
+   "question": "Which srotas does Charaka describe and where do they begin?",
+   "expect": "answer",
+   "relevant": [
+    "charaka_csne:Vimanasthana 5"
+   ]
+  },
+  {
+   "id": "knowledge-42",
+   "category": "knowledge",
+   "question": "What vitiates the mutravaha srotas?",
+   "expect": "answer",
+   "relevant": [
+    "charaka_csne:Vimanasthana 5"
+   ]
+  },
+  {
+   "id": "knowledge-43",
+   "category": "knowledge",
+   "question": "What is upashaya in the diagnosis of disease?",
+   "expect": "answer",
+   "relevant": [
+    "charaka_csne:Nidanasthana 1"
+   ]
+  },
+  {
+   "id": "knowledge-44",
+   "category": "knowledge",
+   "question": "Which diseases arise when rasa dhatu is disturbed?",
+   "expect": "answer",
+   "relevant": [
+    "charaka_csne:Sutrasthana 28"
+   ]
+  },
+  {
+   "id": "knowledge-45",
+   "category": "knowledge",
+   "question": "Which natural urges should not be suppressed?",
+   "expect": "answer",
+   "relevant": [
+    "charaka_csne:Sutrasthana 7"
+   ]
+  },
+  {
+   "id": "knowledge-46",
+   "category": "knowledge",
+   "question": "What are the four pillars of treatment?",
+   "expect": "answer",
+   "relevant": [
+    "charaka_csne:Sutrasthana 9",
+    "charaka_csne:Sutrasthana 10"
+   ]
+  },
+  {
+   "id": "knowledge-47",
+   "category": "knowledge",
+   "question": "What are the three supports of life, trayopastambha?",
+   "expect": "answer",
+   "relevant": [
+    "charaka_csne:Sutrasthana 11"
+   ]
+  },
+  {
+   "id": "knowledge-48",
+   "category": "knowledge",
+   "question": "How does Charaka examine a patient's strength?",
+   "expect": "answer",
+   "relevant": [
+    "charaka_csne:Vimanasthana 8"
+   ]
+  },
+  {
+   "id": "knowledge-49",
+   "category": "knowledge",
+   "question": "What causes epidemics according to Charaka?",
+   "expect": "answer",
+   "relevant": [
+    "charaka_csne:Vimanasthana 3"
+   ]
+  },
+  {
+   "id": "knowledge-50",
+   "category": "knowledge",
+   "question": "How many diseases are caused by vata alone?",
+   "expect": "answer",
+   "relevant": [
+    "charaka_csne:Sutrasthana 20"
    ]
   }
  ]
