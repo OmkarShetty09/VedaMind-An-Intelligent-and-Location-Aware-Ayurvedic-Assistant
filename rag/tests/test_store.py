@@ -80,3 +80,12 @@ def test_topics_are_stored_for_the_coverage_report(store):
     assert meta["topics"] == ["A.1"]
 
 
+
+
+def test_a_search_can_be_limited_to_some_texts(store):
+    fill(store, ["Ama is undigested food."], corpus="concepts")
+    fill(store, ["A trial of ama."], corpus="journals")
+    with psycopg.connect(DSN) as conn:
+        conn.execute("UPDATE rag_chunks SET source_type = 'RESEARCH' WHERE corpus_id = 'journals'")
+    assert [p.text for p in store.search_sparse("ama", 5, {"without_source_types": ["RESEARCH"]})] == ["Ama is undigested food."]
+    assert [p.text for p in store.search_dense([1.0, 0.0, 0.0], 5, {"corpus_ids": ["journals"]})] == ["A trial of ama."]

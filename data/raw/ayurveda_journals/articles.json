@@ -635,6 +635,1094 @@
   {
    "pmcid": "PMC3336680",
    "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3733209",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3331527",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC2924985",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3803118",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC9475339",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3202259",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3968701",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC2952295",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC4213962",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3764884",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC4296438",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3331283",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3221060",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3665188",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC4815005",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3202255",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC4649574",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC4895753",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3215416",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC4518420",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC6153915",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3326894",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3331294",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3202264",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC4005220",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC3215319",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3902587",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3331513",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3296348",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3331427",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3215370",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC7685262",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3361923",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC4784120",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC4687236",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC5041388",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3202254",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3215327",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC12631390",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC12735892",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC3331174",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3968702",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3902595",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC4649569",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3361933",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3326895",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC3764887",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3335207",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC5084543",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3331182",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3336542",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3331205",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC5541466",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3331419",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3764873",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC4687231",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3336432",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC5041390",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC4213969",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3331430",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC9011054",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3665100",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC4535068",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3331314",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC3221059",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3326873",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC4784118",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3202250",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC8966764",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC11297191",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC4649567",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC4784126",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC6521746",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3764886",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3326791",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3665193",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC13222469",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC3635207",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC9261995",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC7685265",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC5688832",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC7216187",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3361928",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC4213966",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC4492016",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3821248",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC4279288",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC3131777",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC4649572",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3331512",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC4687235",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC13821019",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3331023",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC4687240",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC12563631",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC7210823",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC8966757",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC4389386",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3331301",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC3968692",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC6454916",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC12991589",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3336313",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3296342",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3705701",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3667434",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3331027",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3221071",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3202256",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC2721488",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC10372387",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC9638656",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC5541463",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3330849",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3667437",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3330949",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC4204292",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3202262",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC4687233",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC4140026",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3202258",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC13506815",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC3221070",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3331149",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3326881",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3611647",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC13539035",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC13120830",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3215414",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3611644",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC5688834",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC10853397",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC5688833",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC5987893",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC3221066",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3456864",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3149399",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3221068",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC12937324",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC3665207",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC5795683",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3331310",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3296338",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3330914",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3215328",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3611626",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3821243",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3644750",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3330996",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC4389388",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC5628820",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC13824948",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC3968698",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC4213967",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3326884",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3215317",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC4535069",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC13035300",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC3202257",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC11484894",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC6454908",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3456865",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3331253",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC13507822",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3326883",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC11016165",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC6153908",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC4492017",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC7210826",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3764885",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3202266",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC12231980",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3361931",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC5954249",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3221061",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3361920",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3330887",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3764867",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC7210818",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3611639",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3371556",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3215424",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC6454913",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3331432",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3764877",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC11805180",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3131772",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC3331370",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC7685257",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3326878",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC4204287",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC10281248",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3331177",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3331508",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3331337",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC8454998",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC13199814",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3331264",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3202251",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3807959",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC12361723",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC4995853",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC4895755",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC5822976",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3221064",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3149400",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC12780516",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC6287402",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3331399",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC7210820",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC13591443",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3296336",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC4719493",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC2954390",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC13092078",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3665092",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC4296431",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC4204288",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC6153916",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC4649565",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC4895756",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3149388",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3215322",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC5541460",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC11073818",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3059445",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3336571",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3821241",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC11487230",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3215425",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3331360",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3221063",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3331309",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC6454910",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3331433",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3705696",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC6153912",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3830173",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC4213964",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3326893",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC13470167",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC4492018",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC2876924",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC4649575",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3764882",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC3331560",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3151394",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC13196315",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC6891991",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC4687237",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3330998",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3221069",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3331267",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC3361919",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3326874",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC3202253",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC3202268",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC4279317",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC6369608",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3151377",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3215412",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC4687228",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC5954254",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC8471560",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3665196",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3172459",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3456847",
+   "kind": "clinical"
+  },
+  {
+   "pmcid": "PMC11213455",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC3737449",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC3902586",
+   "kind": "review"
+  },
+  {
+   "pmcid": "PMC7559905",
+   "kind": "concept"
+  },
+  {
+   "pmcid": "PMC13364767",
+   "kind": "review"
   }
  ]
 }

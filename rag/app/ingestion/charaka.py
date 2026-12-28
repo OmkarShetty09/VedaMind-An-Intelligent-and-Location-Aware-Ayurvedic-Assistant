@@ -5,6 +5,8 @@
 data/raw/charaka_csne/selection.json names the chapters. Each page is downloaded (or read from DIR/<page>.html), its
 licence is checked, and the English translation and the section on principles are kept. The Sanskrit, the
 transliteration and the applied commentary are left out, and so are sentences that give amounts of medicines.
+A chapter with "until" is kept only up to that heading: the chapters on treatment open with the causes, signs and
+course of a disease, and only that part is wanted.
 """
 
 import argparse
@@ -71,7 +73,7 @@ class _Page(HTMLParser):
             self._parts.append(data)
 
 
-def chapter_text(page: str) -> str:
+def chapter_text(page: str, until: str | None = None) -> str:
     """The translation and the principles of one chapter page, with verse numbers written out."""
     if "creativecommons.org/licenses/by-nc-sa/4.0" not in page:
         raise ValueError("the page does not state the expected licence")
@@ -79,9 +81,12 @@ def chapter_text(page: str) -> str:
     parser.feed(page)
     parser.close()
     out: list[str] = []
-    inside = False
+    inside = stopped = False
     for kind, text in parser.blocks:
         if kind == "heading":
+            if inside and until and text.startswith(until):
+                stopped = True
+                break
             if _FIRST_PART.search(text):
                 inside = True
                 continue
@@ -96,6 +101,10 @@ def chapter_text(page: str) -> str:
             text = re.sub(r"\s*\[(\d+(?:\s?[-\u2013,]\s?\d+)*)\]", r" (verse \1)", text)
             if text:
                 out.append(f"- {text}" if kind == "item" else text)
+    if until and not stopped:
+        raise ValueError(f"no heading starts with {until!r}")  # the treatments would slip in
+    if out and out[-1].startswith("## "):
+        out.pop()
     if len(" ".join(out).split()) < 300:
         raise ValueError("no translation found on the page")
     return "\n\n".join(out)
@@ -113,7 +122,7 @@ def build(corpus_dir: Path, folder: Path | None = None) -> list[tuple[str, int]]
             page = reply.text
             time.sleep(1)  # one small academic site
         try:
-            text = chapter_text(page)
+            text = chapter_text(page, c.get("until"))
         except ValueError as exc:
             raise ValueError(f"{c['page']}: {exc}") from exc
         title = f"{c['section']} {c['number']}: {c['title']}"

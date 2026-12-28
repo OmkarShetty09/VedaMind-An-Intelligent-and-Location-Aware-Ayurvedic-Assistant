@@ -1343,6 +1343,228 @@
    "relevant": [
     "charaka_csne:Sutrasthana 20"
    ]
+  },
+  {
+   "id": "knowledge-51",
+   "category": "knowledge",
+   "question": "What are the early signs of fever in Ayurveda?",
+   "expect": "answer",
+   "relevant": [
+    "charaka_csne:Chikitsasthana 3",
+    "charaka_csne:Nidanasthana 1"
+   ]
+  },
+  {
+   "id": "knowledge-52",
+   "category": "knowledge",
+   "question": "What happens when jwara enters the deeper dhatus?",
+   "expect": "answer",
+   "relevant": [
+    "charaka_csne:Chikitsasthana 3"
+   ]
+  },
+  {
+   "id": "knowledge-53",
+   "category": "knowledge",
+   "question": "What are the eighteen kinds of kushtha?",
+   "expect": "answer",
+   "relevant": [
+    "charaka_csne:Chikitsasthana 7"
+   ]
+  },
+  {
+   "id": "knowledge-54",
+   "category": "knowledge",
+   "question": "What are the four causes of rajayakshma?",
+   "expect": "answer",
+   "relevant": [
+    "charaka_csne:Chikitsasthana 8",
+    "charaka_csne:Nidanasthana 6"
+   ]
+  },
+  {
+   "id": "knowledge-55",
+   "category": "knowledge",
+   "question": "How is tamaka shwasa described by Charaka?",
+   "expect": "answer",
+   "relevant": [
+    "charaka_csne:Chikitsasthana 17"
+   ]
+  },
+  {
+   "id": "knowledge-56",
+   "category": "knowledge",
+   "question": "How are the dhatus formed one after another from food?",
+   "expect": "answer",
+   "relevant": [
+    "charaka_csne:Chikitsasthana 15",
+    "charaka_csne:Sutrasthana 28"
+   ]
+  },
+  {
+   "id": "knowledge-57",
+   "category": "knowledge",
+   "question": "What are the signs when vata settles in the bones and marrow?",
+   "expect": "answer",
+   "relevant": [
+    "charaka_csne:Chikitsasthana 28"
+   ]
+  },
+  {
+   "id": "knowledge-58",
+   "category": "knowledge",
+   "question": "What happens when vata is covered by pitta or kapha?",
+   "expect": "answer",
+   "relevant": [
+    "charaka_csne:Chikitsasthana 28"
+   ]
+  },
+  {
+   "id": "knowledge-59",
+   "category": "knowledge",
+   "question": "What are the five types of pandu roga?",
+   "expect": "answer",
+   "relevant": [
+    "charaka_csne:Chikitsasthana 16"
+   ]
+  },
+  {
+   "id": "knowledge-60",
+   "category": "knowledge",
+   "question": "How does kamala develop from pandu?",
+   "expect": "answer",
+   "relevant": [
+    "charaka_csne:Chikitsasthana 16"
+   ]
+  },
+  {
+   "id": "knowledge-61",
+   "category": "knowledge",
+   "question": "What are the premonitory signs of prameha?",
+   "expect": "answer",
+   "relevant": [
+    "charaka_csne:Chikitsasthana 6",
+    "charaka_csne:Nidanasthana 4"
+   ]
+  },
+  {
+   "id": "knowledge-62",
+   "category": "knowledge",
+   "question": "How does superficial vatarakta differ from deep vatarakta?",
+   "expect": "answer",
+   "relevant": [
+    "charaka_csne:Chikitsasthana 29"
+   ]
+  },
+  {
+   "id": "knowledge-63",
+   "category": "knowledge",
+   "question": "What are the five kinds of cough in Charaka Samhita?",
+   "expect": "answer",
+   "relevant": [
+    "charaka_csne:Chikitsasthana 18"
+   ]
+  },
+  {
+   "id": "knowledge-64",
+   "category": "knowledge",
+   "question": "What are the eight kinds of udara roga?",
+   "expect": "answer",
+   "relevant": [
+    "charaka_csne:Chikitsasthana 13"
+   ]
+  },
+  {
+   "id": "knowledge-65",
+   "category": "knowledge",
+   "question": "Why does trishna, abnormal thirst, arise?",
+   "expect": "answer",
+   "relevant": [
+    "charaka_csne:Chikitsasthana 22"
+   ]
+  },
+  {
+   "id": "knowledge-66",
+   "category": "knowledge",
+   "question": "What are the signs of grahani roga of the vata type?",
+   "expect": "answer",
+   "relevant": [
+    "charaka_csne:Chikitsasthana 15"
+   ]
+  },
+  {
+   "id": "knowledge-67",
+   "category": "knowledge",
+   "question": "How does visarpa spread through the body?",
+   "expect": "answer",
+   "relevant": [
+    "charaka_csne:Chikitsasthana 21"
+   ]
+  },
+  {
+   "id": "knowledge-68",
+   "category": "knowledge",
+   "question": "What is urustambha?",
+   "expect": "answer",
+   "relevant": [
+    "charaka_csne:Chikitsasthana 27"
+   ]
+  },
+  {
+   "id": "knowledge-69",
+   "category": "knowledge",
+   "question": "What does Ayurveda learn from examining stool?",
+   "expect": "answer",
+   "relevant": [
+    "ayurveda_journals:A review on Purisha Pariksha in Ayurveda (Ayu, 2015)"
+   ]
+  },
+  {
+   "id": "knowledge-70",
+   "category": "knowledge",
+   "question": "How does Ayurveda explain the physiology of vision?",
+   "expect": "answer",
+   "relevant": [
+    "ayurveda_journals:Conceptual analysis of Physiology of vision in Ayurveda (J Ayurveda Integr Med, 2014)"
+   ]
+  },
+  {
+   "id": "knowledge-71",
+   "category": "knowledge",
+   "question": "What is garavisha?",
+   "expect": "answer",
+   "relevant": [
+    "ayurveda_journals:Physiological concept of hapten-carrier adduct vis-a-vis Garavisha (Ayu, 2017)"
+   ]
+  },
+  {
+   "id": "knowledge-72",
+   "category": "knowledge",
+   "question": "What is satkaryavada?",
+   "expect": "answer",
+   "relevant": [
+    "ayurveda_journals:Application of Satkaryavada based on theory of Karya-Karana Vada (Ayu, 2011)",
+    "ayurveda_journals:Concept of Satkaaryavaada in Darshana and its application in Ayurveda (Ayu, 2013)"
+   ]
+  },
+  {
+   "id": "knowledge-73",
+   "category": "knowledge",
+   "question": "What happens to health when meals are taken irregularly, as in vishamashana?",
+   "expect": "answer",
+   "relevant": [
+    "ayurveda_journals:Effect of Vishamashana on health: A survey study (Ayu, 2016)"
+   ]
+  },
+  {
+   "id": "knowledge-74",
+   "category": "knowledge",
+   "question": "What is dhatu sarata?",
+   "expect": "answer",
+   "relevant": [
+    "ayurveda_journals:Concept of Sukha (comfort) mentioned in Dhatusarata (tissue excellence) w.s.r. to vocational guidance (Ayu, 2014)",
+    "charaka_csne:Vimanasthana 8"
+   ]
   }
  ]
 }

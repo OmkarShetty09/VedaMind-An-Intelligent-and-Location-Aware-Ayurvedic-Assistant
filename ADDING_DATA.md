@@ -228,4 +228,17 @@ Articles from PubMed Central are not converted by hand:
 The two classical translations are built the same way, from the chapters named in their `selection.json`:
 `python -m app.ingestion.charaka` and `python -m app.ingestion.sushruta`.
 
+### Sources you may use but not pass on
+
+Anything committed here is published. Text that may not be passed on (NoDerivatives licences, or no licence stated) therefore
+stays out of git. `data/raw/ayurveda_journals_local/` shows how: the list of articles is committed, the text is in
+`.gitignore`, and each person builds it for themselves, for private study and project work only:
+
+```bash
+python -m app.ingestion.pmc ayurveda_journals_local   # 47 articles, 439 passages
+python -m app.ingestion ingest --corpus ayurveda_journals_local
+```
+
+Do not do this on a public website: its visitors would be shown the text.
+
 Topics are in `data/taxonomy.json`. Add spellings and Hindi/Kannada names there; a passage gets its topics when ingested.

@@ -5612,8 +5612,6 @@ Rasas influence dosha which influence health and disease. For example: madhura, 
 
 - Guidelines for a person to evaluate the type and quantity of food to be eaten, along with the time and the method of ingestion is provided below in Figure 1.
 
-## TABLE -2. Ahara Vidhi Vidhaana
-
 # Vimanasthana 2: Quantity of food and Ama
 
 Now we shall expound the chapter "Trividhakukshiya Vimana"(Three parts of abdomen and principles of diet). Thus said Lord Atreya. (verse 1-2)
@@ -9223,3 +9221,2873 @@ Thus, ends the eight chapter of the Sharira Sthana of Agnivesha’s work as reda
 - Garbhini udavarta, a condition caused due to reverse movement of apana vata can have implications during child birth. (verse 29)
 
 - In children, the dosha, dushya etc. causing the disease are the same as that in adults, the only difference being drug dosage. (verse 65)
+
+# Chikitsasthana 3: Fever (Jwara): kinds, stages and dhatus involved
+
+Now we shall expound the chapter "Jwara Chikitsa" (Management of different types of fever). Thus said lord Atreya. (verse 1-2)
+
+## Queries of Agnivesha
+
+Punarvasu, who was free from all types of diseases (jwara) and was having complete peace of mind, was sitting in a lonely place; where Agnivesha approached him and asked his queries about jwara with a modest namaskar (greeting, with hands folded).
+
+Oh lord! You have already stated earlier that (in Nidana Sthana) “jwara afflicts the body, senses and the mind, is the first disease to be manifested, and is the principal and the most powerful disease.” This enemy of human beings is invariably associated with the birth and death of creatures. Therefore, kindly elucidate the following points for the benefit of the humanity –
+
+- Prakriti or the nature of the disease
+
+- Pravritti or origin of the disease
+
+- Prabhava, the sequels of the disease
+
+- Karana or the causative factors
+
+- Purvarupa or the premonitory signs and symptoms
+
+- Adhisthana or place of manifestation
+
+- Bala kala or its severity and the time of manifestation
+
+- Atma lakshana or cardinal features which are invariably associated with this disease
+
+- Details of classification (vidhi bheda)
+
+- Signs and symptoms of each type of the disease
+
+- Sign and symptoms of ama jwara i.e. primary stage of the disease
+
+- Sign and symptoms of jirna jwaraa i.e. chronic stage
+
+- Drugs for the treatment of the disease
+
+- Various therapeutic procedures
+
+- Signs and symptoms that are manifested when the fever is getting cured, or when it is alleviated – both separately
+
+- The duration for which the patient who has become free from a disease has to avoid certain regimens and the reasons for that
+
+- The reasons for the reattack of the fever after it has subsided
+
+After hearing this statement of Agnivesha, the preceptor (Atreya) replied: “all these will be explained in this chapter on the description of fever. Oh benevolent one, listen to the details.” (verse 3-10)
+
+## Synonyms of jwara
+
+Jwara, vikara, roga, vyadhi and atanka – these terms are synonymous and used to indicate this condition. (verse 11)
+
+## Prakriti or nature of jwara
+
+The three physical doshas and the two manasika doshas are the natural factors responsible for jwara (prakriti) as jwara cannot originate in a person having the balance of these three dosha (nirdosha – in the state of homeostasis). Therefore, these sharirika and manasika doshas are the prakriti of jwara.
+
+Kshaya (emaciation), tama (feeling of entering into darkness), jwara, papma (manifestations of the sinful acts) and mrityu (death) are all the various presentations of Yamaraja (lord of deaths). These are the causes of death (panchatva) in individuals suffering from various grievances, due to their own deeds and hence have been accepted as equivalent to Yama (lord of death). In this way the prakriti (basic nature) of jwara has been described. (verse 12-13)
+
+## Pravritti (origin of the disease)
+
+The origin of jwara is because of the tendency for greed or attachment (parigraha). It has been described earlier in the Nidana Sthana that the origin of jwara resulted from the ferocious wrath of Rudra (Lord Shiva).
+
+During the Treta Yuga (second age) Lord Shiva took a vow of not manifesting anger or wrath for one thousand celestial years. During this time the asuras (the demons) indulged in the creating obstruction, playing mischiefs and destroying the sacrament and the meditation of the rishis (sages). Daksha Prajapati was capable of combating these demons but he ignored his duties of opposing those demons and further organized a yajna (ritual of sacrifice) in which he did not offer any share to Lord Shiva in spite of being told to do so by the other lords. He even did not chant the hymns (richa) described in the veda of lord Shiva which provide fulfilment to the desired objective of yajna and even did not offer ahuti (pouring of ghee in the sacrificial fire) to Lord Shiva. Lord Shiva perceived whole of this situation regarding Daksha Prajapati’s non observance of rules and became angry. He then brought forward his Raudra (wrathful) bhava (nature) and opened his third eye, destroying all those demons by burning them and further gave rise to a child like form named Virabhadra to his wrath, who was stuffed with his anger and was capable of destroying the yajna of Daksha. That child demolished the yajna of Daksha Prajapati as a result of which the gods got afflicted with burning sensation and pain and started running in different directions and became afflicted. Then the gods along with the seven rishis offered those substantial hymns to Lord Shiva till he became pleased and switched over to his Shiva (the compassionate or benevolent and auspicious) form. When it was known that Lord Shiva is returned to his auspicious disposition, then Virabhadra who was produced from the wrathful fire of Lord Shiva, who had three heads and nine eyes, used ash as his weapon, had the flame of his fire as his garland, was wrathful, had frightful and small thighs and stomach approached lord Shiva with folded hands and enquired about his future work. Lord Shiva replied to him that “you will become jwara in this world and afflict people in the beginning of life – at birth and at the time of death and will also afflict those who will resort to erratic regimen.” (verse 14-25)
+
+## Prabhava, the sequels of the disease
+
+Santapa (feeling of heat or raised temperature), aruchi (anorexia), trishna (morbid thirst), angamarda (body ache), hrid vyatha (pain in the cardiac region) – these are the invariable manifestations of jwara. At the time of birth and death, jwara is manifested in the form of tamas (moha- altered state of consciousness). In this way the prakriti (nature), pravritti (origin) and the prabhava (invariable manifestations) of jwara are described. (verse 26-27)
+
+Earlier in the Nidana Sthana the etiological factors for each of the eight varieties of jwara have been described separately. (verse 27)
+
+## Premonitory symptoms of jwara
+
+Laziness, lacrimation, yawning, heaviness, mental fatigue, uncertainty and intolerance about the liking and disliking for the heat, sun, wind and water; indigestion, anorexia, depletion in strength, complexion, and slight change in conduct, are the premonitory signs and symptoms of jwara. (verse 28-29)
+
+## Sites of jwara
+
+The whole body and the mind are the sites of manifestation of jwara. The severity and the time of manifestation of jwara have been described in Nidana Sthana. (verse 30)
+
+## Cardinal feature
+
+The clinical features invariably associated with jwara are the feeling of heat or increased body temperature and discomfort in body and mind. Jwara afflicts the whole body including mind and sensory organs in all living beings. (verse 31)
+
+## Classification
+
+Jwara is classified into two types each on the basis of the following criteria –
+
+- Sharira (physical) and manasa (mental)
+
+- Saumya (predominated by cold) and agneya (predominated by heat)
+
+- Antarvega (internal) and bahirvega (external)
+
+- prakrita (according to seasons) and vaikrita (unseasonal)
+
+- sadhya (curable) and asadhya (incurable)
+
+Jwara is again classified into five categories depending upon the strength and weakness of dosha and the time. These are intermittent in nature:
+
+- Santata
+
+- Satata
+
+- Anyedushka
+
+- Tritiyaka
+
+- Chaturthaka.
+
+Depending upon the ashraya (site of manifestation in the body) among the seven dhatus (body tissues) jwara is again classified into seven categories.
+
+Jwara is classified into eight types on the basis of eight causes of jwara (dosha predominance). (verse 32-35)
+
+## Clinical features of somatic and psychic jwara
+
+The sharira type of jwara first appears in the body and the manasa type, first appears in the mind. Vaichitya (mental instability), arati (disliking for everything) and glani (feeling of weakness in the body) are the signs and symptoms of the manas tapa (mental affliction of jwara). The loss of ease in sensing the objects is the feature of the santapa of the indriya. (verse 36-37)
+
+## Desires of patient to diagnose dosha dominance
+
+A patient suffering from vatapittaja variety of jwara desires for cold things, while, a patient suffering from jwara caused by vata and kapha dosha longs for hot things. However, when both of these types of doshas get mixed then such patient manifests both the kinds of symptoms. (verse 37-38)
+
+## Attenuating nature of vata dosha
+
+Vata dosha is exceedingly yogavahi (which accentuates the properties of others) in nature. It produces both type of effects on combination with the two doshas. On combining with tejas it produces burning sensation while in combination with soma it produces cooling effect. (verse 38-39)
+
+## Features of internal and external jwara
+
+Excessive burning sensation inside the body, morbid thirst, delirium, dyspnea, giddiness, pain in bones and joints, absence of sweating, non-excretion of doshas and the feces – are the clinical features of antarvegi jwara (internal manifestation of jwara).
+
+Excessive rise in the body temperature and above features in mild form are the features of bahirvegi (external type of jwara) and this type of jwara is easily curable. (verse 39-41)
+
+## Prakrita jwara(seasonal jwara)
+
+Jwara manifesting in the vasanta or spring season and sharada or autumn season is called prakrita (seasonal) jwara and is easily curable.
+
+Pitta gets aggravated during autumn season because of its inherent hot properties and hot environment. Kapha gets accumulated in winters and gets aggravated during spring season.
+
+The water and drugs (including the eatables) become sour in vipaka (taste that emerges after digestion) during the rainy season, which results in the accumulation of pitta. This accumulated pitta gets aggravated or excited (by the hot sunrays) during the autumn season. This can immediately produce jwara in which kapha dosha is secondarily associated. As vasanta is the part of visarga kala (the time of year when, body has good strength imparted by nature), no problem is created by fasting.
+
+During hemanta (early winter) the water and drugs (including eatables) become sweet in taste, which helps in accumulation of kapha. This kapha gets aggravated during the subsequent spring season due to the strong sunrays (which melt this kapha). Therefore, jwara caused by kapha is manifested during the spring season. The spring is the part of the adana kala (the time when the strength of the creatures is the least as the nature withdraws the strength) and in the jwara caused in this period vata and pitta dosha constitute the secondary associates.
+
+A patient of jwara should be treated keeping in view the strength of the doshas in the beginning, middle and the end of the spring and autumn seasons. This way, depending upon the nature of the seasons, the seasonal types of jwara are described.
+
+## Vaikrita jwara
+
+Generally, the jwara caused by vata dosha is difficult to treat in every season. The other types of jwara, get their initial strength from the predominant season, those are (Vaikrita jwara) difficult to treat are:
+
+- vatika jwara irrespective of its season of occurrence
+
+- paitika jwara occurring in seasons other than autumn and
+
+- kaphaja jwara occurring in seasons other than spring.
+
+The causative factors of the different types of jwara have been described in Nidana Sthana (in jwara). (verse 42-49)
+
+## Sadhya (curable) jwara
+
+Jwara is easily curable if it occurs in a person with strong physique, or if it is caused by the vitiation of lesser amount of dosha and if there are no complications.
+
+## Asadhya (incurable) jwara
+
+Jwara having the following characteristics are incurable and lead to death –
+
+- Which is caused by either greater amount of / strong etiological factors
+
+- Which manifests with many clinical features
+
+- Which destroys the sense organs immediately.
+
+Bad prognosis:
+
+Tikshna jwara (severe, associated with delirium, giddiness and breathlessness causes death of the patient either on the seventh, tenth or twelfth day.
+
+Jwara occurring in a weak and emaciated person (kshina), associated with edema (shunasya), seated in deeper body tissues (gambhira), severe (balvan) and that occurring for very long durations (dirgha ratrika) are incurable ones. The jwara in which, the mid hair part of scalp becomes visible, is also considered incurable (kesha simanta krita). (verse 49-53)
+
+## Santata jwara
+
+The aggravated dosha circulate through the channels carrying rasa (the first nutritional dhatu equivalent to plasma) and spread all over the body and gets stagnated, causes santata jwara. This santata jwara is extremely difficult to treat and manifests its symptoms very quickly. In this type the patient either gets cured (on the pacification of dosha) or killed (on the further aggravation of dosha) on the 10th, 12th or 7th day.
+
+The dosha involved in the manifestation of santata jwara is in accordance with season (kala), vitiated factors (dushya), and the physical constitution of the patient (prakriti) due to which it is nispratyanika (having no opponent / which cannot be inhibited). Thus, it is known to be unbearable.
+
+Additionally, the other dhatu, urine, stool and vata etc. dosha, also get affected simultaneously in this fever. If the involved factors like rasa are purified optimally the fever gets subsided in either 7 or 10 or 12 days, otherwise, the fever kills the patient within that period.
+
+If, some of the 12 constituents of this fever get purified, while some others remain unpurified, then the fever goes in latent stage on the 12th day and reappears on the 13th day and may persist for longer duration. In this way, a physician should understand the causes and features of this type of fever and should initiate the treatment only after a proper understanding of these factors, mostly by the methods beginning with apatarpana. (verse 53-61)
+
+## Satata jwara
+
+The aggravated dosha when generally lodges in the rakta dhatu, then they manifest with fever twice in 24 hours (Nycthemeron) depending on the time of dosha aggravation or subsidence. The dosha in this type of jwara can be counteracted. (verse 61-62)
+
+## Anyedyushka jwara
+
+Vitiated dosha produce anyedushka type of jwara with the support of any one factor amongst the kala (time), prakriti (physical constitution) and dushya (vitiated factors) leading to obstruction in medo vaha sira (the channel of circulation of medasa (fat)). It can be counteracted. This jwara occurs only once during day and night. (verse 63-64)
+
+## Tritiyaka and chaturthaka jwara
+
+When the dosha afflict the asthi dhatu (bone tissue) and majja dhatu (bone marrow), they cause the tritiyaka and chaturthaka jwara respectively.
+
+Some scholars opine that the different types of jwara viz the anyedushaka, tritiyaka and chaturthaka jwara manifest because of the affliction of the some alternate dhatu by the dosha. Anyedushyaka jwara is caused by the affliction of rakta dhatu (blood) also. Tritiyaka jwara manifests when the dosha afflict the mamsa dhatu (muscular tissues). Dosha lodging in the channels of circulation of medo dhatu cause chaturthaka jwara.
+
+Anyedushka jwara occurs every day, while tritiyaka jwara occurs after a gap of one day and chaurthaka occurs after two days gap. (verse 64-67)
+
+## Cause of alterations in jwara episodes
+
+As a seed remains dormant in the soil and germinates at a favorable time, similarly the doshas remain in dormant condition in the dhatu and get aggravated at a favorable time. These dosha gain strength at an appropriate time and when the power of the inhibiting (disease preventing) factors has subsided, then the tritiyaka and chaturthaka jwara manifest.
+
+The dosha lose their strength after manifesting their signs and symptoms of aggravation and get lodged in their respective places. They again get aggravated and afflict the person with jwara.
+
+The tritiyaka jwara manifests in three types –
+
+- When the kapha and pitta dosha are aggravated then it afflicts the trika pradesh (sacral region)
+
+- When the vata and kapha dosha are aggravated then the back (prishtha) region are affected
+
+- The head region is affected in the case of aggravation of vata and pitta dosha.
+
+Similarly chaturthaka jwara is also of two types –
+
+- Calf region is afflicted in the in the beginning by the vitiation of kapha
+
+- Head region is afflicted in the beginning by the vitiation of vata. (verse 70-72)
+
+Chaturthaka viparyaya jwara is another variety of vishama jwara. Each of the three dosha i.e. vata, pitta and kapha cause this disease by afflicting the two dhatu viz asthi (bone) and majja (bone marrow). (verse 73)
+
+These five types of jwara are mostly caused by sannipata (simultaneous vitiation of the three dosha), however, the dosha, which is predominant among the three doshas is generally attributed as the causative factors. (verse 74)
+
+## Dhatugata jwara
+
+Manifestation of jwara at a particular time or a change in the time of manifestation takes place due to following factors:
+
+Jwara occurs according to the strength or weakness of factors like dosha, seasons, day, night, mental status and artha (deeds of previous life).
+
+Manifestation of jwara in the different dhatu (body tissues):
+
+- When the vitiated dosha are located in the rasa dhatu, the clinical features manifesting are – heaviness, miserable feeling, anxiety, exhaustion, vomiting, anorexia, increase in external temperature, body ache and yawning.
+
+- The vitiated doshas causing jwara are located in the rakta dhatu, the clinical features are – Increase in body temperature, eruptions, thirst, frequent spitting mixed with blood burning sensation, discoloration, giddiness, intoxication and incoherent speech.
+
+- Burning sensation inside the body, thirst, unconsciousness, weakness, diarrhea, foul smell from the body and throwing movement of the limbs are the features manifesting when the doshas causing jwara are lodged in the mamsa dhatu.
+
+- Vitiated dosha located in the meda dhatu present with the following clinical features – excessive sweating, thirst, incoherent speech, frequent emesis, inability to tolerate the smell of one’s own body, wet feeling in the body and anorexia.
+
+- Vitiated dosha located in the asthi dhatu cause the following clinical features – diarrhea, emesis, pain in the bones, production of kujana (a sort of cooing sound) convulsive movements of the body and limbs.
+
+- When the vitiated dosha are located in the majja dhatu then the following signs and symptoms appear – hiccup, bronchitis, cough, feeling of entering into darkness frequently, cutting pain in the vital organs (marmas), feeling of cold externally and internal burning sensation.
+
+- Vitiated dosha causing jwara located in the sukra dhatu cause ejaculation and destruction of shukra resulting in the extinction of life along with vayu, agni and soma of the subtle body (sukshma sharira).
+
+The jwara in which doshas are located in the rasa, rakta, mamsa and meda dhatu are curable, while those in which the location is in the asthi and majja dhatu are difficult to treat. The jwara in which the vitiated dosha are located in shukra dhatu is incurable. (verse 75-83)
+
+## Clinical features of jwara due to combination of two dosha
+
+Signs and symptoms of jwara by combination of vata and pitta:
+
+In Nidana Sthana the eight varieties of jwara along with their causative factors, signs and symptoms have been described in brief. Now their signs and symptoms will be described in detail:
+
+Headache, breaking pain in joints, burning sensation, horripilation, dryness of throat and mouth, nausea, thirst, fainting, giddiness, anorexia, sleeplessness, talkativeness and yawning – all these are the signs and symptoms of jwara by combination of vata and pitta.
+
+Signs and symptoms of jwara by combination of vata and kapha:
+
+Feeling cold, heaviness, drowsiness, timidity, pain in joints, feeling of stiffness of head (sirograha), coryza, cough, impaired sweating and moderate rise in temperature are the signs and symptoms of jwara caused by vata and kapha.
+
+Signs and symptoms of jwara by combination of kapha and pitta:
+
+Frequently changing sensation of hot and cold, frequent increased or decreased sweating, delusions, cough, anorexia, thirst, elimination of phlegm and bile, coating and bitterness in the mouth and drowsiness – all are the clinical features of jwara caused by kapha and pitta.
+
+Thus, here the features of different types of jwara caused by the simultaneous vitiation of two dosha have been described. (verse 84-89)
+
+## Sannipataja jwara
+
+Description of sannipataja jwara (caused by combined tridosha):
+
+The sannipataja variety of jwara, has thirteen sub types have been described in Nidana Sthana. Now the clinical features of each type will be described separately:
+
+- Sannipataja jwara in which vata and pitta are codominant while kapha is recessive has the following clinical features – giddiness, thirst, burning sensation, heaviness and excessive headache. (verse 91)
+
+- Sannipataja jwara in which vata and kapha are codominant while pitta is recessive has the following clinical features – Coldness, cough, anorexia, drowsiness, thirst, burning sensation and pain. (verse 92)
+
+- Sannipataja jwara in which pitta and kapha are codominant while vata is recessive has the following clinical features – Emesis, coldness, frequent burning sensation, thirst, unconsciousness and pain in the bones. (verse 93)
+
+- Sannipataja jwara in which vitiated vata predominates over the other two doshas presents with the following signs and symptoms **pain in the joints, bones and head; delirium, heaviness, giddiness, thirst and dryness of the throat as well as the mouth (verse 94)
+
+- Sannipataja jwara in which vitiated pitta predominates over the other two doshas presents with the following signs and symptoms – blood in stool and urine, burning sensation, vomiting, arati (disliking for doing any work), giddiness, drowsiness and cough. (verse 95)
+
+- Sannipataja jwara in which vitiated kapha predominates over the other two doshas presents with the following signs and symptoms – laziness, anorexia, nausea, burning sensation, vomiting, arati (restlessness), giddiness, drowsiness and cough. (verse 96)
+
+- Sannipataja jwara in which vitiated kapha is excessively vitiated, pitta moderately vitiated and vata is less vitiated presents with the following clinical features – coryza, vomiting, laziness, drowsiness, anorexia and weak digestion. (verse 97)
+
+- Sannipataja jwara in which vitiated pitta is excessively vitiated, kapha moderately vitiated and vata is less vitiated presents with the following clinical features – yellowish discoloration of urine and eyes, burning sensation, thirst, giddiness and anorexia. (verse 98)
+
+- Sannipataja jwara in which vitiated vata is excessively vitiated, kapha moderately vitiated and pitta is less vitiated presents with the following clinical features – headache, trembling, breathlessness, delirium, vomiting and anorexia. (verse 99)
+
+- Sannipataja jwara in which vitiated kapha is excessively vitiated, vata moderately vitiated and pitta is less vitiated presents with the following clinical features – coldness, heaviness, drowsiness, delirium and excessive pain in bones as well as head. (verse 100)
+
+- Sannipataja jwara in which vitiated vata is excessively vitiated, pitta moderately vitiated and kapha is less vitiated presents with the following clinical features – dyspnoea, cough, coryza, dryness of the mouth and excessive pain in the flanks. (verse 101)
+
+- Sannipataja jwara in which vitiated pitta is excessively vitiated, vata moderately vitiated and kapha is less vitiated presents with the following clinical features – diarrhea, weak digestion, thirst, burning sensation, anorexia and giddiness. (verse 102)
+
+In sannipataja jwara with all the three doshas vitiated to the same extent, following signs and symptoms are observed:
+
+- Patient has feeling of burning sensation sometimes and sometimes feeling of cold
+
+- Pain in the bones, joints and head
+
+- Eyes are with excessive lacrimation, dull, reddish with eyeballs protruded out.
+
+- Ringing sound and pain in the ears
+
+- Pricking pain in throat like thorn of grain
+
+- Drowsiness, delusion, delirium, cough, breathlessness, anorexia and giddiness
+
+- Burning sensation of tongue, and turns rough to touch
+
+- Excessive fatigue
+
+- Spitting of blood and bile mixed with phlegm (sputum)
+
+- Swaying movements of head, thirst, sleeplessness and pain in the cardiac region
+
+- Sweat, urine and stool reduced in amount with delayed evacuation.
+
+- Body is not excessively emaciated (due to accumulated dosha)
+
+- Constant kujana (cooing sound)
+
+- Urticaria and bluish – black or reddish circular patches appear on the skin
+
+- Patient speaks less or unable to speak
+
+- Inflammation of srotasa
+
+- Heaviness in the abdomen
+
+- The doshas undergo paka after a very long time (conversion into the healthy state of the doshas do not occur early). (verse 103-109)
+
+## Prognosis of sannipata jwara
+
+If there is obstruction (or non – elimination) of the dosha, the agnis are completely destroyed and if all the signs and symptoms are fully manifested, then sannipata jwara is incurable; otherwise it is treatable with difficulty.
+
+The clinical features of jwaras caused by the individual doshas vata, pitta and kapha have been described separately in the Nidana Sthana. From these sign and symptoms, the features of dwandaja types and the sannipataja types can be known and decided. (verse 109-110)
+
+## Classification of agantuja jwara
+
+The eighth type of jwara i.e. agantuja type (that caused due to external/exogenous factors) is of four types, viz: abhihataja, abhishangaja, abhicharaja and abhishapaja. (verse 111)
+
+## Abhighataja jwara (due to injury or trauma)
+
+The jwara caused by the injury from weapons, stones, hunters, wood, fist, palm of the sole, teeth and such other things is called abhighataja. In this type, vitiated vata affects predominantly rakta (blood) to resulting in jwara with discomfort, swelling, discoloration and pain. (verse 112-114)
+
+## Abhishangaja, abhishapaja and abhicharaja jwara
+
+Abhishangaja jwara: Jwara caused by the affliction of passion, grief, fear, anger and evil spirits including germs is called abhishangaja jwara. Vata gets aggravated by passion, grief and fear, while pitta is aggravated by anger and all the three doshas are afflicted by bhootas (evil spirits or germs). Simultaneously, the signs and symptoms of the respective type of bhoota are described here. In the bhutadhikara section, the characteristic features of eight types of bhoota are described. Some acharyas opine that the jwara caused by the contact of the poisonous air of the toxic plants and other such toxins is called abhishangaja jwara. This type of jwara gets cured by the administration of antidotes of this poison.
+
+Abhicharaja jwara: The activities such as abhichara (evil tantrik rituals) and abhishapa of siddhas (curse by saints who have attained spiritual perfection) results in the manifestation of sannipataja jwara, which are respectively called abhicharaja and abhishapaja jwara respectively. These types of jwara are intolerable and the clinical features of sannipata jwara manifest in them accompanied by other clinical features of the mind, sense organs and body due to the cause afflicting.
+
+Abhishapaja jwara, abhicharaja and abhishapdaja jwara can be ascertained from the following clinical features –
+
+- Either by the direct observation of the performance of the tantric rituals and shapa (curse)
+
+- By hearing from others about it
+
+- By inference (anumana) about it from some feature and
+
+- By the alleviation of jwara after counteracting their effects.
+
+Depending upon the varieties of abhichara and abhishapa, tantric and disease occurred by curse are there, clinical features also vary. A through understanding is essential for the diagnosis of such varieties of diseases.
+
+Jwara of psychological origin are further described as:-
+
+- Kamaja jwara - Dhyana (constantly thinking of same object), frequent sighs of lament are the clinical features of jwara caused by kama (passion)
+
+- Shokaja jwara - Excessive crying is the clinical presentation of jwara caused by grief.
+
+- Bhayaja jwara - Patient generally feels himself threatened in the jwara caused by fear.
+
+- Krodhaj jwara - Patient is agitated excessively in the jwara caused by anger.
+
+Para psychic manifestations are also presented in the jwara due to affliction by the bhootas (evil spirits).
+
+Jwara caused by visha (intoxications) is associated with the features of fainting, unconsciousness, intoxication and fatigue.
+
+In some jwara, fever appears first and then the signs and symptoms of kama etc. as described above are manifested, and it may happen the other way also.
+
+The specific features of kama etc. as described in the context of jwara are also applicable to other diseases caused by these factors (as unmada etc.).
+
+In kama jwara etc. the mind is first afflicted by passion etc. but the jwara does not manifest until the doshas as vata, pitta, kapha of the body are not vitiated. Similarly, the vitiation of the doshas in the body also does not gain enough strength to produce jwara unless the mind is afflicted by these factors (kama, chinta etc.)
+
+The jwara caused by external causes are at first independent but later they get mixed up with the signs and symptoms of nija jwara (endogenous fevers). However, these agantuja jwaras have their own etiological factors and treatments. (verse 114-129)
+
+## General patho-physiology of jwara
+
+These aggravated dosha either alone or in the combination of two or three, spread along with the rasa dhatu (the first dhatu responsible for nourishment of the body) and displace the jatharagni from its own place. Supplemented by the dosha’s own heat and the heat of the jatharagni, the heat of the body gets accentuated and they are further aggravated by the blockage of the circulatory channels. It then pervades the entire body to produce excessive heat. Therefore, the temperature increases all over the body and this condition is called jwara. (verse 129-132)
+
+## Cause of lack of sweating
+
+A person suffering from taruna jwara (the initial stage of jwara) does not sweat because of the obstruction of the channels of circulation and the displacement of agni. (verse 132-133)
+
+## Clinical features of Ama Jwara (first stage of jwara)
+
+The ama jwara (first stage of jwara) presents with the following clinical features –
+
+- Anorexia, indigestion, heaviness in the stomach
+
+- Feeling of heaviness and accumulation of impurities in cardiac region, drowsiness and laziness
+
+- Continuous, fever with acute onset.
+
+- Non-elimination of the dosha along with mala or waste products
+
+- Excess salivation, nausea, loss of appetite, and tastelessness in the mouth
+
+- Rigidity, numbness and heaviness of the body
+
+- Excessive urination
+
+- Improper formation of stool
+
+- Absence of muscle emaciation (verse 133-136)
+
+## Clinical features of pachyamana jwara (second stage of jwara)
+
+The features of pachyamana jwara (second stage of fever) are as follows – high grade fever and excess thirst, delirium, dyspnea, giddiness and excess evacuation of wastes (verse 136)
+
+## Clinical features of nirama jwara (third stage of jwara)
+
+Restoration of hunger, debility, lightness in the body, reduced fever, elimination of the dosha along with the waste products from the body – are all the clinical features of nirama jwara (condition when the patient’s body becomes free from the ama). These features generally appear on the 8th day. (verse 137-138)
+
+# Chikitsasthana 4: Bleeding disorders (Raktapitta): causes, course and outlook
+
+Now we shall expound the chapter "Raktapitta Chikitsa"(Management of bleeding disorders). Thus said Lord Atreya. (verse 1-2)
+
+## Agnivesha’s query
+
+Agnivesha bowed to Punarvasu Atreya who is devoid of confusion, having fire-like brilliance(sharp intellect) and self-control while he was making stroll in the panchaganga region, and said, “O Lord! the etiology along with symptoms of haemorrhagic disorders has already been said, now you may tell me the further points, O my teacher! (verse 3-4)
+
+## Atreya Punarvasu’s reply
+
+The teacher said-
+
+The physician knowing causes and symptoms should quickly manage the case of haemorrhagic disorders which is an acute dreadful disease, having more severity and quick-acting like fire. The etiology of the same has already been said earlier such as intake of hot, sharp, sour, pungent and salty substances in excess, exposure to the sun and foods that cause burning sensations. (verse 5-6)
+
+## Pathogenesis
+
+Pitta aggravated by these causes vitiates rakta. Due to similarity in constitution (of rakta and pitta), the pathogenesis develops furthermore to vitiate rakta. Due to heat of pitta, the fluid portion from all the fomented dhatus oozes out, which additionally leads to aggravation of rakta and pitta. (verse 7-8)
+
+## Derivation
+
+Because of conjunction with, similarity in causes of vitiation, odor, color and origin, the disease is called rakta-pitta. (verse 9)
+
+## Origin of disease
+
+The pitta (raktapitta) stays located in spleen and liver, because in persons the blood vessels originate from them. (verse 10)
+
+## Characteristics of dosha vitiation
+
+Viscous, pale, unctuous and slimy (in blood coming out) indicates affliction by kapha. Blackish, reddish, frothy, thin and roughness in blood indicates affliction by vata. That having ochre-like, black, cow-urine-like, shining black, smoky and collerium-like color indicates pitta affliction. Due to combination of two doshas the symptoms of the concerned ones are combined. Raktapitta caused by sannipata has symptoms of all the three doshas. (verse 11-12)
+
+## Prognosis
+
+Raktapitta associated with one dosha is curable; that with two doshas is palliable while that caused by three doshas is incurable. It is also incurable if it is severely forceful and invading the person who has poor digestion, is emaciated due to diseases, old and under-nourished. (verse 13-14)
+
+## Gati (direction of flow) and prognosis
+
+Movement of raktapitta is directed upwards and downwards, the former through seven orifices and the latter through two orifices. There are seven orifices in head and two below. That coming from upper passages is curable, the one coming downwards is palliable and that which comes both ways is incurable. When it flows out from all the orifices including the hair follicles it is known as with innumerable movements which is fatal.
+
+Raktapitta passing out excessively through both the passages, having corpselike smell, exceedingly red or black, associated with kapha and vata, adhering in throat, having all the complications mentioned earlier, possessing deep yellow, blue, green or coppery color and is in emaciated and coughing patient is incurable.
+
+That raktapitta is palliable which is associated with two doshas, which aggravates again and again after subsiding and shifts from one passage to another. (verse 15-21)
+
+## Characteristics of curable raktapitta
+
+Raktapitta which has only one passage, is in the strong person, not very forceful, with recent onset, in favorable season (early winter and winter) and without complication is curable. (verse 22)
+
+Raktapitta is caused by food having predominantly unctuous-hot and rough-hot properties. The former often gives rise to the upward movement and the latter to the downward movement of raktapitta. The upward movement in raktapitta is associated with kapha, the downward one with vata and that from both the passages is associated with both kapha and vata. (verse 23-24)
+
+# Chikitsasthana 5: Abdominal lumps (Gulma): causes and signs
+
+## Management of Gulma (abdominal lumps)
+
+Now we shall expound the chapter "Gulma Chikitsa" (Management of abdominal lumps and other diseases) . Thus said Lord Atreya. (verse 1-2)
+
+Punarvasu the fatherly figure for all, who has knowledge of past and future, who is the best among the exponents, describes the treatment for the complete eradication of gulma (verse 3)
+
+## Etio-pathogenesis of gulma
+
+Following are the general causative factors of gulma:
+
+- Excessive excretion of feces, kapha and pitta or due to pressure exerted by their excessive aggravation,
+
+- Suppression of downward natural urges (like feces, flatus and urine),
+
+- Physical trauma,
+
+- By excessive pressure (on abdomen),
+
+- By taking food articles and drinks having excessive dry property,
+
+- Excessive grief,
+
+- Improper implementation of Panchakarma procedures,
+
+- Excessive wrongful body activities,
+
+Due to the above mentioned factors vata gets aggravated in koshtha i.e. thoraco-abdominal cavity (verse 4-5)
+
+## General Pathogenesis of gulma
+
+The provoked vata takes out kapha and pitta from their sites and in turn gets blocked its own passage by them. Thus, blocked vata is unable to move properly leading to pain in the regions of heart, umbilicus, both sides of abdomen and urinary bladder (verse 6)
+
+## Cardinal Signs of Gulma
+
+Formation of a palpable mass in colon, gall-bladder or stomach which may be independent or associated with other dosha is known as gulma. It is named according to the dosha involved. (verse 7)
+
+## Five sites of gulma
+
+Five places of gulma are urinary bladder (hypogastric region), umbilical region (nabhi), cardiac region (hridi) and two flanks (parshva). Henceforth I will explain the causes, symptoms and the treatment of these five types of gulma (verse 8)
+
+## Causative factors of vata dominant gulma
+
+Excessive use of dry articles of food and drinks, excessive or wrong body activities, suppression of natural urges, excessive grief, too-much diminution of feces, trauma and excessive fasting are the causes of vata-gulma (verse 9)
+
+## Symptoms of vata gulma
+
+Frequent change in the site, shape and pain of the lump along with obstruction of feces and flatus, dryness in throat and mouth, dusky-red color of body, fever with chills, pain in the cardiac, umbilical, flanks and shoulder regions and headache are the sign and symptoms of vata gulma. The symptoms decrease on taking of food but increase on completion of digestion as well as by taking dry substances or having astringent, bitter and pungent tastes (verse 10-11)
+
+## Causative factors and pathogenesis of pitta dominant gulma
+
+Taking of food articles having pungent and sour tastes and piercing, hot, irritant (vidahi) and dry properties; excessive wines; exposure to sun and heat; indulgence in anger, affliction by ama and vitiation of rakta are the causative factors of pitta-gulma (verse 12)
+
+## Symptoms of pitta-gulma
+
+Fever, thirst, redness of mouth and other organs, excessive pain during digestion, sweating, burning sensation and tenderness in the lesion like that of ulcer are the signs and symptoms of pitta-gulma (verse 13)
+
+## Causative factors of kapha-gulma and nichaya-gulma
+
+Excessive intake of food articles having cold, heavy and unctuous properties and excessive eating, sedentary life style and day-sleep are the causative factors of kapha-gulma.
+
+All the causative factors mentioned for all the above three types of dosha gulma are also of nichaya (tridosha)-gulma (verse 14)
+
+## Symptoms of kapha dominant gulma
+
+Feeling as covered by wet cloth, fever with chills, exhaustion of limbs, nausea, cough, anorexia, heaviness, cold and mild pain with palpable hard and protruded mass are the signs and symptoms of kaphaja-gulma (verse 15)
+
+## Dvi-doshaja gulma
+
+Three types of dvi-doshaja gulma (vata-pitta, vata-kapha and kapha-pitta) are produced by the mixture of causative factors of two involved dosha. These gulma manifest the signs and symptoms of two involved dosha. These varieties are mentioned here for the purpose of the treatment which can be planned on the basis of degree of provocation of each dosha (verse 16)
+
+## Signs and symptoms of tri-doshaja gulma
+
+The symptoms of tri-dosha gulma include agonizing pain and excessive burning sensation, elevated mass, stony hard and quick to mutilate. It is a very serious condition and leads to diminution of strength of body, mind and digestion. It is incurable (verse 17)
+
+## Causative factors of rakta gulma
+
+During ritu-kala (menstruation period) if a woman does fasting or takes dry food articles or indulges in fear and suppression of natural urges; or misuses styptic (stambhana) drugs i.e. try to stop the menstrual bleeding; improper conduction of vomiting therapy and disorders of genital organs, all these may lead to formation of rakta gulma in women (verse 18)
+
+## Symptoms of rakta gulma
+
+The lump slowly grows in the form of round mass which has pulsation as a whole but not in its part. It is associated with acute pain and signs and symptoms mimicking pregnancy. Raktaja gulma occurs only in women and should be treated after the completion of ten months (verse 19)
+
+Now onward first the successful line of treatment shall be described for the cure of gulma. Thereafter, the remedies and recipes for its cure shall be described (verse 20)
+
+# Chikitsasthana 6: Urinary disorders and diabetes (Prameha): causes, kinds and early signs
+
+Now we shall expound the chapter "Prameha Chikitsa" (Management of Urinary Diseases including diabetes). Thus said Lord Atreya. (verse 1-2)
+
+Punarvasu who is free from delusion, ego, hatred and attachment, and who has attained magnanimity because of his knowledge and penance, described the etiology, signs and symptoms, and treatment of meha (prameha) to Agnivesha at proper time (when query was asked). (verse 3)
+
+## Etiology of prameha
+
+Over-indulgence in the pleasure of sedentary habits, excess sleep, curds, soup of the meat of domesticated and aquatic animals and animals inhabiting marshy land, milk and its preparations, freshly harvested food articles, freshly prepared drinks, preparations of jaggery and all kapha- aggravating factors are responsible for the causation of prameha. (verse 4)
+
+## Dushya (vitiated factors) and pathogeneis
+
+Aggravated kapha vitiates medas, mamsa and kleda of the body located in basti (bladder and urinary system) and causes different types of kapha dominant meha.
+
+Similarly, pitta aggravated by hot things vitiates those elements and causes different types of pitta dominant meha. When other two doshas are in a relatively diminished state, the aggravated vata draws tissues elements (viz. ojas, majja, and lasika) into the urinary tract and vitiates them to cause vata dominant pramehas. Different doshas having entered the urinary tract in vitiated condition give rise to the respective types of meha with their own dominance. (verse 5-6)
+
+## Classification and Prognosis
+
+Kaphaja pramehas are of ten types and they are curable because of their compatibility of the therapies meant for their cure (samakriyatvata).
+
+Pittaja pramehas are of six types and they are only palliable (yapya) because of their incompatibility of the therapies meant for their treatment.
+
+Vatika pramehas are of four types and they are incurable because of their incompatibility with therapies and dreadful nature of vata leading to complications. (verse 7)
+
+## Vitiating factors involved in pathogenesis
+
+Doshas like kapha, pitta and vata, and dushyas like medas, rakta, shukra, ambu (body fluid), vasa (muscle fat), lasika (lymph), majja, rasa, ojas and mamsa are responsible for the causation of prameha which is of twenty types. (verse 8)
+
+## Twenty types of dosha dominant prameha
+
+Ten varieties of kaphaja meha have the following characteristic features:
+
+- The urine resembling water (udaka meha)
+
+- The urine resembling sugar cane juice (iksu- valika meha)
+
+- Dense urine (sandra meha)
+
+- Low density urine with transparent upper layer (Sandra prasad meha)
+
+- The urine having white colour (shukla meha)
+
+- The urine containing seminal fluid (shukra meha)
+
+- The urine having cold touch (shita meha)
+
+- The urine passing out slowly (shanaih meha)
+
+- The urine containing slimy material like saliva (lala meha) and
+
+- The urine containing sand like substance (sikata meha).
+
+Six varieties of pittaja meha have following characteristic features:
+
+- The urine resembling alkali solution (kshara meha)
+
+- The urine having black color (kala meha)
+
+- The urine having indigo color (nila meha)
+
+- The urine having yellow color like turmeric (haridra meha)
+
+- The urine having reddish color like that of manjistha (manjishtha meha) and
+
+- The urine having blood in it (rakta meha).
+
+Four varieties of vatika meha have the following characteristic features:
+
+- The urine mixed with majja (majja meha)
+
+- The urine mixed with ojas (oja meha )
+
+- The urine mixed with muscle fat (vasa meha)
+
+- The urine mixed with lympha (lasika meha)
+
+Diminution of other dhatus or tissue elements (besides those described above) is responsible for the causation of the above mentioned four varieties of vatika prameha. (verse 9-11)
+
+## Criteria for diagnosis
+
+Different types of prameha are characterized by the color, taste, touch and smell of the respective dosha. Vatika varieties of prameha are characterized by grayish or reddish coloration of the urine, pain and attributes of majja, etc. These types of vatika prameha are incurable. (verse 12)
+
+## Premonitory signs and symptoms
+
+Sweating, body odor, flabbiness of the body, liking for constantly lying on the bed, sitting, sleeping and leading an easy life, a feeling as if the cardiac region is covered with extraneous material, exudation of excreta from eyes, tongue and ears, corpulence of the body, excessive growth of hair and nails, liking for cold things, dryness of throat and palate, sweet taste in the mouth, burning sensation in hands and legs and swarming of ants on the urine- these are the premonitory signs and symptoms of prameha. (verse 13-14)
+
+# Chikitsasthana 7: Skin diseases (Kushtha): causes, early signs and eighteen kinds
+
+Now we shall expound the chapter Kushtha Chikitsa (Management of skin diseases). Thus said Lord Atreya.
+
+Etiology, factors essential for genesis of disease, symptoms and signs, premonitory features, pathogenesis along with treatment is being mentioned. Listen Agnivesha! The specialty of this disease is that there is loss of integrity of seat of sparshanendriya i.e. tvacha. (verse 1-3)
+
+## Etiology
+
+Viruddha annapana, excessive intake of drava, snigdha and guru dravyas; restraining natural urges like vomiting etc; exercising or coming in contact of excessive heat after eating excessive quantity of food. Indulging in habits such as, taking shita quality food etc. followed by ushna quality or either fasting followed by heavy meals. Having cold water immediately after exposure to scorching sun, exertion and fear, eating uncooked or raw foods or having meals although previously taken meals have not been digested. Indulging in food and other habits which have been restricted during the phase of Panchakarma.
+
+Consuming new grains, curds, fish, excessive salty and sour food items. Black grams, radish, food prepared from flour paste, sesame, milk and jaggery products. Indulging in sexual activity even if the food is not well digested (sexual intercourse immediately after taking food), sleeping during day time, insulting peers like brahmin / guru and other respected personal and doing sinful acts are the etiological and risk factors of kushtha. (verse 4-8)
+
+## Pathogenic factors
+
+The vitiated three doshas- vata, pitta, kapha along with impaired tvak, rakta, mamsa and ambu together constitute seven essential entities which play role in pathogenesis of kushtha. Kushtha can be classified into seven mahakushtha (major skin disorders) and eleven kshudrakushtha (eleven minor skin disorders). Single dosha cannot cause kushtha on its own i.e. kushtha is not an nanatmaja (disease caused by single specific dosha) disease. (verse 9-10)
+
+## Premonitory signs and symptoms
+
+Decreased touch sensation, excessive sweating or absence of sweating (which may be localized or generalized), change in color (discoloration), papules on skin, horripilation, pruritus, pricking pain, physical exhaustion, mental fatigue, severe pain in ulcerated area, sudden appearance and chronic the ulcers, burning sensation, numbness are the premonitory symptoms of skin disease. (verse 11-12)
+
+## Eighteen types of skin diseases
+
+Henceforth 18 types of kushtha alongwith their signs and symptoms are described viz. kapāla, udumbara, maṇḍala, rṣyajihva, puṇḍarīka, sidhma, kākaṇaka, ekkuṣṭha, carmākhya, kiṭibha, vipādikā, alasaka, dadru, charmadala, pāmā, visphōṭaka, śatāru and vicārchikā. (verse 13)
+
+## 1. Kapala Kushtha
+
+The clinical presentation of kapala kushtha is as follows:
+
+Color –- kr̥ṣṇa (blackish), aruṇa (reddish)
+
+Nature – kapāla (similar to broken piece of earthen pot)
+
+Touch – rūkṣa (dry), paruṣa (rough),
+
+Texture of skin - tanu (thin)
+
+Associated symptoms – Excess pricking pain
+
+## 2. Udumbara kushtha
+
+The clinical presentation of udumbara kushtha is as follows:
+
+Color – Similar to udumbara fruit
+
+Nature – rāgaparīta (redness), lōmapiñjara (hair on the patch become brown)
+
+Associated symptoms – burning sensation, pruritus and pain
+
+## 3.Mandala Kushtha
+
+The clinical features of mandala kushtha are as follows:
+
+Color – white and red
+
+Nature – sthira (slow progress), styāna/ghana (compact), snigdha, elevated round patches
+
+Associated symptoms – patches are matted
+
+Sadhyasadhyata – Difficult to cure
+
+## 4.Rishyajivha Kushtha
+
+The clinical features of rishyajivha kushtha are as follows:
+
+Color – Rakta paryanta anta śyāvaṁ (red in edges and brown inside)
+
+Nature – karkaśa (rough), it resembles the tongue of rṣya ,a type of deer with blue testicles[ Cha.Sa. Chikitsa Sthana 7 / 17 Chakrapani]
+
+Associated symptoms – pain
+
+## 5.Pundarika Kushtha
+
+The clinical features of pundarika kushtha are as follows:
+
+Color – White with red edges
+
+Nature – resembles lotus petals, elevated patches
+
+Associated symptoms – burning sensation
+
+## 6.Sidhma Kushtha
+
+The clinical features of sidhma kushtha are as follows:
+
+Color – white coppery, color resembles flower of alabu (lagenaria siceraria)
+
+Nature – thin
+
+Associated symptom – particles resembling dust are observed, it is located mostly on chest due to dominance of kapha on ura pradesh [Cha.Sa Chikitsa Sthana 7/19 Chakrapani].
+
+## 7.Kakanaka Kushtha
+
+The clinical features of Kākaṇaka kuṣṭha are as follows:
+
+Color – resemble gunjā (abrus precatorious) i.e. red in color
+
+Nature – does not get suppurated
+
+Associated symptoms – Pain and incurable, all the three doshas are present
+
+This ends the explanation of seven mahakushtha. (verse 14-20)
+
+## 1.Eka kuṣṭha
+
+The clinical features of eka kushtha are as follows:
+
+Nature – resembles scales of fish
+
+Location – Extensive
+
+## 2.Charmakhya Kushtha
+
+The clinical features of charmakhya are as follows:
+
+Nature – skin is thick resembling elephant skin
+
+## 3.Kitibha Kushtha
+
+The clinical features of are as follows:
+
+Color – It is blackish brown
+
+Nature – Rough similar to scar tissue and hard to touch
+
+Touch similar to the granulation process in wound.
+
+## 4.Vaipadika Kushtha
+
+The clinical features are as follows:
+
+Location – Hand and legs
+
+Nature – cracks in palms and sole
+
+Associated symptoms – severe / excruciating pain
+
+## 5.Alasaka Kuṣhtha
+
+The clinical features are as follows:
+
+Nature – Nodules
+
+Associated symptoms – Pruritus
+
+Color – redness
+
+## 6.Dadru Kushtha
+
+The clinical features are as follows:
+
+Color – redness
+
+Nature – Elevated circular patch with pidaka
+
+Associated symptoms – Itching
+
+## 7.Charmadala Kushtha
+
+The clinical features are as follows:
+
+Color – Redness
+
+Nature – pustules, cracks in skin which are crusted
+
+Associated symptoms – Itching
+
+## 8.Pāmā kuṣṭha
+
+The clinical features are as follows:
+
+Color – white, reddish, brownish blackish
+
+Nature – Itching
+
+Associated symptoms –piḍakā (erruptions)
+
+## 9. Visphōṭa kuṣṭha
+
+The clinical features are as follows:
+
+Color – white reddish in appearance
+
+Nature – erruptions and pustules with thin skin
+
+## 10.Śatāru kuṣṭha
+
+The clinical features are as follows:
+
+Color – reddish, blackish
+
+Nature – ulcerated
+
+Associated symptoms – burning sensation and pain
+
+## 11.Vicārcikā kuṣṭha
+
+The clinical features are as follows:
+
+Color – blackish brown
+
+Nature – excessive exudation, eruptions
+
+Associated symptoms – pruritus
+
+This ends the explanation of 11 ksudrakuṣṭha. (verse 21-26)
+
+## Dosha dominance in types of kushtha
+
+The dosha dominance in types of kushtha is as enlisted below:
+
+## General guidelines for diagnosis
+
+Tridosha are involved in pathogenesis of all types of kushtha. Depending on dosha predominant symptoms are manifested and treatment should be decided on the basis of symptoms shown in specific kushtha. The dosha presenting important and specific symptoms should be alleviated firstly followed by the treatment of associated dosha. (verse 31-32)
+
+Specific kushtha determine the predominance of specific dosha and vice versa is also true i.e. predominance of dosha determines the specific type of kushtha. Similarly specific symptoms determine the causative factors vice versa causative factors determine the specific symptoms. (verse 33)
+
+## Dosha specific features of diagnosis of dosha dominance in kushtha
+
+Symptoms due to dosha predominance include dryness, atrophy, pricking pain / paraesthesia, pain, constriction or loss of elasticity, hardness, roughness, horripilation, blackish, brownish, slight reddish in color are manifestation of vata dosha.
+
+Burning sensation, redness, exudation, suppuration, offensive smell, stickiness / moist and sloughing of body parts are the symptoms caused by predominance of pitta dosha.
+
+Kapha dosha is responsible for symptoms like whitish discoloration, cold in touch, pruritus, non-progressive / slow progression of disease, elevated; heaviness and oiliness are presented along with maggot’s formation and stickiness like symptoms. (verse 34-36)
+
+## Prognosis
+
+If all the symptoms are simultaneously observed, in weak (immune-compromised) patient, suffering from morbid thirst, burning sensation, loss of digestive power and presence of maggots then the intelligent person should avoid treatment (as it is incurable). Further vata kapha predominated kushtha and single dosha predominated kushtha are not so difficult to treat. Whereas kapha pitta and vata pitta dominated kushtha are krichchra sadhya i.e. curable, but with efforts. (verse 37-38)
+
+# Chikitsasthana 8: Wasting disease (Rajayakshma): four causes, early signs and course
+
+Now we shall expound the chapter “Rajayakshma Chikitsa"(Management of Wasting Diseases). Thus said Lord Atreya. (verse 1-2)
+
+## History of disease
+
+The following story – of Chandrama (Moon)’s passionate cohabiting (with Rohini, one of his 28 celestial wives) - was narrated by the Gods to the sages. Because of his excessive sexual indulgence with Rohini, Chandrama soon started neglecting his own health, becoming emaciated due to depletion of his bodily unctuousness (essence or vitality). Besides, his inordinate attention to just one wife in comparison to the others resulted in his not being able to satisfy the desires of his remaining wives – all of whom were the daughters of Daksha Prajapati (Lord of Progeny). This ill-treatment to his daughters made Daksha furious, and his anger came out of his mouth in the form of breath that took a physical form (Yakshma). The now lusterless, afflicted Moon sought clemency from the great Daksha, accompanied by the Gods and Sages. Daksha Prajapati , now realizing Chandrama’s pure state of mind (and therefore, admitting his folly), became cordial to him got him treated by the Ashwin, the celestial physicians. The Ashwins having enhanced his ojas (vital essence), Chandrama additionally acquired a great purity of mind. (verse 3-10)
+
+## Synonyms of disease and history of yakshma
+
+Krodha(rage), yakshma (sickness), jwara(fever) and roga (disease suffering) – these terms are synonymous, and indicate misery. Because it afflicted Chandrama, the king of stars, originally, it is called rajayakshma, or the king of diseases. This disease, having been treated by the Ashwin in the celestial world, has come down to the world of mortals (i.e., human beings). Here, it afflicts human beings after being triggered by a four-fold causative factor (verse 11-12)
+
+## Four important causative factors of disease
+
+Over–exertion beyond one’s capacity, suppression of natural urges, depletion of tissue elements and irregular dietary habits are the etiological factors of rajayakshma. (verse 13)
+
+## 1. Sahasaja rajayakshma (due to over exertion beyond one’s capacity)
+
+When beyond one’s capacity, a person indulges in excess battle, reading, weight-lifting, walking, jumping, swimming etc. or falls down - or gets injured -or exerts himself in any action that is beyond his strength or tolerance, leads to chest injury and , vitiates vata dosha. This vata dosha afflicts the other two (pitta and kapha dosha). These vitiated dosha, along with vayu, spread in all direction within body (pradhavati) and cause eleven symptoms, with each symptom directly corresponding to the particular part of the body. If the deranged dosha enters the head, it causes headache; if the throat, then irritation in throat, cough, hoarseness of voice and anorexia; if the chest, then pain in the sides of the chest; if the anus, then diarrhea; if in the joints, then fever, yawning and pain in the chest.
+
+Injury to the chest and coughing cause the patient to spit out phlegm along with blood. In this case, the patient suffers from unbearable pain in his chest due to pulmonic damage. These eleven symptoms are manifested in the patients suffering from yakshma caused by overexertion. (verse 14-19)
+
+## 2. Vegasandharanaja rajayakshma (due to suppression of natural urges)
+
+When due to bashfulness or disgust or fear one suppresses the impelling urge to pass flatus, urine and/or feces, vata, due to the obstruction of such urges, propels kapha and pitta upwards, obliquely and downwards within the body, causing the disorders having symptoms of all three doshas such as coryza, cough, hoarseness of voice, anorexia, pain in flank, headache, fever, pain in shoulders, bodyache, frequent vomiting and diarrhea. These are the eleven symptoms of rajayakshma caused due to suppression of urges. (verse 20-23)
+
+## 3. Kshayaja rajayakshma (due to depletion of tissues)
+
+Excessive envy, eagerness, fever, terror, anger, grief, excessive indulgence in sexual intercourse, and fasting leads to depletion of shukra and ojas. This, in turn, due to loss of unctuousness, provokes vata which further aggravates the other two doshas and causes eleven symptoms such as—coryza, fever, cough, bodyache, headache, dyspnea, diarrhea, anorexia, pain in flanks, feeble voice and feeling of warmth in shoulders. These eleven symptoms indicate the advent of the great disease rajayakshma due to wasting. (verse 24-27)
+
+## 4. Vishamashanaja rajayakshma (due to irregular dietary habits)
+
+Irregular intake of dietary articles, or irregular dietary habits lead to vitiation of doshas, causing severe amavisha disorders. These vitiated doshas obstruct the channels of blood etc. leading to weaning away of dhatus and causing the 11 symptoms of rajayakshma caused due to irregular dietary habit:
+
+- Due to vitiated kapha: coryza, excessive salivation, cough, vomiting and anorexia,
+
+- Due to vitiated pitta: fever, distress in shoulder and haemoptysis, and
+
+- Due to vitiated vata: pain in flanks, headache and hoarseness of voice. (verse 28-31)
+
+## Premonitory signs
+
+The premonitory symptoms (of rajayakshma) are coryza, debility, nitpicking (or an inclination to find faults where there is no reason to), morbid appearances on the body; feeling of disgust, loss of strength and flesh (inspite of consuming adequate food), craving for women, wine and meat, desire to be always covered by something (feeling of cold), imagined feeling of one’s food being infested with insects, flies, hair,, rapid growth of hairs and fingernails, imagined feeling of being attacked by birds, wasps, and animals, seeing dreams of climbing heaps of hair, bones, and ashes, and dreaming of dried or withered ponds, mountains, and forests- these are to be known as premonitory symptoms of rajayakshma of various types. (verse 33-38)
+
+## Pathogenesis and clinical features
+
+Now we will describe the pathogenesis, clinical features and management in brief.
+
+Normally, the dhatus of the body get metabolised (being acted upon) by their own ushmas or dhatvagnis (transforming enzymes in the tissue elements). From these dhatus, (nutrient tissue elements), the other dhatus ( next dhatu to it that which receive nourishment) gets nourished through their respective srotas (channels of circulation). (For example, a poshaka rasa dhatu would nourish the rakta dhatu ).
+
+Once, however, there is any obstruction to srotas or if there is diminution of stable tissue elements like rakta or if there is diminution of dhatu-ushmas or dhatvagnis then rajayakshma is manifested. In such a case, whatever food is digested in the gastrointestinal tract by jatharagni is mostly reduced to waste products and very little of it contributes to the formation of ojas (nourishment). The patient is depleted of all tissue elements and strength. The patient’s stool should be preserved and it is the only source of strength left with him. Because of the obstruction to the srotas, rasa dhatu becomes vidagdha (improperly metabolized) in its own location (heart) and this vitiated rasa comes out through the upper passages in different forms by way of coughing. Subsequently, six or eleven symptoms (or forms of diseases) are manifested, and their aggregation is the syndrome called rajayakshma. Cough, distress in shoulder, change of voice, fever, pain in flanks, headache, vomiting of rakta and kapha, dyspnea, diarrhea and anorexia are the eleven symptoms of rajayakshma ; or they are also six viz., cough, fever, pain in flanks, hoarseness of voice diarrhea and anorexia. With eleven, six or even three of the symptoms, a patient is incurable if he is losing mamsa (flesh tissues) and strength, but he is curable if he is behaving otherwise in spite of showing all the symptoms. (verse 39-47)
+
+## Signs of pratishyaya
+
+The kapha or blood or pitta located at the root of the nasal passage cause nasal catarrh in the patients whose head is afflicted with vayu. This results in severe pratishyaya (coryza) affecting entire body of the patient, This leads to emaciation of the body; its signs and symptoms are headache, heaviness in the head, loss of smell, fever, cough, increase of mucous secretion, change of voice, anorexia fatigue and asthenia of the senses and then rajayakshma manifests. (verse 48-50)
+
+## Appearance of sputum
+
+Expectorates resulting from coughing (when afflicted with rajayakshma) contain slimy, thick, putrid, greenish or white-yellowish matter along with kapha. (verse 51)
+
+## Clinical features of rajayakshma
+
+The typical characteristics of rajayakshma include a feeling of warmth (or burning sensation) in the shoulders and flanks, burning sensation in hands, and feet, and raised temperature all over the body. (verse 52)
+
+## Swarabheda (hoarseness of voice) and characteristics as per dosha affliction
+
+Hoarseness of voice is engendered by morbid vata, pitta or kapha or blood or by, strain of coughing or by coryza. The voice becomes husky, feeble and unstable if caused by vata; if by pitta, there will be burning of the palate and throat and the patient will refrain from talking; and if due to kapha, the voice is low, choked and is marked with a wheezing sound; owing to the obstruction to the flow of blood, the voice becomes low and comes out with difficulty; the throat becomes injured by the strain of exorbitant coughing and in case of coryza, the characterstics of the voice resemble the condition in vata and kapha afflictions.
+
+The rajayakshma patient is afflicted with pain in the sides of the chest (flanks) which is inconsistent and manifests during constriction and expansion of chest during breathing, with headache, burning and heaviness. (verse 53-56)
+
+## Rakta shthivana (hemoptysis)
+
+In the emaciated condition of rajayakshma patients’ indulgence in irregular diet causes expectoration of blood. The kapha too, having been vitiated, is expectorated from the throat. (verse 57)
+
+## Causes of depletion of tissues
+
+Owing to obstruction in the circulation, the blood does not nourish the flesh tissues and other body elements. The blood staying in the stomach, getting agitated owing to incremented quantity, passes to the throat. Due to the obstruction of vata and kapha in the chest, there occurs dyspnea and the agni, being impaired by the morbid humors, causes the patient to pass loose and slimy stools. (verse 57-59)
+
+## Cause of anorexia
+
+Anorexia or dislike for food is caused by morbidity of one or all the three doshas in the tongue or heart or by repugnant perceptions. By knowing the astringent, bitter or sweet taste in the mouth, anorexia is to be diagnosed as caused due to dominance of vata, pitta or kapha respectively. Anorexia due to morbid perceptions is psychosomatic, caused due to visually observing disturbing or morbid visuals. (verse 60-61)
+
+## Cause of vomiting
+
+Regurgitating or vomiting is caused by anorexia, bouts of coughing, and the precipitation of morbid dosha and as a result of fear; it occurs as a complication of other diseases additionally. (verse 62)
+
+# Chikitsasthana 9: Mental illness (Unmada): causes, course and signs
+
+Now we shall expound the chapter "Unmada Chikitsa" (Management of psychosis disorders). Thus said Lord Atreya. (verse 1-2)
+
+## Specifications of Punarvasu
+
+Punarvasu, the abode of intellect, memory, knowledge, penance and saviour of living beings, timely described the etiology, symptoms and treatment of unmada to Agnivesha as queried. (verse 3)
+
+## Causes of unmada
+
+Food with incompatible, contaminated and unclean properties; possession by spirits like gods, teachers and brahmanas; mental trauma due to recurrent exposure to fear or exhilaration and adopting difficult posture are the general causes of unmada. (verse 4)
+
+## Pathogenesis of unmada
+
+By the above causative factors, the dosha get vitiated in the person possessing low level of sattva guna (weak minded people) in turn vitiate hridaya (mind), which is seat of intellect. There from the channels carrying mental factors (manovaha srotas), quickly delude the mind of the person. (verse 5)
+
+## Clinical features
+
+Perverted intellect, psychic agitation, restlessness in eyes, impatience, incoherent speech and feeling of emptiness in hridaya (mind), these are the general features of unmada.
+
+Thus, the person with deranged mind does not know pleasures, pain, ethics and eternal duties and does not get peace anywhere. Therefore, he lets the mind wander here and there due to loss of memory, intellect and perceptions. (verse 6-7)
+
+## Types of unmada
+
+Unmada refers to excessive affliction of intellect, mind and memory. This is of two types – nija (endogenous) and agantuja (exogenous). According to origin, it is of five types.(I) will describe their symptoms and treatment separately. (verse 8)
+
+## Vata dominant unmada
+
+Vata gets aggravated by the intake of rough, deficient in quantity and cold in property food, excessive evacuation of doshas, depletion of body tissues and fasting. This aggravated vata affects the hridaya (site of mind), which is already afflicted with anxiety etc. and thus quickly deranges intellect and memory.
+
+Laughing, smiling, dancing, singing, speaking, abnormal movement of body parts, weeping at improper places and improper time, roughness, emaciation, reddish discoloration of body parts and aggravation of the disease after digestion of food; are the clinical features of the vata dominant unmada . (verse 9-10)
+
+## Pitta dominant unmada
+
+The already accumulated pitta gets aggravated due to indigestion, by the intake of pungent, sour food, those articles causing burning sensation, and hot in potency. It takes shelter in the hridaya (site of mind) in the person without self restraint and thus suddenly gives rise to severe episode of unmada as per the above mentioned pathogenesis.
+
+Intolerance, agitation, nakedness, terrorizing, excessive movements, (running), heat, wrath (anger), yellowish luster and desire for dense shady places, cold food - are the clinical features of pitta dominant unmada. (verse 11-12)
+
+## Kapha dominant unmada
+
+In the persons taking excessive food and doing slow activities (having sedentary habits), kapha along with heat (pitta) increases in their vital organ (hridaya), impairing intellect and memory and thereby deranging their mind produces insanity. Slow speech and movements, anorexia, and liking for women and loneliness, excessive sleep, vomiting, salivation, aggravation of the disease after taking meals and whiteness of nails etc.– these are the clinical features of the kapha dominant unmada. (verse 13-14)
+
+## Sannipata unmada (due to vitiation of all doshas)
+
+The severe type of unmada arising from sannipata (aggravation of all three doshas) is caused by all the above etiological factors. It presents with all the above characters in mixed form and because of antagonistic therapeutic principles, it is difficult to treat and therefore should be rejected. (verse 15)
+
+# Chikitsasthana 10: Seizures (Apasmara): course, kinds and outlook
+
+Now we shall expound the chapter "Apasmara Chikitsa"(Management of Epilepsy and other disorders). Thus said Lord Atreya. (verse 1-2)
+
+## Definition of apasmara
+
+The expert physicians call apasmara as 'going away of memory' characterized by black-outs (feeling of entering into darkness) and revolting movements caused by conglomeration of the intellect and the mind. (verse 3)
+
+## Etiopathology
+
+Apasmara occurs in those persons, in whom:
+
+- The doshas are excessively aggravated and have spread to other sites (vibhranta) due to (habitual) intake of improper/harmful and impure/contaminated food.
+
+- In whom, the sattva (one of the attributes of mind representing purity and consciousness) is suppressed by rajas (attribute of the mind representing energy and dynamism) and tamas (attribute of the mind representing passivity and ignorance) ;
+
+- The heart (site of consciousness) is obscured by aggravated doshas; and
+
+- Mind is distressed or annihilated by (affliction of negative emotions like) worry, passion, fright, anger, grief, anxiety etc. (verse 4-5)
+
+## Pathogenesis and features of pre-ictal phase
+
+(By the above mentioned factors) doshas located in the vessels (or dhamani, channels that carry nutrients) afflict the heart. Thus person suffers due to bewildered mind. (verse 6)
+
+He visualizes non-existent forms (visual hallucinations), falls down, his tongue, eyes and eyebrows become tremulous, saliva discharges from his mouth, his hands and legs are extended / bent. (verse 7)
+
+## Post-ictal phase of apasmara
+
+When the surge of doshas is over, he wakes up as if he is getting up from sleep (regains consciousness). (verse 8)
+
+## Types of apasmara
+
+Apasmara is of four types including those due to separate doshas (vata, pitta and kapha) and due to combination of all (sannipatika). (verse 8)
+
+## Apasmara with vata dominance
+
+Vatika apasmara is characterized by trembling, grinding of teeth, frothing from the mouth, and gasping. The patient gets visual hallucinations of objects which are rough, reddish brown or black in color. (verse 9)
+
+## Apasmara with pitta dominance
+
+Paittika apasmara is characterized by yellowish froth, body, face and eyes. He gets visual hallucinations of yellow or blood-red objects. He has thirst, hot sensation (sensation of heat), and sees fire all over his surroundings. (verse 10)
+
+## Apasmara with kapha dominance
+
+The shlaishmika apasmara is characterized by whitish froth (from the mouth), body, face and eyes, (feeling of) cold, heaviness due to stiff body. The patient gets hallucinations of white objects and recovers late. (verse 11)
+
+## Apasmara with mixed features of all dosha dominance and prognosis
+
+Tridoshaja apasmara is characterized by manifestation of all of above features at the same time. This type of apasmara is incurable. The apasmara, which occurs in emaciated person and in chronic stage, is also incurable. (verse 12)
+
+## Diagnosis as per frequency of seizures
+
+The vitiated doshas lead to paroxysms of apasmara once in fifteen days, twelve days or a month. The paroxysm may occur even after a shorter period. (verse 13)
+
+# Chikitsasthana 11: Chest injury and wasting (Kshatakshina): causes and signs
+
+Now we shall expound the chapter "Kshatakshina Chikitsa ( Management of emaciation due to trauma).Thus said Lord Atreya. (verse 1-2)
+
+## Nidana (Etiology) of kshatakshina
+
+The person who (beyond his own power) subjects himself to following activities:
+
+- Straining in excess with a hard bow
+
+- Carrying heavy weight
+
+- Falling or jumping over uneven place or from high altitude.
+
+- Wrestling or fighting with stronger persons.
+
+- Restraining a running bull, stallion or any other strong animal requiring control
+
+- Throwing heavy stones, wooden blocks, or equipment made of stone or beating others with these
+
+- Reciting scriptures loudly
+
+- Running a long distance or walking too fast.
+
+- Crossing a big river by swimming
+
+- Running along with horse
+
+- Sudden long and high jump
+
+- Practicing violent dance for a long time; and
+
+- Being excessively injured by other violent and cruel acts.
+
+- One who indulges excessively in sexual intercourse
+
+- Who indulges in excess dry, less quantity food or limited food
+
+Kshatakshina, the formidable disease, gets manifested, as a result of the injury to the chest due to the above causative factors. (verse 4-8)
+
+## Pathogenesis and clinical features
+
+Because of the above mentioned causative factors, the chest gets broken, punctured and cracked; sides of the chest get pressed and there is emaciation as well as tremor in the limbs. Gradually the potency, strength, complexion, appetite and agni (the power of digestion) of the patient get reduced. The patient suffers from fever, pain, mental depression and diarrhea even with the diminution of agni (decreased power of digestion).
+
+While coughing, the patient spits out phlegm which is putrid, grayish in color, foul smelling, and yellow and knotty, in large quantities along with blood. The person suffering from kshatakshina becomes excessively emaciated due to further wastage of shukra and ojas. (verse 9-12)
+
+## Prodromal signs and symptoms
+
+Signs and symptoms in unmanifested form (less manifested) constitute the premonitory signs and symptoms of this disease. (There is no appearance of premonitory sings).
+
+However, if there is kshata (injury), pain in the chest, blood vomiting and cough are specially manifested, and if there is kshaya (diminution of tissue elements), then hematuria and stiffness of the sides of the chest, back and lumbar region are specially manifested [121/2-13]
+
+## Prognosis
+
+If the signs and symptoms are mild, the power of digestion (of the patient) is strong, patient has enough strength and if the disease is new (freshly occurred), then it is curable. If the disease is chronic i.e. more than one year, then it is yapya (palliable). If however, all the signs and symptoms of the disease are simultaneously manifested, then such a patient should not be treated, because the condition is incurable. (verse 14)
+
+# Chikitsasthana 12: Swelling (Shvayathu, Shotha): causes, course and signs
+
+Now we shall expound the chapter "Shvayathu chikitsa" (Management of different types of swelling). Thus said Lord Atreya. (verse 1-2)
+
+Agnivesha approached the best physician and great sage, the son of Atri sitting midst of gods and saints and requested him to elaborate on the etiology, signs and symptoms and treatment of the major disease- shvayathu (verse 3)
+
+Sage Atreya who is like Himalaya from which flows out the Indus of the science of healing, fully expounded the subject of swellings of three types based on tridosha, nija and agantuja based on etiology and ekanga and sarvanga type according to location (verse 4)
+
+## Causative factors of nija (endogenous) swelling/edema
+
+Excessive use of kshara (alkali) or food articles having sour, sharply acting, hot and heavy properties by an emaciated or weak person due to excessive shodhana, fasting or disease.
+
+Excessive intake of curd, raw food articles, soil, leafy vegetables, mutually contradictory food articles (virodhi), spoiled or mixed with toxic substance (such as pesticide), or a person suffering from piles, having sedentary life style, nonperforming of shodhana therapy even if indicated, injury to vital organs (marma), abnormal delivery, due to improper treatment and as complication of improper purification treatment (verse 5-6)
+
+## Causative factors of agantuka (exogenous) swelling
+
+External causative factors of swelling are trauma to skin with wood, stone, weapon, fire, poison etc.
+
+Endogenous swelling is of three types i.e. of whole body, half body or limited to one part or organ (verse 7)
+
+## Pathogenesis of swelling
+
+Morbid vata is obstructed by vitiated kapha, rakta and pitta aggravated at the site of peripheral superficial vessels. This vitiated vata (due to obstruction) spreads to the various places causing swelling as its cardinal symptom.
+
+If the vata lodges in the chest, then it causes edema of upper parts of the body; if it lodges in its own place i.e. lower parts then it causes edema of lower parts and if it lodges in middle then it causes edema of middle parts.
+
+If vata spreads in the entire body then it causes edema all over the body but if it lodges in one place then it causes local swelling of that part or organ. These swellings are named after the particular region that it affects (verse 8-9)
+
+## Prodromal symptoms of edema
+
+Rise in temperature, burning sensation as if burnt by fire and dilation of the vessels are the prodromal symptoms of swelling [9½]
+
+## Tridoshaja nature of all swellings
+
+All types of swelling are produced by involvement of all the three dosha but they are named based on the predominance of that particular dosha. The line of treatment is also according to the dominant dosha (verse 10)
+
+## General symptoms of swelling
+
+Heaviness, movability, bulging, heat, thinning of the vessels, horripilation and discoloration of the affected skin are the general signs and symptoms of edema (verse 11)
+
+## Symptoms of vataja dominant edema/swelling
+
+Skin of the effected part in vata dominant swelling becomes thin and rough and dry (parusha), dusky-brown colored with horripilation and feeling of numbness and discomfort. The swelling is moveable and pitting on pressure but it attains normal position immediately, increases during the day time and often subsides without appreciable reason (verse 12)
+
+## Symptoms of pitta dominant swelling (inflammation)
+
+The pitta-dominant swelling is soft, painful to touch, with specific odor and blackish, yellow or red colored skin and has tendency of turning to abscess. It is accompanied with excessive burning sensation, fever, perspiration, giddiness, thirst, redness in eyes and intoxication (verse 13)
+
+## Symptoms of kapha-dominant edema
+
+Kapha-dominant swelling is heavy and firm/immovable. It is associated with anemia, anorexia, low digestion, water-brash, vomiting and sleepiness. It appears and disappears very slowly and on pressing it takes long time to attain its normal position and increases at the night time (verse 14)
+
+## Symptoms of bad prognostic of edema
+
+The edema/swelling of the patient, whose body is emaciated and weakened by a disease or is debilitated, or having complications or associated with vomiting, involving vital organs or whole body or spread with prominent vessels or in which profuse discharge oozes out, leads to death (verse 15)
+
+## Symptoms of easily curable swelling
+
+The swelling of a patient who is neither emaciated nor weak; that involved single dosha or is of recent origin is easily curable. The physician expert in the knowledge of strength, dosha and proper time of treatment should treat the curable patients by prescribing such measures which are opposite to cause, dosha and season (verse 16)
+
+# Chikitsasthana 13: Enlarged abdomen (Udara): causes, course and signs of eight kinds
+
+Now we shall expound the chapter "Udara chikitsa" (Management of generalized enlargement of abdomen). Thus said Lord Atreya (verse 1-2)
+
+Sage Punarvasu was residing in Mount Kailasa (which is similar to Nandana Vana) and was accompanied with Siddha (a group of highly skilled individuals possessing eight supernatural faculties) and Vidhyadara (the possessor of knowledge of science/super human personality is termed Vidyadhara). In Mount Kailasa, Sage Punarvasu was seated like very embodiment of dharma (righteousness) and was engaged in practicing austerity. Sage Punarvasu is the foremost among those who are proficient in the knowledge of Ayurveda and involved in promulgating the science of medicine. Agnivesha spoke addressing to such self controlled great sage Punarvasu. (verse 3-4)
+
+## Description of patient of udara roga
+
+Sage Agnivesha addressing Punarvasu, said “Oh Lord!” it is observed that the patient of udara suffers from dryness of the mouth, emaciation of body, distension of abdomen and flanks, impaired digestion, loss of physical strength, inability to consume food, inability to perform any physical activities and depression; such patients sooner or later die due to the illness in the absence of treatment just like an orphan. I wish to hear the proper description of this disease from my teacher Lord Punarvasu in regards to its etiology, the number, the premonitory symptoms, clinical presentation and treatment. (verse 5-7)
+
+Enthused by the student’s questioning, Lord Punarvasu spoke about the beneficial topics for the well being of human. (verse 8)
+
+## Pathogenesis of udara roga
+
+Abnormalities of jatharagni (digestive power) leads to the morbid accumulation of the mala (dosha and bodily wastes) and in turn tend to cause multiple diseases and particularly udara roga. In the state of impaired jatharagni consumption of unhealthy foods further leads to indigestion and eventually causes accumulation of morbid substances. Thus formed morbidity afflicts the functioning of prana vata, agni as well as apana vata which in turn obliterates the channels tending upwards and downwards. Due to this obliteration of channels, finally the morbid dosha tend to divulge and penetrate the space between the skin and flesh and gets accumulated there. This accumulation leads severe distention of the abdomen and causes serious disease udara roga. Hereafter etiology and clinical symptoms of the same have been narrated. (verse 9-11)
+
+## Etiology of udara roga
+
+Consumption of foods that are excessively hot in property, excessive consumption of salty foods, excessive intake of foods containing solutions of kshara (alkali obtained from ash of herbs), excessive intake of foods that cause burning sensation on digestion, excessive consumption of foods that are sour in taste, consumption of garavisha (intentional application of poison or poison synthesized by combination of nontoxic substances), erroneous dietary management following shodhana treatment, excessive consumption of foods having ruksha (dry) property, intake of viruddha ahara (combination of foods having mutually contradictory properties), consumption of unhealthy foods, emaciation due to splenic enlargement, emaciation due to arshas (mass per rectum), emaciation due to grahani roga (malabsorption), improper administration of Panchakarma, ignorance of persistent illness without treatment, dryness of the body, withholding the naturally manifesting urges, morbidity of body channels, illness of ama (undigested food), psychological irritation, excessive consumption of foods, obstruction of the ano-rectal canal by the arshas (mass per rectum), impaction of hair within the lumen of the intestines, impaction of hardened stools within the intestines, perforation or rupture of intestines, excessive accumulation of morbidity, indulging in sinful activities, these causes will lead to development of udara roga and among these more particularly the impairment of jatharagni. (verse 12-15)
+
+## Premonitary symptoms
+
+Loss of appetite, delayed digestion of foods that are sweet, greasy and heavy for digestion, food consumed causing burning sensation, inability to appreciate the digestion and indigestion of the food, intolerance to over eating, slight edema in the feet, constant reduction in the physical strength, breathlessness even on slight exertion, abdominal distension due to accumulation of fecal matter resulting due to dryness or udavarta (abnormal upward course of vata), abdominal pain, fullness of the abdomen, distension of the abdomen or bursting type of abdominal pain at the site where bladder meets the surrounding, distension of the stomach even after small meals, appearance of distended veins and loss of normal skin folds are the premonitory symptoms of udara roga. (verse 16-19)
+
+## General pathogenesis of udara roga
+
+Morbid dosha by obstructing the channels of sweda (sweat) and udaka (body fluid) and afflicting the prana vata, agni and apana vata causes udara roga. (verse 20)
+
+## General Symptoms of udara roga
+
+Distension and gurgling sound in the abdomen, edema of hands and feet, impaired digestion, smooth shiny cheeks and emaciation are the common symptoms of udara roga. (verse 21)
+
+## Classification of udara roga
+
+Three types of udara caused by each morbid dosha, one type of udara caused by morbidity of all three dosha, plihodara (splenomegaly), baddhodara (enlargement of abdomen due to gastrointestinal obstruction), kshatodara (abdominal enlargement due to intestinal perforation) and udakodara (enlargement of abdomen due to collection of fluid) are the eight types of udara. Listen to the characteristic symptoms each of these types of udara roga. (verse 22).
+
+## Etiology of vatodara
+
+Among the etiological factors of udara roga is intake of dry food articles, consumption of inadequate amount of food, exertion, suppression of naturally manifesting urges, abnormal upward course of vata and weight reducing activities like walking or lifting weight causes vatodara. (verse 23)
+
+## Pathogenesis of vatodara
+
+Due to the etiological factors [vata]] gets aggravated which assumes abnormal course and reaches the kukshi (lower abdomen), hridaya (chest), basti (pelvis) and gudamarga (rectum). Again the morbid vata further impairs the agni (digestive enzymes) and draws out the kapha. Thus morbid kapha in turn obstructs the morbid vata. Eventually the obstructed vata gets diverged in to the space between the skin and visceral tissues in the abdomen leading to distension of the abdomen and udara roga. (verse 23-24)
+
+## Symptoms of vatodara
+
+The symptoms of vatodara include distension of abdomen, edema of the hands, legs and scrotum, splitting type of pain in abdomen, undue increase and decrease of abdominal distension, abdominal pain, pain in the sides of the abdomen, abnormal upward course of vata within abdomen, body ache, pain in phalangeal joints, dry cough, emaciation, debility, lack of taste in mouth, indigestion, heaviness in the lower abdomen, obstructed flatus, constipation, retention of the urine, brown or reddish black discoloration of the nails, brown or reddish black discoloration of the conjunctiva, buccal mucosa, dermis, urine and fecal matter; abdominal wall possessing thin, blackish stretch lines and vessels, tympanic note on percussion similar to the sound produced on tapping air filled leather bag or bladder and upward, downward and lateral painful movement of vata with gurgling sound within the abdomen. (verse 25)
+
+## Etiology of pittodara
+
+Etiological factors of pittodara are excessive consumption of foods having pungent taste ans sour taste, salty foods, foods having ushna (hot) and tikshna (sharply acting) properties, exposure the heat of fire place, exposure to sunshine, consumption of foods that cause burning sensation whilst getting digested, pre-digestion meals and indigestion. (verse 26)
+
+## Pathogenssis of pittodara
+
+Due to the etiological factors pitta gets aggravated, which assumes abnormal upward course and obstructs the vata and kapha. Further the morbid pitta by suppressing the agni situated in stomach causes pittodara. (verse 27)
+
+## Symptoms of pittodara
+
+The symptoms of pittodara are burning sensation, fever, excessive thirst, transient loss of consciousness, diarrhea, giddiness, abnormal pungent taste in mouth, abnormal green or yellowish discoloration of nails, conjunctiva, mouth, dermis, urine and feces, abdominal wall covered with bluish, yellowish, greenish or coppery stretch marks and distended veins, burning sensation of the abdominal wall, abdomen becoming warm, subjective symptoms of smoke emitting from the abdomen, subjective feeling of abdominal warmth as if fire in near place, abdominal sweating, moistening of the abdomen, abdomen appears soft on palpation and the illness rapidly progressing to ascites. (verse 28)
+
+## Etiology of kaphodara
+
+Indulgence in the factors such as lack of physical exercise, day sleep, excessive consumption of sweet, greasy and slimy foods, curds, milk, liquids and meat of wet land animals causes kaphodara. (verse 29)
+
+## Pathogenesis of kaphodara
+
+The etiological factors lead to the morbidity of kapha which obstructs the body channels that include obliteration of the passage of vata. Thus obstructed vata expels the morbid kapha out of the intestines causing distension of the abdomen. (verse 30)
+
+## Symptoms of kaphodara
+
+The symptoms of kaphodara are heaviness of the body, lack of taste in the mouth, indigestion, body ache, numbness, edema of the hands, feet, scrotum and thighs, nausea due to morbid dosha located in the chest, sleepiness, cough, dyspnea, whitish discoloration of nails, conjunctiva, mouth, skin, urine and feces, abdominal wall covered with whitish stretch marks, whitish distended veins, subjective feeling of heaviness and stillness of the abdomen, unwavering abdomen with hardness of the abdomen. (verse 31)
+
+## Etiology of sannipatodara
+
+The etiological factors such as person with impaired agni (digestive power) indulging in unhealthy food habits and consuming foods that are inadequately cooked, taking food articles having mutually contradictory properties, eating foods that are heavy for digestion, consumption of food adulterated with dust, hair, feces, urine, bone and nails which is offered by a wicked lady and slow poisoning by the intake of dushivisha (chronic poisoning) cause sannipatodara. (verse 32)
+
+## Pathogenesis of sannipatodara
+
+Exposure to the etiological factors lead to morbidity of all three dosha, which gradually accumulates in the abdomen causing sannipatodara. (verse 33)
+
+## Symptoms of sannipatodara
+
+The symptoms of sannipatodara are manifestation of symptoms pathognomonic of all three dosha, variegated abnormal coloration of nails and other body parts pathognomonic of all three dosha and appearance of stretch marks and veins having variegated color pathognomonic of morbidity of all three dosha. This illness is regarded as sannipatodara. (verse 34)
+
+## Etiology of plihodara
+
+The plihodara is caused by activities like travelling excessively in vibrating vehicle, heavy exercises that involve violent jerky movements of the body and are done immediately after the meals, excessive sex, lifting heavy objects, indulging in heavy walking, excessive vomiting and emaciation due to chronic illness (verse 35).
+
+## Samprapti of plihodara
+
+Afflicted by the jerky movements of the body etc, the spleen located in the left side(flank or left hypochondriac region) enlarges and descends to cause enlargement of the abdomen; or else, a variety of dietary factors leading to increment and morbidity of rasa, rakta etc. which in turn causes enlargement of the spleen. Enlarged spleen distends the abdomen causing plihodara (verse 36).
+
+## Symptoms of plihodara and yakritodara
+
+Patient suffers from progressive enlargement of the spleen. Initially the enlarged spleen is palpable as a hard mass identical to the oval metal ball used by blacksmiths. The surface of the spleen appears smooth similar to the dorsum of the tortoise. If left untreated the enlarging spleen encroach the whole abdomen including the abode of agni (verse 37).
+
+The symptoms of plihodara include debility, lack of taste in mouth, indigestion, constipation, retention of urine, darkness in front of the eyes, excessive thirst, body ache, vomiting, transient loss of consciousness, tiredness in the body parts, cough, dyspnea, mild fever, flatulence, loss of appetite, emaciation, abnormal taste in the mouth, pain in joint of the digits, abdominal pain due to morbid vata, abnormal pinkish coloration of the abdomen, discoloration of the abdominal wall and the abdominal wall shows bluish greenish yellowish linear stretch marks.
+
+In the similar manner the enlarged liver located at right flank(hypochondriac) region causes distention of the abdomen. As the etiology symptoms and treatment of enlarged liver is identical to the plihodara, yakritodara is included in the plihodara. This is regarded as plihodara (verse 38).
+
+## Etiology of baddhodara
+
+Baddhodara is caused by the obliteration of the passage of stools due to consumption of the food admixed with feathers of birds or human hair, udavarta (reversed course of vata in abdomen), due to arshas (ano-rectal mass lesion) and intussusception of the intestines (verse 39).
+
+## Pathogenesis of baddhagudodara
+
+Obliteration of the passage of colon leads to morbidity of apana vata which in turn impairs the functioning of the agni as well as obstructs the excretion of stools and obliterates the movement of pitta and kapha. Eventually the patient suffers from the baddhagudodara (verse 40).
+
+## Symptoms of baddhagudodara
+
+Symptoms of baddhagudodara are excessive thirst, burning sensation, fever, dryness of the mouth, dryness of the palate, tiredness in the thighs, cough, breathlessness, debility, lack of taste in mouth, indigestion, constipation, retention of the urine, abdominal distention, vomiting, sneezing, headache, chest pain, pain in the umbilical region and rectum, absence of gurgling sound in the abdomen, abdominal wall covered with pinkish and bluish stretch marks, visible veins, probably the stretch marks and visible veins occur above the umbilicus in the shape of cow tail, or else there may not be any stretch marks (verse 41).
+
+## Causes of chhidrodara
+
+Consumption of food contaminated with sand particles, straw, pieces of wood, bone and thorn, or else yawing with stretching of the body as well as excessive intake of food causes injury to intestine lead to chhidrodara (verse 42).
+
+## Pathogenesis of chhidrodara
+
+Contaminated food causes perforation of the intestines, which undergoes suppuration. Or else the suppuration of the intestines may happen due to yawing or excessive food which in turn leads to perforation. Perforation of the intestines further causes leaking out of the chyle from the intestines, which tends to move into the dependent parts of the abdomen filling the intestinal and rectal parts. Eventually the accumulation of the fluids in the lower abdomen manifests in chhidrodara (verse 43).
+
+## Symptoms of chhidrodara
+
+The symptoms include distension of the abdomen mostly below the umbilicus due to accumulation of the fluids. Patient may suffer from a variety of symptoms according to the degree of morbidity of each dosha. Patient excretes reddish, bluish, yellowish, mucous mixed with foul smelling and unformed stools. Patient suffers from hiccough, cough, breathlessness, thirst, altered state of consciousness, tastelessness in mouth, indigestion and debility. These are indicative of chhidrodara (verse 44).
+
+## Etiopathogenesis of jalodara
+
+Excessive consumption of water on occasions like oral medication with medicated ghee, impaired state of agni, debility and emaciation causes destruction of digestive power and vitiation of vata situated at kloma. (verse 45).
+
+These vitiated factors obliterate udaka-vaha-srotas. Thus obliterated kapha mixed water further increases the fluid contents which by disloging from its site and accumulating in abdomen produce jalodara (verse 46).
+
+## Symptoms of udakodara
+
+The symptoms of udakodara (jalodara) includes lack of interest to take food, excessive thirst, mucus discharge from anus, abdominal pain, breathlessness, cough, debility, abdomen with stretch marks and distended variegated veins, fluid thrill and dull percussion note identical to the one seen in leather bag filled with water (verse 47).
+
+## Consequences of not treating jalodara at early stage
+
+Udara roga of recent origin having no complications and without signs of fluid accumulation should be immediately treated. If left untreated, the morbid dosha gets displaced and liquefied, moistens the joints as well as body channels, obstructs the external channels and thus mobilizes the fluid into the abdomen.
+
+The accumulated fluid in the abdomen thus become turbid and leads to the symptoms like globular distension of the abdomen, subjective feeling of heaviness in the abdomen, still abdomen with absence of gurgling sound, dull note on percussion, soft abdomen on palpation, disappearance of stretch marks and distended veins spreading around the umbilicus.
+
+This is followed by appearance of fluid in the abdomen. The symptoms include huge distension of abdomen, disappearance of the distended veins, distended abdomen producing dull note on percussion and cystic on palpation identical to the one seen in leather bag filled with water.
+
+On appearance of the fluid the patient may suffer several complications that include vomiting, diarrhea, asthma, excessive thirst, breathlessness, cough, hiccough, debility, pain in the sides of the abdomen, tastelessness in mouth, hoarseness of voice and retention of urine and in this state it is incurable (verse 48-49).
+
+## Prognosis of udara roga
+
+Among the list of vatodara, pittodara, kaphodara, plihodara, sannipatodara and jalodara (ascites); the later ones are more and more difficult to cure. After a fortnight the baddhodara (enlargement of abdomen due to gastrointestinal obstruction) and udara that presents with accumulation of fluid are incurable. Mostly chhidrodara (enlargement of abdomen due to intestinal perforation) is fatal. The treatment should be avoided in patients of udara presenting with peri-orbital edema, distorted genitalia, moistening and thinning of the skin, severe reduction in the physical strength, severe depletion in the blood, severe wasting of the body flesh and severe impairment in the agni.
+
+The development of symptoms like edema involving all vital parts, breathlessness, hiccough, tastelessness in the mouth, transient loss of consciousness, vomiting and diarrhea kills the patients of udara roga.
+
+The udara is difficult to cure from the very onset itself but if the patient is physically strong, in state of ajatodaka (initial phase of distension of abdomen with slight fluid accumulation) and the udara of recent onset can be managed only with energetic treatment (verse 50-54).
+
+## Symptoms of ajatodaka udara roga
+
+State of ajatodaka (initial phase of distension of abdomen without fluid accumulation) of the udara is presents with symptoms such as pink coloration of distended abdomen, increased gurgling sound, comparatively less heaviness of the abdomen, persistent gurgling sound, abdomen covered with network of distended veins, the flatus frequently generates urges to pass with distention of the umbilical region and then fades away with of farting, pain in the cardiac region, umbilical region, groin, sacral region and anal part, passing of flatus with loud sound, less severe impairment of digestion, tastelessness in the mouth, reduced urination and constipation. This state of ajatodaka should be treated with the due consideration of degree of morbidity of dosha as well as time (verse 55-58).
+
+# Chikitsasthana 14: Haemorrhoids (Arsha): causes, early signs and kinds
+
+Now we shall expound the chapter "Arsha chikitsa" (Management of hemorrhoids). Thus said Lord Atreya. (verse 1-2)
+
+To Punarvasu (Lord Atreya), who was in calm pose after having completed his religious rituals, Agnivesha inquired about the etiology, aggravating factors, shape, size, location, clinical features, treatment and prognosis of arsha (hemorrhoids). Then Lord Atreya responded. (verse 3-4)
+
+## Types of hemorrhoids
+
+O Agnivesha!, The arsha is of two types:
+
+- Congenital
+
+- Acquired (manifested after the birth).
+
+Congenital hemorrhoids are caused by the vitiation of the beeja dosha (deformity in sperm and ovum), specially the part of the anal canal or anal sphincters. This vitiation of the beeja dosha is caused by two groups of factors:
+
+- The wrong diet and regimen of parents (father/mother)
+
+- The sinful acts of the past life of individuals.
+
+These two categories of causative factors are also responsible for all the other congenital disorders in the human body. Sahaja means the disorder which is manifested along with the appearance of the body parts since birth. Arsha (hemorrhoids) is characterized by morbid growth in the muscle tissue. (verse 5)
+
+## Locations of hemorrhoids
+
+The hemorrhoids are located in the space of four and half angulas (or approximately 8-10 cm) in the lower part of rectum and anal canal. This area has three sphincters dividing the space into three parts (guda vali). There are other locations of arshas (hemorrhoids) in the body in which excessive and unnatural growth of the muscle tissue also takes place, such as, pudendum, female genital tract, throat, palate, mouth, nose, ears, eyelids and skins. However, in this chapter the arsha occurring in the anal region are only considered as arsha (hemorrhoids). The adhishthana (involved morbid tissue elements) of all the types of arsha are medas (fatty tissue), mamsa (muscular tissue) and tvaka (skin and mucous membrane). (verse 6)
+
+## Forms of congenital hemorrhoids
+
+Among the congenital hemorrhoids, some are small, some are large, some are long, some are short, some are round, some are irregularly spread, some are curved internally, some are curved externally, some are matted together, and some are introverted. Their characteristics or forms are as per the doshas involved in their formation. (verse 7)
+
+## Signs and symptoms of congenital hemorrhoids
+
+The person suffering with congenital hemorrhoids has the following signs and symptoms:
+
+- Right from the birth he is lean and thin, pale, emaciated, weak, excessive or obstructed flatus, urine and stool. He has gravels and stone in the urinary system.
+
+- Irregular bowel habit- sometimes constipation and sometimes normal; sometimes stool is pakva (free from ama) and sometimes it is associated with ama (mucus or products of improper digestion); sometimes stool is dry and sometimes it is liquid.
+
+- The stool color differs, having white, pale yellow, green, yellow, red, thin, dense, slimy, having bad odor like dead tissue and associated with ama.
+
+- The patient suffers from severe colicky pain in umbilicus, region of urinary bladder, pelvic region and anus.
+
+- Patient suffers from dysentery, horripilation, prameha (obstinate urinary disorders including diabetes), constipation, gurgling sound in the intestine, abdominal distension and a feeling of covering on the heart and the sense organs.
+
+- Patient gets excessive eructation associated with bitter and sour taste, extreme weakness, weak digestive power; he has very little semen; he is irritable and is difficult to treat.
+
+- He has frequent cough, dyspnea, bronchial asthma, morbid thirst, nausea, vomiting, anorexia, indigestion, chronic rhinitis and sneezing.
+
+- He gets fits of fainting and headache; his voice is weak, broken, of low pitch, impeded and has hoarseness.
+
+- He may suffer from ear diseases, gets swelling around the eyes, suffers from fever, malaise and pain in all the joints and bones.
+
+- Patient gets stiffness in chest, abdomen, region of urinary bladder, cardiac region, back and lumber region.
+
+- He has persistent giddiness and is extremely lazy.
+
+- Right from the birth, his apana vayu gets obstructed by the hemorrhoid-mass and moves upwards leading to aggravation of samana vayu, vyana vayu, prana vayu, udana vayu, pitta and kapha. When all these five types of vata, pitta and kapha get aggravated the individual suffers from above mentioned morbidities of congenital hemorrhoids. (verse 8)
+
+## Etiology and pathogenesis of acquired arsha (hemorrhoids)
+
+The causes of acquired hemorrhoids : In a person whose power of digestion is afflicted, mala (waste products) gets accumulated in excess due to the following reasons:
+
+- Intake of heavy, sweet, cold, abhishyandi (food that causes obstruction in the channels of circulation), vidahi (that causes burning sensation) and viruddha ( mutually contra¬dictory ) food; intake of food before the previous meal is digested; intake of a small quantity of food; and intake of unwholesome food;
+
+- Excessive intake of the meats of cattle, fish, pig, buffalo, goat and sheep;
+
+- Meat of emaciated animals, dried meat and putrefied meat.
+
+- Excessive intake of pastries, paramanna (preparation of milk, rice and sugar), milk, dadhimanda (whey), preparations of sesame seed and jaggery-products;
+
+- Intake of heavy fruits, vegetables, pickles, hantaka (uncooked vegetables), mardaka, vasa (muscle fat), meat of head and legs of animals, stale, putrid and sankeerna anna (food prepared by the mixture of different items, like rice and meat).
+
+- Intake of mandaka (immature curds) and wrongly (excess) fermented wines.
+
+- Drinking of polluted and heavy water, excess intake of sneha (oleation therapy), non-use of panchakarma (elimination therapies), improper basti karma (enema therapy)
+
+- Lack of exercise, avayaya (lack of sexual activity) or adhivayaya (excess sexual activity), sleep during day time; and habits to pleasant beds, seats and location.
+
+Similarly, the following factors are responsible for the aggravation of apana vayu.
+
+- Use of rough, irregular and hard seats
+
+- Use of vehicles carried by improperly trained animals or vehicles carried by camels
+
+- Excessive indulgence in sexual act;
+
+- Improper insertion of enema nozzle and frequent injury in the anal region.
+
+- Frequent application of cold water.
+
+- Use of rags, clods of grass, etc. for rubbing the anus
+
+- Continued and excessive strain
+
+- Forcible attempts for passing flatus, urine and stool
+
+- Suppression of natural urges
+
+- Miscarriage, pressure of the pregnant uterus and abnormal delivery in the case of women.
+
+The apana vayu aggravated by the above mentioned factors, brings down the accumulated waste products and so afflicts the anal sphincters and leads to acquired type of hemorrhoids. (verse 9)
+
+## Shapes of the arsha (hemorrhoids)
+
+All above mentioned shapes are in general the characteristic shapes of hemorrhoids caused by excessive aggravation of vata, pitta and kapha. (verse 10)
+
+## Signs and symptoms of vataja arsha
+
+Hemorrhoids caused by the predominance of aggravated vata:
+
+- The mass of hemorrhoids is dry, wrinkled, hard, rough, ununctuous and greyish in color; these masses have sharp tips; these are curved and with cracks on the surface; and these are spread irregularly.
+
+- The mass of hemorrhoids is associated with pain, cramps toda (piercing pain), itching, numbness and tingling sensation in excess.
+
+- Unctuous and hot things give relief in this condition.
+
+- The patient suffers from dysentery, abdominal distension and stiffness of genitals, testicles, urinary bladder, pelvis and cardiac region; he also suffers from malaise and palpitation in excess.
+
+- His flatus, urine and stool are constantly obstructed.
+
+- He suffers from pain in thighs, lumber region, back, trika (sacral region), parshva (sides of the chest), kukshi (sides of the abdomen ) and in basti (urinary bladder)
+
+- He gets heat sensation in the head and suffers from, sneezing, eructation, coryza, cough, udavarta (mis-peristalsis), lethargy, edema, fainting, anorexia, distaste in mouth, timira (impairment of vision) itching, pain in the nose, ears and temporal region, and impairment of the voice.
+
+- Greyish, reddishness and roughness of nails, eyes, face, skin, urine and stool. (verse 11)
+
+## Etiology of vataja arsha hemorrhoids
+
+The causes of vataja arsha are as follow.
+
+- Habitual intake of astringent, pungent, bitter, ununctuous, cold and light food;
+
+- Habitual intake of pramitashana ( food measured in extremely small quantities), intake of less quantity of food, intake of excess alcoholic drinks and indulgence in sexual acts.
+
+- Fasting, living in cold country and cold season, physical exercise, grief and exposure to sun and wind. (verse 12-13)
+
+## Signs and symptoms of pittaja arsha
+
+The following are the signs and symptoms of Pittaja Arshas:
+
+- The pile mass is soft, flabby, delicate and tender to touch
+
+- The color of hemorrhoids is red, yellow, blue or black
+
+- The hemorrhoids is associated with excessive sweating and sticky discharge
+
+- The discharge from the hemorrhoids mass is visra (smelling like raw-meat), thin, yellow or red
+
+- There is bleeding from the hemorrhoids
+
+- The hemorrhoids are associated with burning sensation, itching, pain, pricking pain and suppuration.
+
+- Cold things relief the symptoms
+
+- The stool of the patient is loose, yellow or green
+
+- The urine and stool are voided in large quantities, yellow in colour and the smell is like raw meat.
+
+- The patient suffers from morbid thirst, fever, asthma, fainting and disliking for foods
+
+- The nails, eyes, skin, urine and stool become yellow in color. (verse 14)
+
+## Etiology of pittaja arsha
+
+The causes of pittaja arsha are as follow:
+
+- Intake of pungent, hot, salty and alkaline food,
+
+- excess exercise and exposure to the heat of fire and Sun
+
+- Living in a place and season which are not cold, intake of alcohol and envy;
+
+- Intake of drinks, food and drugs having vidahi (causing burning sensation), sharp and hot properties. (verse 15-16)
+
+## Signs and symptoms of kaphaja arsha
+
+The following are the signs and symptoms of kaphaja arshas
+
+- The hemorrhoids are large in size, swollen, smooth, painless to touch,
+
+- The hemorrhoids are unctuous, white, pale white, slimy, having stiffness, heavy, rigid, benumbed, having consistent oedema and excessive of itching.
+
+- The discharge from the hemorrhoids is excess and continuous having white or red in colour with slimyness.
+
+- Urine and stool of the patient are heavy, slimy and white
+
+- Ruksha (un-unctuous) and hot therapies gives relief from symptoms
+
+- The patient has an excessive desire to pass stool with tenesmus and distension in the lower pelvic region
+
+- The patient suffers from burning pain in anus, nausea, excessive spitting, cough, anorexia, cold, heaviness, vomiting, dysuria; lethargy, edema, anemia.
+
+- Patient suffer from fever associated with cold, stone and gravels in genito¬urinary tract, a feeling as if the heart and sense organs are covered with sticky material, sweet taste in the mouth and prameha (obstinate urinary disorders including diabetes),
+
+- The disease becomes chronic condition. So, digestive power gets suppressed and causes impotency
+
+- They are associated with acute diseases caused by ama (product of improper digestion and metabolism).
+
+- The nails, eyes, face, skin, urine and stool are become white in color. (verse 17)
+
+## Etiology of kaphaja arsha
+
+The causes of kaphaja arsha (hemorrhoids) are as follow
+
+- Sweet, unctuous, cold, salty, sour and heavy food
+
+- Lack of exercise, sleeping during day time and indulgence in the pleasure of beds and seats (excess sleeping and sitting)
+
+- Direct exposure to wind
+
+- Living in cold place and exposure to cold season and mental inactivity. (verse 18-19)
+
+## Etiology and symptoms of dwandaja and sannipataja type of arsha hemorrhoids
+
+The dwandaja arsha (in which two doshas are predo¬minantly aggravated) is caused by the combination of two types of etiological factors and clinical features of two doshas. If the causative factors of all the doshas are combined together, then tridosaja type of hemorrhoids (in which all the three doshas are simultaneously aggravated) is manifested. The signs and symptoms of hemorrhoids are similar to those described for hereditary type of hemorrhoids- (vide verses 7 and 8 above). (verse 20)
+
+## Purvaroopa (premonitory) signs and symptoms of hemorrhoids
+
+Delayed digestion of the food, weakness, gurgling sound in the lower abdomen, emaciation, frequent eructation; pain in thighs, voiding less stool, anemia, apprehension of the manifestation of udararoga (obstinate abdominal disorders including ascites)-these are the premonitory signs and symptoms in the development of hemorrhoids. (verse 21-22)
+
+## Involvement of three doshas
+
+Hemorrhoids never manifest without the aggravation of all the three doshas. It is evident that the predominance of one or all the doshas determine the type of hemorrhoids. The nomenclature of doshaja arsha is given according to the predominance of dosha e.g. if vata dosha is predominat then that hemorrhoid is said to be vataja arsha. (verse 23)
+
+## Aggravation of tridosha in arsha
+
+Five types of vata (prana, apana, vyana, udana and samana), pitta and kapha - all these morbid factors in their aggravated state afflict the three anal sphincters at ano-rectum and lead to hemorrhoids. These hemorrhoids are painful and are usually associated with several complications. These hemorrhoids affect the whole body and so they are difficult to cure with conservative measures. (verse 24-25)
+
+## Symptoms of incurable arsha
+
+If the patient of hemorrhoids develops edema in upper and lower extremities, face, umbilicus, anus and scrotum, and if he suffers from pain in the cardiac region and lateral parts of chest, then such types of patients became incurable. (verse 26)
+
+Pain in the cardiac region and lateral parts of the chest, fainting, vomiting, pain in the limbs, fever, thirst and perianal swelling - these complications lead to the death of the patient suffering from hemorrhoids. (verse 27)
+
+Congenital/hereditary hemorrhoids caused by aggravation of three doshas and hemorrhoids located in the internal sphincter of the anus are also considered as incurable. (verse 28)
+
+In the presence of above incurable symptoms, if all four aspects of treatments like physician, drugs, attendant and patient are in the state of their excellence and if the patient has strong kayagni (power of digestion and metabolism) the disease may become yapya (palliative). Otherwise the disease became incurable. (verse 29)
+
+If the hemorrhoids are caused by vitiation of two doshas, and are located in the second anal- sphincter and if these are more than one year old, then these are difficult of cure. If the hemorrhoids are located in the external anal sphincter with vitiation of one dosha, and are not chronic then patient is said to be curable. A wise physician/surgeon should treat the patient early otherwise the enlarged hemorrhoids can obstruct the anal canal and lead to baddha-gudodara (obstruction in the passage of the ano-rectum). (verse 30-32)
+
+# Chikitsasthana 15: Digestion, Agni, formation of the dhatus, and Grahani disease
+
+Now we shall expound the chapter "Grahani Chikitsa" (Management of diseases of digestion and metabolism). Thus said Lord Atreya. (verse 1-2)
+
+## Importance of dehagni
+
+Dehagni (all the entities in the body that are responsible for digestion and metabolism) is the fundamental causative agent for longevity, normal complexion, normal strength, good health, motivation, normal growth, normal luster, normal ojas, normal body temperature and various other forms of agni. Even the existence of an individual is said to be because of dehagni. (verse 3)
+
+When the agni stops functioning, the individual dies; if the agni functions normally, the individual can lead a healthy and long life. Similarly, if the agni becomes abnormal, the individual suffers from various diseases; and hence, the agni is said to be the root cause of health and longevity (verse 4)
+
+The food one consumes becomes capable of nourishing the body tissues and of promoting the ojas (vital essence), strength, complexion etc., only in the presence of normally functioning agni. In the absence of normal digestion (and metabolism), the normal body tissues such as rasa cannot be formed nor nourished (verse 5)
+
+## Process of digestion-first phase
+
+The ingested food is carried to koshtha by prana vata. The food disintegrates because of the liquids, and further it becomes soft because of the fatty substances. The samana vata, that has an inherent ability to intensify the agni, intensifies the digestive enzymes and properly digests the food that one consumes timely and in an appropriate quantity, thus leading to longevity. This process of digestion by agni in the gut which leads to the formation of rasa and mala is comparable to the process of cooking of the raw rice kept in an earthen vessel containing water on a fire (verse 6-8)
+
+## Three states of digestion and provoking dosha
+
+As soon as the food that has all the six tastes is consumed, it undergoes the first stage of digestion known as madhura (sweet) state during which kapha is produced which is like froth. Afterwards, while the food undergoing digestion is in its partially digested form, it attains amla (sour) state.
+
+When the semi-digested food leaves the stomach, the release of liquid form of pitta known as accha-pitta occurs.
+
+When the pakva part (the non-absorbable remnant part after the absorption of the nutrients), reaches the pakvashaya (the colon), the drying effect of agni converts it into a solid mass. There also occurs the release of vata which is katu (pungent) state (verse 9-11)
+
+## Second phase of digestion by panchamahabhuta
+
+The food that possesses pleasant smell (taste, appearance, consistency,) etc., nourishes the similar entities in the body such as the sensory organs of smell by gandha etc (e.g. taste, vision, touch etc senses by respective mahabhuta) (verse 12)
+
+There are five types of agni namely, bhauma, apya, agneya, vayavya and nabhasa. These five bhutagni are one of each mahabhuta transform/metabolize those components of the food that are homologous to them in their composition of structure of human organism. (such as parthiva, apya etc) (verse 13)
+
+Specific categories of entities in the body having specific attributes can be nourished by only those substances that belong to the same category having those same attributes. This means that parthiva entities in the body (one that is dominated by prithvi mahabhuta in its composition) can be nourished only by the parthiva substances in the food and so on. The same rule applies to the whole body (verse 14)
+
+## Third phase of digestion and metabolism at level of dhatu
+
+Further, the seven components that sustain the body, known as dhatu (tissues), are metabolized/transformed into two kinds of products known as sara (nutrition) and kitta (waste). This process is the function of seven specific entities known as dhatvagni; each dhatvagni is specific for its corresponding dhatu (verse 15)
+
+Rakta is produced after rasa and then mamsa. After mamsa the medas is formed and then asthi is produced. After asthi the majja is derived and then shukra is produced and finally fine shukra leads to garbha (verse 16)
+
+## Upadhatu (metabolic products)
+
+Stanya (breast milk) and the menstrual blood are derived after rasa. Kandara (tendon) and sira(vein) are derived after rakta. Vasa(muscle fat) and the six layers of tvacha (skin) are derived after mamsa (muscle) and snayu(ligament) are derived after medas (adipose tissue) (verse 17)
+
+## Mala formed at tissue level metabolism
+
+The feces and the urine are the kitta (non-nutrient portion/waste portion/byproduct) of ingested food. The kitta of rasa is mala-kapha (excretions). Mala-pitta (bile pigment) is the kitta of rakta. Kha-mala (the wastes accumulated in the hollow structures of the body such as external ears and nostrils) are the kitta of mamsa. Sweda (sweat) is the mala of medas. Kesha (hairs on the head) and loma (body hair) are the mala of asthi. The mala of majja is the oily excretion of the eye and the skin (sebum). Thus, the dhatus continuously undergo two kinds of transformation: prasada (nutrient portion) and kitta (non-nutrient portion). This entire sequence of transformation and metabolism of dhatu is thus inter dependent [18-19½]
+
+## Modes of transformation
+
+Vrishya substance (the substance that promotes sexual vigor) nourishes the shukra immediately due to its specific influential effect (prabhava) (verse 20)
+
+Some scholars believe that the conversion of rasa up to shukra occurs in a span of six days and six nights. This process of transformation of nourishing portion of the digested food is continuous similar to rotating wheel (verse 21)
+
+Note: Adulterated Verses:
+
+Verses from 22 to 35 are available in the text in bracket and Chakrapani has also not offered the commentary on these verses, hence these verses are considered as adulterated.
+
+(After listening to the above explanation by his teacher, the student asked the following doubt:
+
+How is it that rakta is formed in the body out of rasa, though being different from it? Rasa is in fact colorless, and how does it attain the red color of rakta? How is it that a solid structure such as mamsa is formed out of rakta which is a fluid by its nature? How is it that, again, from the mamsa, which is solid, a fluid substance such as meda is formed?
+
+How is it that a rough asthi is formed out of smooth structures such as mamsa and meda? How does the soft and fatty majja form out of rough structures such as asthi? If at all shukra, which is present everywhere in the body is formed out of majja that is located inside the asthi, how does it come out as one cannot see pores on asthi? (verse 22-26)
+
+## Formation of rasa and rakta
+
+After listening to the query raised by the student, the teacher replied as follows:
+
+The nourishment fluid formed, known as rasa, undergoes transformation by the ushma (heat) of pitta and gets converted into the red colored tissue known as rakta (verse 27-28)
+
+## Formation of mamsa dhatu
+
+Due to the action of heat along with the vata, ambu (water) and tejas, the rakta is converted into stable mamsa, after being acted upon by its own agni (mamsadhatvagni) (verse 29)
+
+## Formation of meda dhatu
+
+Because of the action of medo-dhatvagni on the excessively dominant snigdha attribute of aṃbu, the meda dhatu is formed [29½]
+
+## Formation of asthi dhatu
+
+Because of the action of asthi dhātvagni on the aggregation of prithvi, agni and anila, roughness is attained during the formation of the asthi (verse 30)
+
+## Formation of majja dhatu
+
+Vata produces hollowness inside the asthi dhatu, and after which, these hollow cavities get filled up by fatty tissue which is known as majja (verse 31)
+
+## Formation of shukra dhatu
+
+The sneha (fatty) portion of majja produces shukra. The porosity in the asthi is produced because of the factors such as vata and akasha. Shukra comes out of asthi through these pores just as the water comes out of a new earthen vessel. Through the channels known as shukravaha srotamsi, this shukra spreads all over the body. This shukra is discharged through the urethra (which is connected to the urinary bladder) because of several factors such as sexual excitation, reflex activities (vega), and mental determination (samkalpa). Just as the ghee moves out with ease when heated, the shukra too, is discharged due to the heat liberated during the sexual activity. This process of seminal discharge is comparable with the movement of water from a place of lower altitude to a place of higher altitude) (verse 32-35)
+
+## Continuous circulation of rasa all over the body
+
+Because of being forcefully propelled (out of the heart) by the action of vyana vata, the rasa dhatu spreads all over the body simultaneously, continuously and for the entire life (verse 36)
+
+## Significance of Kha-Vaigunya (abnormality in body system) in causing disease state
+
+Wherever the rasa experiences obstacle due to abnormality in srotas, rasa readily produces disease in that very same location. This process is comparable with that of the clouds producing rainfall in a localized region that is favorable for rainfall (verse 37)
+
+This principle is applicable even in case of dosha, where ekadesha prakopa (abnormal increase at a local site) occurs [37½]
+
+## Significance of jatharagni
+
+Jatharagni is known as the King among all the forms of agni. The intensification and diminution of all other forms of agni is in fact dependent on jatharagni (verse 39)
+
+## Initiation of grahani dosha
+
+If an individual indulges in food without following the rules and regulation of diet intake, then he quickly suffers from diseases caused by the vitiation of grahani because of his greedy habits. Such diseases are being described henceforth (verse 41)
+
+## Causes of vitiation of agni
+
+Excessive starvation, indulging in food intake although there is indigestion, overeating, irregular habit of eating, eating unwholesome food, indulging in food which is heavy to digest or having excessive nutritional value, food which is having cold qualities or eating chilled or frozen items, food which is dry in nature or food which brings about emaciation, contaminated food, perversion of procedures like vamana, virechana and sneha, emaciation of body due to disease, sudden migration to unsuitable place and of time and of season, suppression of natural urges are causes for vitiation of agni. Thus, vitiated agni is unable to digest even the light food. (verse 42-43)
+
+This vitiated digestive agent forms an intermediate substance called ama, which turns sour (shukta) during fermentation and finally turns in poisonous substance (amavisha) (verse 44)
+
+## Signs and symptoms of ajirna(indigestion)
+
+This poisonous substance (amavisha) manifests clinical features like flatulence, uncomfortable physical and mental miseries, headache, altered consciousness, giddiness, stiffness of back and lumbar region, yawning, body-ache, malaise, morbid thirst, fever, vomiting, tenesmus, anorexia and indigestion and it is similar to antigenic poison. (verse 45-46)
+
+## Associated disorders of annavisha
+
+The annavisha when associated with pitta causes daha, morbid thirst, oral diseases, amlapitta (acid peptic disorders) and various other pitta related disorders.
+
+The same annavisha when gets associated with kapha it leads to condition like yakshma (pthiasis), peenas (coryza) and prameha (20 types of diabetes) and various other kaphaja disorders, whereas several vatika disease are caused by association of vata with the annavisha.
+
+The annavisha when enters renal system, urine related disorders occur; similarly, kukshigata roga (ailments related to abdomen) have their origin when sakrita (feces) is involved. Rasadi pradoshaja vikara (tissue related ailments) occur when rasadi srotas are involved (verse 47-49)
+
+## Effects of Vishamagni (irregular agni)and tikshanagni( excessive agni)
+
+The vishamagni (improper agni) causes irregularity in digestion and therefore defective formation of dhatu takes place whereas, tikshanagni (excessive agni) when associated with little quantity of fuel (in the form of food) causes depletion of dhatu (tissue elements) (verse 50)
+
+## Samagni
+
+If agni is sama i.e. in balanced condition and correct diet regimen (as explained in [Cha.Sa.Sutra Sthana 5] and [Cha.Sa.Vimana Sthana 1/21] are also followed then there is proper digestion of food which helps in maintaining proper balance within the dhatu [50½]
+
+## Durbala (weak) agni
+
+Durbala (weak) agni brings about partial digestion of food. These partially digested bio substances then enter in circulation, which may move either in upward or downward direction (verse 51)
+
+## Grahani gada(diseases of grahani)
+
+When partially digested and partially undigested bio substances moves downward in gastrointestinal tract it produces a disorder known as grahanigada. In this particular stage the entire food material remains in the state of vidagdha state (partially transformed/sour).
+
+In this condition the individual may pass stools in excessive quantity or frequency wherein stools may be loose, with thin consistency or in the form of pellet like stool/bound stool (vibaddham) and morbid thirst, anorexia, distaste, excessive watering of mouth, blackout, edema of legs and hands, pain in bones and finger joints, vomiting, fever, eructation having either metallic smell or undigested food and having bitter or sour taste are observed (verse 52-54)
+
+## Premonitory symptoms of Grahani gada
+
+Premonitory signs and symptoms are thirst, malaise, diminution of strength, burning sensation; delay in digestion and heaviness in body (verse 55)
+
+## Functions of grahani
+
+Grahani is seat of agni and it is so called since it holds/retains the food (for proper digestion and assimilation). It holds the food just above the umbilical region and it is supported and nourished by the agni. Grahani with help of agni holds the undigested food and pushes forward digested food, but when agni becomes weak and vitiated due to vidagdha ahara murchita dosha (afflicted by improperly digested food) i.e sama dosha(dosha associated with ama) it vitiates the grahani and releases food in the form of ama i.e. undigested form (verse 56-57)
+
+## Four types of grahani disease
+
+Grahani is classified into four types viz vataja, pittaja, kaphaja and sannipataja. On the basis of the classification, etiological factors, symptoms and signs are being mentioned one by one (verse 58)
+
+## Causes of vataja grahani
+
+Excessive indulgence in diet having katu (pungent), tikta (bitter), kashaya (astringent) dominant food, which is dry in nature or having absorptive or emaciative qualities; cold, chilled or frozen items, eating quantitatively less amount of food, suppression of natural urges and excessive sexual intercourse contribute to aggravation of vata dosha which encompass the agni causing suppression of agni [59½]
+
+## Symptoms of vataja grahani
+
+Symptoms of vatika grahani are as follows:
+
+Food is not easily digested and gets fermented (leading to sourness), roughness of skin, dryness of throat and mouth, craving for food and thirst is increased, timira (blurred vision), tinnitus, continuous pain in flanks, thighs, pelvis, neck region, vishuchika (piercing pain all over the body with vomiting and diarhea), chest pain/discomfort in cardiac region, emaciation, weakness, distaste, cutting pain, craving for sweets, sour and saline food (madhuradi rasa), reduced mental strength, adhmana (distention of abdomen) occurs during digestion and after completion of digestion whereas the patient feels abdominal comfort just after eating the food.
+
+Patient expresses repeated doubts that he is suffering from vatika disorders, gulma (abdominal tumor), heart disease and splenomegaly.
+
+Stools are evacuated with difficulty and consume time. Feces are either watery, dry, small sized associated with flatus and undigested food. Frequency of stool is increased and patient may suffer from cough and breathing difficulty (verse 60-64)
+
+## Causes of pittaja grahani
+
+Katu (spicy), ajeerna (undigestable food), vidahi (food causing eructation), amla (sour), kshara (alkali) and other food items which aggravate pitta are causes for pittaja grahani. The aggravated pitta hampers the function of agni similar to condition wherein hot water extinguishes fire (verse 65)
+
+## Symptoms of pittaja grahani
+
+The stools have undigested food particles having either bluish-yellowish tinge or yellow in color and are loose/watery. The eructions have foul smell and sour taste, there is burning sensation in the cardiac region (retro-sternal) and throat, anorexia and thirst are the symptoms of pittaja grahani (verse 66)
+
+## Causes of kaphaja grahani
+
+Heavy to digest or excessively unctuous foods, frozen or chilled items or food having cold nature or food which has qualities similar to kapha, excessive intake of food and sleeping just after the meals hamper the function of agni and simultaneously vitiates kapha (verse 67)
+
+## Symptoms of kaphaja grahani
+
+Food is digested with difficulty, nausea, vomiting and anorexia are its symptoms. The other symptoms are feeling of coated mouth and sweet taste, has cough, increased tendency to spit, pinasa (nasal discharge), feeling of heaviness in chest, feeling as if there is no movement in abdomen, heavy abdomen, eructation with foul smelling and sweet taste; patient does not feel enthusiastic and there is suppression of libido. Stools are mixed with undigested items and mucous and are heavy; although patient is not emaciated still he feels weakness and laziness (verse 68-70)
+
+Four types of agni have been previously explained in Roganika Vimana. Except samagni other three types of agni contribute to the grahani dosha (verse 71)
+
+## Sannipataja grahani
+
+Sannipataja grahani occurs by simultaneous vitiation of vata, pitta and kapha. In such conditions etiological factors, symptoms and signs are of all the three dosha appear. Hereafter treatment of grahanidosha is expounded (verse 72)
+
+# Chikitsasthana 16: Pallor and jaundice (Pandu, Kamala): causes, early signs and kinds
+
+Now we shall expound the chapter "Pandu Chikitsa" (Management of Anemia and diseases due to blood deficiency). Thus said Lord Atreya. (verse 1-2)
+
+## Five types of pandu
+
+Pandu roga is classified into five types as vatika, paittika, kaphaja, tridoshaja and mrittika bhakshhana janya pandu (verse 3)
+
+## Pathogenesis of pandu
+
+Aggravated pitta predominant dosha vitiates the dhatu. This vitiation of dhatu cause sluggishnesss (shithilata) and heaviness (gaurava) in the dhatu resulting in diminution of complexion (varna), strength (bala), unctuousness (sneha) and the qualities of ojas. Thus, the person develops diminished blood (rakta) and the fatty tissue (meda dhatu) and absence of the vitality of all the tissues (nihsara) decreases functional status of sense organs (sithilendriyah) and discoloration of the body. Hetu (etiological factors and pathogenesis) and the sign and symptoms of the disease will be explained hereafter (verse 4-6)
+
+## General etio-pathogenesis of pandu
+
+Followings are the etiological factors of pandu:
+
+- Indulging in day sleep, performing exercise and sex before digestion of the food;
+
+- Improper administration of Panchakarma measures (pratikarma vaishamya) and the disobedience of the seasonal regimens (ritu vaishamya)
+
+- Suppression of the natural urges
+
+- Affliction of mind with passion, worry, fear, anger, grief
+
+Indulgence in the above factors aggravates pitta seated in the cardiac region and then this pitta is forcefully propelled by the vata into the ten dhamanis (attached to the heart) and further into the whole body. There, it gets located in between the tvacha (skin) and the mamsa dhatu (flesh) and additionally vitiates the kapha, vata, rakta, tvacha and mamsa dhatu resulting in the development of various discolorations in the body like pandu (pale), haridra (yellow),and harita (green). This is called as pandu roga [7-11½]
+
+## Premonitory symptoms
+
+The premonitory symptoms of the disease are palpitations, ununctuousness, absence of sweating and fatigue (verse 12)
+
+## General symptoms of pandu
+
+On developing pandu roga the patients have the symptoms of tinnitus, low digestion, weakness, prostration, disliking for food, fatigue, giddiness, pain in the body, fever, dyspnea, heaviness and anorexia. The patient feels as if the limbs are being kneaded, pressed or churned; develops peri-orbital swelling, greenish complexion and falling of body hair. The person loses his body luster, becomes irritable, dislikes cold things, feels sleepy, spits in excess, avoids speaking, suffers from cramps in the calf region and experiences excessive fatigue as well as pain and weakness in the lumbar region, thighs and feet specifically by exertion while climbing (verse 13-16)
+
+The signs and symptoms specific to each variety of pandu will be described henceforth.
+
+## Vatika pandu
+
+Indulging in vata increasing diet and regimens aggravates vata leading to vatika pandu roga. The skin of the patient becomes blackish dawn colored and ununctuous. Its other symptoms are malaise, ache, pricking pain, tremor, pain in both the sides of the chest, headache; dried feces, distaste in the mouth; swelling, gaseous distention of the abdomen and weakness (verse 17-18)
+
+## Paittika pandu
+
+Pitta gets aggravated by indulging in pitta vitiating nidanas (diet and regimens) which by involving the blood etc. causes pittaja pandu. Its symptoms are, change in complexion to yellowish/greenish, fever, burning sensation; morbid thirst and fainting; excessive perspiration and longing for cold things and environment. The person does not relish food, develops pungent taste, disfavors hot and sour things; gets sour eructations associated with burning sensation due to impaired digestion of food; emits foul smell from mouth; the urine and stool become yellow in color, has loose motions and develops weakness and fainting (verse 19-22)
+
+## Kaphaja pandu
+
+Aggravated kapha by indulging in kapha increasing diet and regimen gives rise to kaphaja pandu roga through the pathogenesis described earlier. The sign and symptoms of kaphaja pandu are heaviness, drowsiness, vomiting, whitish complexion, salivation, horripilation, prostration, fainting, giddiness, mental fatigue, dyspnea, cough, laziness, anorexia, obstruction in speech and voice, whitish coloration of the eyes, urine and feces; longing for pungent, ununctuous and hot things; and develops edema and sweet taste in the mouth (verse 23-25)
+
+## Tridoshaja pandu
+
+Indulging in the etiological factors of all the three types of pandu leads to aggravation of the three dosha resulting in tridoshaja pandu with the features of all the three types of pandu roga. This type of pandu causes much distress to the patient. (verse 26)
+
+## Mrittika bhakshana pandu
+
+Person indulging in the habitual consumption of clay (mrittika) gets dosha aggravated according to the taste of mud viz. astringent mud aggravates vata, saline and alkaline mud aggravates pitta and sweet mud aggravates kapha dosha. The clay further because of its ununctuousness causes dryness in the rasa (nutrients of the digested food). The clay due to its undigestable nature fills and blocks the channels of circulation leading to decrease in the sharpness of the senses, luster, energy and ojas (vital essence of the tissues). This quickly manifesting pandu results in the loss of strength, complexion and digestive power. Its clinical features are edema of the cheeks, peri orbital edema and edema on the eyebrows area, feet, umbilical region and the pudendum; infestation of worms in the koshtha (gastrointestinal tract) and loose motions, the stool associated with blood and mucus. (verse 27-30)
+
+## Prognosis of pandu
+
+Chronic pandu roga is incurable. Other symptoms indicating the incurability are appearance of excessive dryness and edema; patient visualizes everything as yellow; passes very hard stool or less amount of stool or passes loose stool associated with mucus and green in color; feels exceedingly prostrated; body becomes excessively white as if be smeared with whiteness; has vomiting, fainting and excessive thirst and when the patient develops excessive whiteness in the body as a result of loss of blood.
+
+Thus, the signs and symptoms of all the five type of pandu roga have been described. (verse 31-33)
+
+## Koshthashakhashraya kamala
+
+If a patient of pandu roga excessively follows pitta vitiating diet and regimen, the pitta so aggravated by involving the rakta and the mamsa dhatu causes kamala. Its clinical features are the eyes, skin, nails and face of the patient become exceedingly yellow; stool and urine become reddish-yellow in color; complexion develops a color similar to that of a frog (found in rainy season); the senses get impaired; has burning sensation, indigestion, weakness, prostration and anorexia. This kamala is caused by excess of pitta is known as koshthashakhashrita (verse 34-36)
+
+## Kumbha kamala
+
+With the due course of time the disease (kamala) becomes deep seated (kharibhuta) resulting in excessive dryness of the body or afflicted tissue and thus becomes difficult to cure. This condition is called kumbha kamala [36½]
+
+## Bad prognostic symptoms of kamala
+
+If the stool and urine of the patient (of kamala) become black and yellow; develops excessive edema; eyes and face becomes red colored; vomit, stool and urine are mixed with blood; the patient feels like going in darkness; has burning sensation, anorexia, morbid thirst, constipation, drowsiness and fainting; and the person looses his agni and consciousness; such patient may succumb to death quickly [37-38½]
+
+# Chikitsasthana 17: Hiccups and breathlessness (Hikka, Shwasa): causes, early signs and kinds
+
+Now we shall expound the chapter "Hikka-Shwasa chikitsa"(Management of Hikka (Hiccups) and Shwasa (Dyspnea)). Thus said Lord Atreya. (verse 1-2)
+
+## Agnivesha’s query
+
+Agnivesha , an intelligent disciple, asked his doubt with modest salute of folded hands to Lord Atreya, who has the knowledge about the subject and principles of the Vedas “The diseases are categorized under two categories (samanyaja and nanatmaja) of three dosha (vata, pitta and kapha) aggravated due to three factors (like unwholesome utilization of sense organs (asatmendriyartha samyoga), intellectual errors (pajnaparadha) and advent of maturity of time (parinama)). Which among these diseases is most difficult to cure?” (verse 3-4)
+
+## Atreya’s reply and nature of disease of shwasa and hikka
+
+After listening to Agnivesha, Lord Punarvasu, the most prudent among the sages was very delighted and made ultimate and conclusive statement. “In fact there are many diseases which can kill a patient. But none of the diseases is as lethal as shwasa and hikka as they can cause immediate death. The person suffering from any other disease can also get eventually afflicted with enormously painful hikka and shwasa at the time of death.” (verse 3-7)
+
+## Predominance of dosha and affliction of dhatu
+
+Hikka and shwasa are mainly kapha and vata dominant in nature. They originate at the site of pitta (upper part of stomach). This results in further depletion of dhatu like rasa dhatu situated in heart. Hence generally they are extremely difficult to treat. After getting afflicted with this disease, if one indulges in unwholesome regimens, then disease gets aggravated and results in death just as from fatal snake venom. (verse 8-9)
+
+## Etiological factors
+
+Five types of hikka and shwasa, based on etiology, signs, symptoms and treatment are being elaborated here, listen to them carefully:
+
+- Environmental factors: Dust, smoke and wind, residing in cold place, use of cold water.
+
+- Regimen: Excessive exercise, excessive sexual intercourse, excess walking,
+
+- Diet: Intake of dry food, vishamashana (food in excessive or less quantity at irregular time)
+
+- Conditions: Accumulation of ama, anaha (constipation associated with flatulence), dryness in the body, excessive depletion (apatarpana), weakness, injury to marmas (vital points), rapid change in exposure to heat and cold, diarrhea, fever, vomiting, rhinitis, kshata (injury), kshaya (wasting), raktapitta (bleeding disorder), udavarta (upward movement of vata), visuchika (enteritis), alasaka (sluggish bowel), pandu (anemia) and intake of poisons can result in hikka and shwasa.
+
+- Injury: Injury to throat and chest
+
+- Others: Various types of vibandha (obstructions) (verse 10-16)
+
+## General Samprapti (pathogenesis)
+
+By the above mentioned etiological factors the vata gets aggravated in the pranavahasrotas ( channels carrying prana) and deranges the kapha situated in the chest region producing lethal blockage of pranavayu and five types of dreadful hikka and shwasa. (verse 17-18)
+
+## Premonitory symptoms
+
+Following are the premonitory symptoms of both the diseases:
+
+Heaviness in throat and chest, astringent taste in mouth, and distension of abdomen are the premonitory symptoms of hikka.
+
+Anaha (constipation with flatulence), pain in the flanks, pain in the cardiac region, abnormal movement of pranavayu are the premonitory symptoms of shwasa. (verse 18-20)
+
+## Specific pathogenesis of hikka
+
+- Vishesha samprapti: Vata along with kapha blocks the channels carrying prana, udaka and anna and produces hikka.
+
+A List of the signs and symptoms of many types is elaborated further:
+
+- Mahahikka: Vata along with kapha affects the throat of an individual whose mamsa dhatu (muscles), strength, prana and agni are depleted. It further produces remarkably loud and resonant hiccups occurring in bouts of two or three constantly. The blockage of pranavaha srotas (channels carrying prana).
+
+- Vayu along with aggravated kapha obstructs the pranavaha srotas and marma jatharagni resulting in loss of consciousness, stiffness in the body and also obstructs the channels of food and drinks. There is impairment of memory, tears in the eyes and stiffness in the temples and displacement of eyebrows. He suffers from delirium along with obstruction of speech, which does not get relief by any means. Maha hikka is mahamula (deep rooted), mahavega (massive attack), mahashabda (very loud sound), maha bala (very strong). This can lead to death immediately, hence named as mahahikka. (verse 21-26)
+
+## Gambhira hikka
+
+Excessive aggravation of kapha and vayu in an aged, emaciated and mentally depressed individual leads to hikka. This hikka is characterised by deep and resonant sound, and affliction of the chest. He yawns, contracts and expands his body, and while respiring he contracts both the flanks making murmuring sounds, and suffers from stiffness and pain. In such a patient the hikka arises from the umbilicus or pakvashaya (intestines) with pain all over the body. During this time his body bends and he suffers from black outs, obstruction in the respiratory tract and loss of strength and unconsciousness. Such hikka is known as gambhira hikka which ultimately results in death. (verse 27-30)
+
+## Vyapeta hikka
+
+The vyapeta hikka produced after the intake of four types of food (i.e. eatable, chewable, drinkable, lickable) and gets aggravated after food gets digested. He suffers from delirium, vomiting, diarrhea, thirst and unconsciousness. There is yawning, watering of eyes, dryness of mouth and bending of the body, and adhmana (distension of the abdomen). This hikka originates from the root of the clavicle and attack is not continuous. Hikka is injurious to life. (verse 31-33)
+
+## Kshudra hikka
+
+The vayu gets slightly aggravated in the koshtha (alimentary tract), due to the physical exercises and reaches the throat and produces kshudra hikka. This does not produce much pain and does not afflict the head and vital parts (hridaya marma). In this type of hikka, the doshas do not reside or get lodged in the channels of respiration, food and drinks. This gets aggravated on exertion and subsides on taking food. Hikka gets subsided by itself also. The doshas are situated in cardiac region, kloma, throat and palate. This mild form of hikka is curable and known as kshudra hikka. (verse 35-37)
+
+## Annaja Hikka
+
+The vayu gets aggravated and moves in the upward direction due to the intake of excess food or drinks in hurry or excess of alcohol, anger, talking, laughing, weightlifting etc. factors aggravate vayu in koshtha (alimentary tract) gets afflicted by food and drinks and move in the upward direction and get lodged in channels of chest and produce annaja hikka. This hikka occurs slowly and intermittently along with sneezing. The hikka that does not afflict vital points (marma) and organs and it subsides after drinking water or taking food is known as annaja hikka. (verse 38-41)
+
+## Prognosis of hikka
+
+The hikka destroys a person suffering from excessive accumulation of dosha, emaciated due to fasting, emaciated due to disease, weak due to ageing or excessive indulgence in sex. The symptoms of delirium, pain, excess thirst and stupor in yamika hikka patient make it incurable for treatment.
+
+The yamika hikka is curable in an individual who is not emaciated, not weak mentally, the dhatu and indriya are unaffected and performing their normal function. Otherwise in case if body is weak, it is incurable. (verse 42-44)
+
+## Specific pathogenesis of Shwasa
+
+The aggravated vayu along with vitiated kapha obstructs the channels (of prana, udaka and annavaha) and spreads throughout the body and produces shwasa. (verse 45)
+
+## Mahashwasa
+
+The patient breathes with a loud noise during the night due to the upward movement of aggravated vayu like intoxicated bull. The vayu gets obstructed and the person becomes unconscious. The eyes get distorted and he cannot visualize properly. The eyes and face become abnormal and the elimination of urine and feces is obstructed and the voice becomes feeble and the person looks tired and respiration could be heard from distance, such person suffering from mahashwasa succumbs to death very fast. (verse 46-48)
+
+## Urdhva Shwasa
+
+The vitiated kapha obstructs channels of respiration leading to aggravation of vata resulting in prolonged expiration and shallow inspiration (breath doesn’t get deeply inspired). The patient looks up with moving eye balls as if he is scared of something. When he gets afflicted with this type of shwasa he suffers from unconsciousness, dryness of mouth, restlessness. The upward movement of vayu is aggravated resulting in obstruction of downward movement and unconsciousness, black outs and he succumbs to death quickly. (verse 49-51)
+
+## Chhinna Shwasa
+
+The patient suffering from chhinna shwasa has interrupted breath as the prana(vital centers) [Cha. Sa. Sutra Sthana 29] is afflicted. There is complete stoppage of breath, such individual suffers from intense pain as if cutting of the marma (vital parts), constipation with abdominal distension, sweating, unconsciousness, burning sensation in basti (bladder and urinary system), excessive tears in the eyes, emaciation of the body, the eyes become red when patient struggles to breath, mental disorientation, dryness of mouth, discoloration of skin, delirium, looseness of joints. An individual suffering from above said features of chhinna shwasa succumbs to death very quickly. (verse 52-54)
+
+## Tamaka Shwasa
+
+The vayu moves in the opposite direction due to the obstruction in the respiratory tract, stiffness in the neck, head aggravates the kapha and produces rhinorrhoea, and gurghuraka sound (rhonchi). Exceedingly severe attack afflicts the prana and enhances severity. During severe attack, the patient faints repeatedly, has severe cough and becomes unconscious. The patient finds it difficult to expectorate the phlegm and feels relieved for period of 1 muhurta (3 hours) after expectoration of phlegm. There is hoarseness of voice and patient speaks with difficulty, even he does not get proper sleep, and on lying down he suffers from dyspnea as his flanks are afflicted by vayu. He feels comfortable in the sitting position. He likes hot things. His eye balls are always prominent, there is sweat on the forehead, dryness of the mouth, gets repeated attacks of dyspnea, and it increases and subsides repeatedly. In gets aggravated when appearance of clouds in the sky, rains, cold weather, easterly winds and kapha enhancing food and behavior. The tamaka shwasa having above mentioned features is yapya (palliable) and in the initial stages it is curable disease. (verse 55-62)
+
+## Types of Tamaka Shwasa
+
+In a patient of tamaka shwasa if jwara (fever) and unconsciousness are occurring as complication, then it is called as pratamaka shwasa. The shwasa produced due to udavarta (upward movement of vayu in koshtha), dust, indigestion, excessive liquid accumulation in the body (klinna kaya), and suppression of natural urges results in increase of tama. This gets relieved by following of cooling regimen. The person suffering from this shwasa feels as if he is submerged in darkness, thus it is known as santamaka. (verse 63-64)
+
+## Kshudra shwasa
+
+Due to intake of dry food and exertion, vata is mildly vitiated in koshtha and moves in the upward direction i.e respiratory tract resulting in kshudra shwasa. The patient suffering from this type of shwasa does not have any affliction of various body parts and the functions are not affected. It is not very painful as it does not affect the channels of food and drinks nor does it cause pain to the sense organs. This is curable if the symptom is not completely manifested and the patient is strong. Thus all the types of hikka and shwasa are elaborated along with their signs and symptoms. (verse 65-67)
+
+# Chikitsasthana 18: Cough (Kasa): early signs, causes and kinds
+
+Now we shall expound the chapter "Kasa chikitsa"(Management of cough of various origins). Thus said Lord Atreya. (verse 1-2)
+
+## Types
+
+Atreya, endowed with power of penance, fame and perseverance and super-intellect expounded the infallible therapies for the treatment of kasa. There are five types of kasa. If exacerbated they may cause kshaya. These five types are vataja, pittaja, kaphaja, kshataja and kshayaja. (verse 3-4)
+
+## Premonitory signs
+
+Following are the premonitory signs and symptoms of kasa:
+
+- Sensation as if throat and mouth are filled with shooka (thorns).
+
+- Itching sensation in the throat.
+
+- Inability to swallow food. (verse 3-4)
+
+## Pathophysiology
+
+Vata being obstructed in the lower region of the body, moves upwards, afflicts the channels of circulation in the upper part of the body, takes over the function of udana vayu and gets localized in the throat and chest. Then entering all the cavities in the head, fills them up and causes hunching and convulsive movements of the body, jaws, sides of the neck and eyes. Thereafter this obstructed vata causes contraction and stiffness of the eyes, back, chest and sides of the chest, gives rise to kasa which may be dry or with phlegm because of which it is known as kasa. (verse 6-8)
+
+## Specific features of kasa
+
+Specific variations in the pain and sound associated with different types of kasa are caused by the specific nature of the obstruction (by kapha, etc.) to the force fully moving vayu. (verse 9)
+
+## Etiological factors, clinical features of Vataja kasa
+
+Following are the causative factors of vatika type of kasa:
+
+- Intake of ruksha (dry), sheeta(cold), kashaya (astringent) type of food.
+
+- Intake of food in less quantity or much less quantity or not taking food at all.
+
+- Excess indulgence in vyavaya.
+
+- Suppression of vega.
+
+- Excessive physical strain.
+
+Its signs and symptoms are as follows:
+
+- Excruciating pain in the epigastric region, flanks, chest, and head.
+
+- Excessive hoarseness of the voice.
+
+- Dryness in the chest, throat and mouth.
+
+- Horripilation and fainting.
+
+- Resonant sound during coughing, looks hopeless, hollow sound during coughing.
+
+- weakness, agitated, illusive perceptions.
+
+- Dry cough
+
+- Expectorate scanty phlegm with pain.
+
+- The kasa gets alleviated by the food and drinks that are snigdha, amla, lavana and ushna.
+
+- The upward movements increases vata after digestion of food. (verse 10-13)
+
+## Etiological factors, clinical features of Pittaja kasa
+
+Excessive intake of ushna, katu, vidahi, amla and kshara type of ahara; krodha, santapa , exposure to the heat of the fire and sun are the causative factors of pittaja kasa.
+
+Signs and symptoms of pittaja kasa are as follows:
+
+- Yellowish sputum and eyes
+
+- Bitter taste in mouth
+
+- Voice disorders
+
+- Feeling of smoke is being vomited out of the chest
+
+- Morbid thirst, burning, illusive, anorexia and giddiness
+
+- Appearance of twinkling stars in front of the eyes while coughing continuously
+
+- Expectoration of sputum mixed with pitta. (verse 14-16)
+
+## Etiological factors, clinical features of Kaphaja kasa
+
+Intake of heavy to digest, slimy, excessive sweets and oily foods ; excessive sleep and habitual inertia leads to aggravation of kapha and thereby obstructs the movement of vata which gives rise to kaphaja type of kasa.
+
+The signs and symptoms of kaphaja type of kasa are as follows:
+
+- Lowered digestion process, anorexia, vomitng, nasal discharge, nausea and heaviness
+
+- Horripilation, stickiness and sweetness of the mouth
+
+- Expectoration of thick, sweet, slimy, phlegm in large quantity
+
+- Not feeling of pain in the chest while coughing
+
+- Feeling of fullness in the chest (verse 17-19)
+
+## Etiological factors, clinical features of Kshataja kasa
+
+Excessive indulgence in vyavaya, carrying excessive heavy load, walking excessively long distance, indulgence in fighting, excessive indulgence in restraining the movement of horses and elephants etc. factors cause injury to the chest and bring about rukshata in the body and in turn causes aggravation of vata there by results in the manifestation of kshataja kasa.
+
+Signs and symptoms of kshataja kasa are as follows:
+
+- The cough will be dry in the beginning followed by blood tinged sputum
+
+- Excessive pain in the throat and feeling of cracking pain in the chest
+
+- Pricking type of pain as if pricked by sharp needles
+
+- Excruciating pain and discomfort by touch on chest, miserable appearance.
+
+- Pain in joints and fingers, fever, labored breath, thirst and altered voice
+
+- While coughing, sounds humming like pigeon. (verse 20-23)
+
+## Etiological factors, clinical features of Kshayaja kasa
+
+Intake of vishamashana and asatmya ahara, indulgence in vyavaya, suppression of vega, ghrina and shoka etc factors leads to vitiation of agni thereby aggravation of tridosha giving rise to kshayaja kasa.
+
+Signs and symptoms of kshayaja kasa are as follows:
+
+- Expectoration of the kapha, which is greenish, red in colour, associated with pus and bad odor.
+
+- While coughing person feels as if the heart is displaced.
+
+- Feels suddenly afflicted with both hot and cold sensations.
+
+- Consumption of food in excessive quantity
+
+- Feeling of very weak, and emaciation
+
+- Clean and unctuous complexion of face, associated with gracious appearance of face and eyes.
+
+- Soft silky touch of hands and foot.
+
+- Person always finds fault with others and develops immensely hateful disposition.
+
+- Person suffers from diseases like jwara (having signs and symptoms of all dosha), nasal congestion, anorexia, painful flanks, altered voice.
+
+- Feces hard or loose frequently without apparent cause stool.
+
+This is called kshayaja kasa which leads to the death of the patient if he is already very weak. If the patient is strong, then the disease can be cured.
+
+Kshataja kasa is palliable if the patient is strong. If these two diseases(kshataja and kshayaja) are in their initial stage and if all four chikitsa chatushpada are endowed with efficiency, then both of these are curable. All types of kasa are however palliable if the patient is old. (verse 24-30)
+
+## Prognosis
+
+The first three types of kasa (vataja, pittaja, kaphaja) should be treated as these are sadhya vyadhi. Whereas other two types (khataja and kshayaja) should be palliated with appropriate drugs and diet.
+
+Treatment of different types of kasa has been described here after. (verse 31)
+
+# Chikitsasthana 19: Diarrhoea (Atisara): origin, causes and signs
+
+Now we shall expound the chapter "Atisara chikitsa" (Management of diarrhea and associated disorders). Thus said Lord Atreya. (verse 1-2)
+
+## Query by Agnivesha
+
+On one occasion, when Lord Atreya was sitting on the northern slope of the Himalayas surrounded by the sages after completing his daily worship and oblations to the fire, Agnivesha approached him, offered his humble salutations to him, and requested him to expound the origin, etiology, signs and symptoms, and treatment of atisara (diarrhea) for the well-being of humanity (verse 3)
+
+## Historical origins of atisara
+
+After consideration of the above submission of Agnivesha, Lord Punarvasu said, “O Agnivesha, listen to me. I shall give a detailed response to your question.
+
+In the Vedic age/ancient times, sacrificial animals used to get released in the wild soon after the recitation of the sacrificial mantras, and these animals were not killed during the course of the sacrifice (yajna). However, in the subsequent periods following the reign of Daksha Prajapati, the sons of Manu named Narishyana, Nabhag, Ikshvaku, Nriga, and Sharyati, sacrifice of these animals became a part of the yajna (sacrificial ritual) at their instinctive acquiescence. After that, during the sacrifice over a long course of time performed by Prushadra (name of a king), as goats were not obtainable, even the sacred cows were also offered up for sacrifice. This deviation bewildered (or disturbed) all of humanity leading to grief. When the flesh of these sanctified cows were eaten, by the heavy, hot and incompatible to human nature properties of their flesh, as well as the use of what was not prescribed by the scriptures, the people started suffering from the loss of their ability to digest and losing their mental equilibrium, resulting in atisara (diarrhea). Thus, diarrhea originated from the yajna performed by Prushadhra (verse 4)
+
+## Vataja atisara
+
+- Vata dominant atisara occurs if a person with vata dominant constitution indulges in following: Exposure to strong wind, excess sunlight, and physical exercise;
+
+- Indulgence in dry and rough or less quantities of food (pramitashana) or irregular meals or strong alcoholic drinks or excessive sexual intercourse; and
+
+- Suppression of natural urges.
+
+The above factors aggravate vata, afflicting the power of digestion (or, reducing the agni). With the depletion of agni, the aggravated vata forces urine and sweat to the colon (purishashaya), liquefying the stool and manifesting vataja atisara.
+
+Vataja amaja atisara (early stages of vataja atisara):
+
+The early signs and symptoms of vataja amaja atisara are as follows:
+
+- The stool is slimy and has mucus (ama);
+
+- The stool floats on water;
+
+- The stool, when placed over the earth, gets soaked;
+
+- The stool is rough (i.e., not oily) and liquid;
+
+- Evacuation of stool is accompanied with colic pain;
+
+- The stool smells like undigested food;
+
+- Evacuation of stool is associated with little or no sound;
+
+- Evacuation of the stool is not accompanied with flatus and urine; and
+
+- The aggravated vata (flatus) moves in the koshtha (gastrointestinal tract) obliquely along with gurgling sound, causing colic pain.
+
+The above mentioned signs and symptoms pertain to the ama stage (primary or immature stage) of the vataja atisara.
+
+Vataja niramaja atisara (advanced stage of vataja atisara):
+
+In the pakva stage (advanced or mature stage) of vataja atisara, the signs and symptoms manifested are as follows:
+
+- The patient evacuates hard stool in small quantities;
+
+- The evacuation of stool is associated with sound and colic pain;
+
+- The stool is frothy and slimy;
+
+- The patient suffers from griping pain, horripilation, groaning, dryness of the mouth, pain in the lumbar region, thighs, sacral region, knees, back and sides of the chest, and prolapse of the rectum; and
+
+- Evacuates scybalous stool frequently.
+
+According to some physicians, this type of diarrhea is also called anugrathita-atisara because of evacuation the scybalous stool. (verse 5)
+
+## Pittaja atisara
+
+A person of pittaja constitution, by indulging in the following etiological factors, gets afflicted by pittaja atisara:
+
+- Excessive intake of sour, saline, pungent, alkaline (kshara), hot and sharp (teekshna) ingredients;
+
+- Affliction of the body by excessive exposure to the heat of strong fire, hot rays of the sun and hot wind; and
+
+- Excessive disposition to negative emotions such as anger, jealousy, etc.
+
+Due to the above mentioned factors, pitta gets aggravated, in turn suppressing the power of agni (digestion) on account of its liquidity and reaches the colon, disintegrates the stool because of its heat, liquidity and mobility leading to the manifestation of pittaja atisara.
+
+The signs and symptoms of pittaja atisara are as follows:
+
+- The patient experiences frequent loose motions which are either yellow, green, blue or black in color;
+
+- The stool is mixed with blood and bile, and is excessively foul smelling;
+
+- The patient suffers from morbid thirst, burning sensation, excessive sweating, fainting, colic pain and hot sensation; and
+
+- There is suppuration of the anus (verse 6)
+
+## Kaphaja atisara
+
+A person of kaphaja type of constitution indulging in the following factors experiences the manifestation of kaphaja atisara:
+
+- Consumption of heavy, sweet, cold and unctuous ingredients in excess;
+
+- Inactivity of the mind and indolence; and
+
+- Habitually sleeping during the day time.
+
+Because of the above mentioned factors, kapha gets aggravated. It moves downwards due to its nature (i.e heavy, sweet, cold and unctuous) and afflicts the agni (power of digestion) on account of its natural cooling property (which is contradictory to the heating effect of agni). Thereafter, having arrived at the colon, it liquefies the stool to cause kaphaja atisara.
+
+The signs and symptoms of kaphaja atisara (diarrhea) are as follows:
+
+- The stool is unctuous, white, slimy, fibrous, mixed with mucus as well as undigested food particles, heavy, foul-smelling and mixed with phlegm;
+
+- The patient suffers from continuous, griping, colic pain
+
+- The patient evacuates stool frequently in small quantities;
+
+- The patient suffers from heaviness in the abdomen, in the region of urinary bladder and in the pelvic region;
+
+- The patient feels the urge for passing stool even after having evacuated; and
+
+- Suffers from horripilation, nausea, excessive sleep, indolence, prostration and dislike for food.
+
+These are the specific features of kaphaja atisara. (verse 7)
+
+## Sannipataja atisara
+
+The causative factors of sannipataja atisara (diarrhea caused by the simultaneous vitiation of all the three dosha) are as follows:
+
+- Intake of excessively cold, unctuous, ununctuous, hot, heavy, coarse and hard ingredients;
+
+- Intake of irregular meals, ingredients of food having mutually contradictory properties and unwholesome food;
+
+- Intake of food long after the scheduled time;
+
+- Intake of food without caring for its wholesomeness or otherwise;
+
+- Drinking alcohol and other drinks which are “polluted”, toxic or harmful;
+
+- Drinking alcohol in excess;
+
+- Not resorting to elimination therapies (in appropriate seasons);
+
+- Inappropriate administration or non-administration of therapeutics;
+
+- Excessive exposure to fire, hot rays of the sun, strong wind and bath etc., in strong current of water;
+
+- Not sleeping or sleeping in excess;
+
+- Suppression of natural urges;
+
+- Not resorting to appropriate regimens during different seasons,
+
+- Over-courageous attitude;
+
+- Excessive exposure to fear, grief and anxiety; and
+
+- Excessive emaciation due to worm-infection, consumption, fever and piles (bleeding).
+
+Because of the above mentioned causative factors, agni (power of digestion) gets vitiated as a result of which all the three dosha get aggravated. These aggravated dosha in turn further afflict the agni, and having entered into pakvashaya (colon) cause sannipataja atisara. (verse 8)
+
+## Signs and symptoms of sannipataja atisara
+
+The three aggravated dosha cause excessive vitiation of dhatu (tissue elements, e.g., rakta (blood)), resulting in the appearance of different colors (in the stool). The nature of these colors depends upon the nature of the vitiated dhatu and dosha.
+
+If the dhatu like rakta] are excessively vitiated then the following signs and symptoms are manifested:
+
+- The patient passes stool having yellow (like the color of turmeric), green, blue, reddish (like the color of manjistha), pink (like the color of water in which meat is washed), red, black, white and yellowish (like the color of pig-fat) in color;
+
+- The patient suffers from continuous pain or may be free from any pain (in the abdomen). The above mentioned signs and symptoms may be manifested in their entirety or only some of these may be manifested.
+
+- Sometimes, the patient may pass scybalous stool, sometimes it may be mixed with mucus (ama) and sometimes, the stool may be free from mucus (pakva);
+
+- There is depletion of the muscle tissue, blood and strength;
+
+- The power of digestion (agni) of the patient is suppressed; and
+
+- There is impairment of the taste in the mouth of the patient.
+
+Such a patient is difficult to cure (krichchra-sadhya).
+
+The patient becomes incurable (asadhya), if the diarrhea is associated with the colors and complications as follows:
+
+- The color of stool is like dark blood (melena), piece of liver, appearance like washing of fat or flesh, curd,ghee, marrow, fat, milk and vesavara(minced meat); or dark blue, dark red, dark black, or clear like water.
+
+- The stool is exceedingly greasy; or green, blue, saffron color;
+
+- Certain patients passes the stool with turbidity, slimy, fibrous, mixed with mucus and spotted with chandraka (colored patches circular in shape and shining like moon);
+
+- The stool has exceedingly bad smell like that of a dead body or it is exceedingly putrid in smell or the stool bears the smell of undigested products or it is like (raw) fish;
+
+- The stool attracts flies in excess;
+
+- The stool contains slough and tissue elements in excess;
+
+- The stool contains less or no fecal matter;
+
+- The patient continuously suffers from morbid thirst, burning sensation, fever, giddiness, fainting, hiccup, asthma, excessive pain or no pain;
+
+- There is prolapse and inflammation of the anal canal or the anal sphincters come out of their sites or the whole of the rectum comes out (mukta-nala);
+
+- There is excessive loss of strength, muscle tissue and blood;
+
+- There is pain in all the joints and bones; and
+
+- There is sudden cessation of the signs and symptoms of the disease.
+
+Such a patient should be rejected for the treatment (as it is incurable). (verse 9)
+
+# Chikitsasthana 20: Vomiting (Chhardi): early signs and kinds
+
+Now we shall expound the chapter "Chhardi chikitsa" (Management of vomiting). Thus said Lord Atreya. (verse 1-2)
+
+Agnivesha the disciple asked Punarvasu, the illustratious son of Atri, who was engrossed in the thinking of the well-being of humanity and who was dazzling with luster of divine knowledge and penance, who was endowed with the brilliance like that of fire and the sun, and who was dedicated to the well-being of all living beings (verse 3)
+
+## Queries by Agnivesha
+
+Oh! Revered Physician, please describe the treatment of the five types of chhardi (vomiting) mentioned by you earlier in the context of the enumeration of diseases (in Sutra 19:3-4) along with their etiology, signs and symptoms comprehensively, for the sake of well-being of humanity.
+
+Having heard Agnivesha and being pleased the best among physicians Punarvasu Atreya said “I shall now expound all the five types of vomiting (briefly) stated earlier, in greater details. Listen to me." (verse 4-5)
+
+## Classification and premonitory symptoms
+
+Chhardi (vomiting) is of five types; three types of vomiting caused by a dosha each i.e. vatika, paittika, kaphaja, fourth is sannipatika and fifth is dvistartha-yogaja-chhardi (that results from contact with unpleasant sense objects). The premonitory signs and symptoms of chhardi (vomiting) are nausea, excessive salivation and aversion to food (verse 6)
+
+## Vataja chhardi
+
+In a person extremely emaciated because of excess exercise, chronic disease, excessive intake of tikshna (sharply acting) medicines (of high potency), and indulging in grief, fear, excess fasting, etc. vata gets excessively aggravated in the maha-srotas (gastrointestinal tract), vitiates the local dosha and pushes them upwards. These dosha cause agitation in the amashaya (stomach), and after afflicting the marma (vital organs-heart) gives rise to chhardi (vomiting). This vataja type of vomiting is characterized by the following signs and symptoms:
+
+- Pain in the cardiac region and flanks;
+
+- Dryness of the mouth;
+
+- Pain in the head and umbilical region;
+
+- Cough, hoarseness of voice and pricking pain;
+
+- Eructation with loud noise;
+
+- Vomiting of material which is frothy, scattered, black in color, thin and astringent;
+
+- The urge for vomiting is forceful, but patient vomits only in small quantities with pain;
+
+- The patient feels miserable (verse 7-9)
+
+## Pittaja chhardi
+
+As a result of indigestion, taking pungent, sour, vidahi (which cause burning sensation) and hot potency food, the pitta in the stomach gets aggravated. This aggravated pitta spreads through the rasayani (channels) and stresses the vital organs located in the upper part of the body which results in vomiting:
+
+The signs and symptoms of this pittaja type of chhardi (vomiting) are:
+
+- Fainting, morbid thirst and parching of mouth;
+
+- Burning (or heating) sensation in the head, palate and eyes;
+
+- A feeling as if the patient is entering into darkness:
+
+- Giddiness;
+
+- Vomitus is yellow, excessively hot, green, bitter and smoky in appearance with burning sensation (verse 10-11)
+
+## Kaphaja chhardi
+
+As a result of the intake of unctuous, excessively heavy to digest, ama (raw/uncooked) and vidahi (causing burning sensation) food and because of excessive sleep and similar other factors, kapha gets excessively aggravated. This kapha occludes the chest, head, vital organs and all the (concerned) channels to cause chhardi (vomiting). The signs and symptoms of this kaphaja type of chhardi are as follows:
+
+- Drowsiness, sweetness in the mouth and salivation;
+
+- Sense of satiety, sleep, anorexia and heaviness;
+
+- Vomitus is unctuous, dense, sweet and devoid of any undesirable smell; and is associated with horripilation and slight pain (verse 12-13)
+
+## Tridoshaja chhardi
+
+Because of constant indulgence in diet consisting of wholesome and unwholesome diet together, having all categories of taste together because of ama-dosha (ailments caused by improper digestion) and because of seasonal perversions, all the three dosha get simultaneously aggravated and cause sannipatika chhardi.
+
+The signs and symptoms of this type of vomiting are as follows:
+
+- Colic pain, indigestion, anorexia, burning sensation, morbid thirst, dyspnea and fainting spells that are severe and persistent;
+
+- Vomitus is salty, sour, blue, dense, hot and reddish (verse 14-15)
+
+## Bad prognostic symptoms
+
+When the morbid vata occludes the channels carrying feces, sweat, urine and body fluids and moves upwards, then the morbid matter from the koshtha (gastrointestinal tract), gets incited to cause vomiting, that has the following characteristics:
+
+- Vomitus having color and odor of the feces and urine;
+
+- Persistent thirst, dyspnea hiccup and pain
+
+- Vomiting of foul smelling or dusta (putrid material); and
+
+- Bouts of vomiting ejected with great force.
+
+Such a patient succumbs to death quickly (verse 16-17)
+
+## Dvishtharthasamyogaja chhardi
+
+As a result of mental disgust occasioned by senses contact with despicable, antagonistic, unclean, putrid, unholy and loathsome odors, diet or sights, the chhardi(vomiting) is known as vomiting induced by contact with hateful things (verse 18)
+
+## Symptoms of incurable chhardi
+
+Vomiting that occurs in an emaciated person, that continues incessantly, that is associated with complications, and vomitus that contains blood, pus and chandrika (circular shiny patches with variegated color) is incurable. The physician should treat only curable types that are not associated with complications (verse 19)
+
+# Chikitsasthana 21: Spreading skin infection (Visarpa): causes, spread and outlook
+
+Now we shall expound the chapter "Visarpa Chikitsa" (Management of acute spreading erysepalas). Thus said Lord Atreya. (verse 1-2)
+
+## Agnivesha’s queries on visarpa
+
+In the Kailas region inhabited by kinnaras, having numerous water streams and medicinal plants with ever emitting sweet pleasant (ishat gandha) aroma by their wealth of flowers, Atreya who had great self-control, was surrounded by great sages and engaged in welfare of all creatures. Then Agnivesha choosing the appropriate time asked politely to his enlightened teacher, “Oh Lord, I observe the acute emergency disease in the body of human being which spreads with the virulence of snake-venom. Those human who are afflicted by this acute fulminating disease succumb to death quickly, unless treated promptly. We are in great need of enlightenment concerning this disease.
+
+By which name should it be known? Why does it derive its name? What are its varieties? Which body elements are involved in its pathogenesis? What is its etiology? Where is its location? How to understand its prognosis i.e. easy curable, difficult to cure and incurable? What are the signs and symptoms of this disease? And O worshipful one! What is the method of its treatment?” Having heard the queries of Agnivesha, Atreya Punarvasu, the foremost among the sages, explained all the relevant details of the disease visarpa. (verse 3-10)
+
+## Definition of visarpa
+
+It spreads in various ways hence known as visarpa. It is also called parisarpa due to its extensive spreading. (verse 11)
+
+## Classification
+
+Visarpa is of seven types as per dosha basis and it involves seven body elements.
+
+Three types of visarpa are due to the morbidity of individual dosha; one variety is due to the morbidity of all the three dosha and three varieties are due to the morbidity of any of the two dosha.
+
+Vatika, paittika, kaphaja and sannipatik these are the four varieties of visarpa and the remaining three varieties viz., vata-pittaja, kapha-vataja and pitta-kaphaja type will now be described.
+
+The variety due to morbid vata-pitta is agnivisarpa, kapha-vata cause granthi visarpa and pitta-kapha leads to serious condition known as kardamaka visarpa. (verse 12-14)
+
+## Vitiated factors
+
+Blood, lymph, skin, flesh and three dosha, these seven elements are involved in the pathogenesis of visarpa of all kinds. (verse 15)
+
+## Etiology
+
+The following are the causative factors of the visarpa:
+
+Excessive indulgence in lavana (salt), amla (sour), katu (pungent) and ushna (hot ingredients); as also in amla dadhi (sour curd), dadhi mastu (whey), shukta (vinegars), sura (type of liquor) and sauviraka (type of wine); the use of vyapanna madya (contaminated wine) or excessive liquor or heat inducing raga (condiments) and sadava (confectionery), the use of vidahi (causes burning), shaka (vegetables) and harita (lashunadi harita group dravya), kilata (cheese), kurchika (inspissated milk) and mandaka (immature curd), the use of sandaki (fermented wine), as also of paistika (one made up of pistamai padarth or pastries) and oils made of sesame, black gram and horse gram, the use of flesh of domesticated, wet land and aquatic animals and garlic, the use of the praklinna (putrified food), asatmya (unwholesome) and viruddha (mutually contradictory ingredients), over eating, sleeping during day time, ajirnashana (eating during indigestion), adhyashana (eating food immediately after the meal); kshatat (traumatic injury), kshata (wounds), bandha (ligatures), prapatana (trauma due to falls) over exposure to sun, strainful work, poisons, poisonous air,burns etc.
+
+By combination of above mentioned etiological factors, the provoked vatadi dosha affect the susceptible body elements such as rakta, lasika etc. and spread in the body in those indulged in unwholesome diet. (verse 16-22)
+
+## Pathways of spreading the disease
+
+Externally situated (pathogenesis in shakha, rasa dhatuand rakta dhatu), internally situated (pathogenesis in internal organs and other dhatu) and situated in both (externally as well as internally) pathways visarpa is to be known more and more serious consecutively.
+
+Externally situated visarpa is curable, internally situated visarpa is very serious and difficult to cure whereas externally as well as internally situated type is incurable.
+
+The humors provoked in internal regions spreads internally, if provoked in external regions spreads externally and if provoked in both regions spreads all over the body. (verse 23-25)
+
+## Causes and features of internal and external visarpa
+
+Affliction of vital organs, impaired consciousness, impaired circulation, morbid thirst and impaired natural urges and sudden reduction in digestive as well as immune power of body is known as antah-visarpa. Bahih-visarpa should be understood by the external manifestations appearing on skin flesh etc. and by their own specific symptoms. (verse 26-27)
+
+## Bad prognostic features
+
+Visarpa manifesting with all signs and symptoms, having strong etiological factors, which is associated with formidable complications and that situates as well as affects vital parts, proves fatal. (verse 28)
+
+## Etio-pathogeneis and clinical features of vata dominant visarpa
+
+Vayu aggravated by ununctuous and hot ingredients or by the obstruction due to vitiated dosha, impairs the body elements and spreads in proportion to its strength.
+
+Its signs and symptoms are giddiness, burning sensation, excessive thirst, pricking sensation, severe pain, body ache, cramps, shivering, fever, feeling of entering in darkness, cough, breaking and splitting pains in the bones and joints, looseness in joints, trembling, anorexia, indigestion, congestion of the eyes, lacrimation and paresthesia; the region where the inflammation is spreading becomes blackish and reddish in color and edematous. The patient suffers from severe pricking, splitting or aching pain in the part affected as also extension and contractions of the parts, horripilation and quivering. If not treated it gives rise to quick bursting small blackish or reddish blisters with thin clear reddish and scanty discharge. The patient also suffers from the retention of flatus, urine and feces. Etiological factors do not suit and the contrary ones suit the patient, this is vata dominant visarpa. (verse 29-30)
+
+## Etio-pathogeneis and clinical features of pitta dominant visarpa
+
+The pitta aggravated by the use of hot regimen, by eating irritant and sour foods vitiates the susceptible body elements and by feeling the vessels, begins to spread.
+
+Its signs and symptoms are fever, morbid thirst, fainting, disturbed consciousness, vomiting, anorexia, breaking body ache, excessive perspiration, burning, delirium, headache, congestion of the eyes, insomnia, restlessness, giddiness, excessive desire for cold air and water. Greenish or yellowish coloration of eyes, urine and feces, objects visualizes green and yellow. In the region where the visarpa spreads, becomes coppery, greenish, yellowish, bluish, blackish, reddish color. Affected part becomes excessively edematous and full of pustules, having intense burning and tearing pain, suppurating quickly and discharging fluid of similar color.
+
+The etiological factors do no suit and the contrary ones suit the patient. This is pitta dominant visarpa. (verse 31-32)
+
+## Etio-pathogeneis and clinical features of kapha dominant visarpa
+
+Kapha excessively accumulated due to intake of sweet, sour, salt, unctuous and heavy foods, and also by excessive sleep, vitiates the susceptible body elements and spreads with slow speed in the body.
+
+Its signs and symptoms are chills, fever with chills, heaviness, excess sleep, drowsiness, adherence of sticky material in the mouth, excess spitting, vomiting, lassitude, timidity, loss of appetite and prostration. The region where the disease spreads becomes edematous, pallor or slight red, unctuous, numbness, rigidness, heaviness and slight pain. It suppurates hardly and chronic in nature. It is studded with eruptions which are covered with a thick skin and having white pale color. When burst, they discharge white, slimy, fibrinous, dense, sticky and viscid discharge from it. Thereafter it is followed by the ulcers which are heavy, deep seated, surrounded by capillary network, unctuous and covered with many skin scabs. These ulcers are chronic in nature. The nails, eyes, face, skin, urine and faces of the patient appear pale. The etiological factors do no suit and the contrary ones suit the patient. This is kaphaja visarpa. (verse 33-34)
+
+## Etio-pathogenesis and clinical features of vata-pitta dominant agni visarpa
+
+When vata-pitta vitiated severely due to their respective etiological factors and strengthened mutually, spreads producing severe burning pain in the body.
+
+The patient affected with this type of visarpa feels as if his body is sprinkled with flaming coals. He suffers from vomiting, diarrhea, fainting, burning sensation, disturbed consciousness, fever, feeling of darkness, anorexia, breaking pain in bones and joints, morbid thirst, indigestion, breaking body pain etc. The part where the disease spreads looks like extinguished charcoal or blood like red, affected region gets covered with blisters like those caused by burns. Due to its rapid progress, it soon spreads to vital regions. When the vital parts gets affected, the vata which is excessively aggravated causes extensive disintegration of the tissues and leads to disturbed consciousness, produces hiccup, dyspnea and insomnia. That sleepless patient with disturbed consciousness and miserable mind does not get relief anywhere. He becomes restless in standing, seating and desires to lie on bed, thus exceedingly exhausted due to pain soon falls into deep sleep. Being debilitated, he is aroused from this state with difficulty. One suffering from agni-visarpa is to be regarded as incurable. (verse 35-36)
+
+## Etio-pathogenesis and clinical features of kapha-pitta dominant kardam visarpa
+
+Excessively aggravated kapha pitta due to their respective etiological factors, spreads in the body causing suppuration of the tissues in particular part.
+
+Its signs and symptoms are fever with chills, heaviness of the head, burning sensation, timidity, prostration, excessive sleep, drowsiness, disturbed consciousness, food dislike, delirium, loss of appetite, weakness, breaking pain in bones, fainting, morbid thirst, adhesions of sticky material in channels, dullness of the senses, mostly seating, abnormal movements of limbs, body pain, restlessness, anxiety, often it spreads to amashaya. It is localized and spreads with slow speed.
+
+The part where the disease spreads looks as if filled with reddish, yellowish, pale eruptions. The affected part becomes muddy, black, dirty, unctuous, excess hot, heavy, dull aching, edematous, with deep seated suppuration, having no discharge, rapidly become sloughy, sweated suppurated, having putrid flesh and skin, gradual little pain, when touched bursts and gives space on pressing, throws out decomposed and putrefied flesh, shows blood vessels, ligaments and has cadaverous smell and causes disturbed consciousness as well as memory. This is called kardam visarpa and is incurable. (verse 37-38)
+
+## Etio-pathogenesis and clinical features of kapha vata dominant granthi visarpa
+
+Kapha and vata gets vitiated due to the use of firm, heavy, hard, sweet, cold, unctuous, and abhishyandi (which increase discharges and cause obstruction) ingredients of diet, lack of physical exercise etc. not following preventive seasonal Panchakarma purification. Deranged excessively, aggravated, powerful both kapha and vata vitiates the susceptible body elements giving rise to granthi visarpa. Thereafter the vata being occluded by kapha in its progress and disintegrates kapha in many ways and gradually giving rise to chain of glands, hardly suppurating and difficult to cure, in the habitats of kapha.
+
+In a person having aggravated blood, vitiated kapha-pitta provoke blood giving rise to a series of glandular enlargements which are exceedingly painful, large or small or elongated or round and of red color, located in blood vessels, ligaments, flesh and skin. Being afflicted, complications arise like fever, diarrhea, cough, hiccup, dyspnea, emaciation disturbed consciousness, abnormal complexion, anorexia, indigestion, excess salivation, vomiting, fainting, breaking pain in body , excessive sleep, restlessness, malaise, the patient associated with these complications goes beyond the reach of all remedial measures and as such is rejectable. This is granthi visarpa. (verse 39)
+
+## Upadrava (complications)
+
+Upadrava (complication) is disorder itself, outsized or undersized manifesting in the later period of a disease and rooted in the same (disease). Upadrava is so named because it manifests after the disease. Hence the main disease is primary and complication is secondary, it is generally pacified when the main disease gets pacified. It is more troublesome than the main disease itself, because it appears in the later stages of disease when the body is already weakened. Hence, one should treat the complications very promptly. (verse 40)
+
+## Severity of visarpa
+
+The visarpa which is caused by all etiological factors, manifesting with all signs and symptoms, spreads in all body elements very rapidly and great disastrous is known as sannipataja visarpa and is not treatable. (verse 41)
+
+## Prognosis of visarpa
+
+Among all types of visarpa vatik, paittik and kaphaja these three are curable. Agni and kardam visarpa not spreading to vital organs and causing no suppuration of the vessels, ligaments and muscles can be pacified by the general treatment of visarpa. When managed with negligence both may cause death of patients like snake venom. Granthi visarpa should be treated before complications has arisen, otherwise should be rejected.
+
+# Chikitsasthana 22: Thirst (Trishna): causes, early signs and kinds
+
+Now we shall expound the chapter "Trishna Chikitsa" (Management of morbid thirst).Thus said the Lord atreya. (verse 1-2)
+
+The son of Atri, famed for his sagaciousness, tranquility, austerity and devoted to the wellness of the world, expounded the chapter therapeutics of morbid thirst. (verse 3)
+
+## Etio-pathogenesis
+
+As a result of shock/excess distress, fear, fatigue, grief, anger, extreme starvation, alcoholism, regular use of alkaline and sour substances, use of excessive salt, pungent, salty, dry and dehydrated food, emaciation due to excessive loss of basic body forming elements and emaciation due to disease, excessive use of purifactory procedures, excessive exposure to sunlight, pitta and vata get severely vitiated and dry up the watery contents of the body. These two dosha vigorously dehydrate the fluid carrying ducts and channels situated at the base of the tongue, throat, palate and kloma which causes morbid thirst in a man. Though the patient perpetually drinks water yet his thirst is not quenched. Such morbid thirst arises as a complication in the persons suffering from emaciation due to grave diseases. (verse 4-8)
+
+## Premonitory and cardinal symptoms and signs
+
+The premonitory symptoms of morbid thirst are dryness of mouth along with constant craving for water as a cardinal symptom. All the clinical features of morbid thirst may occur in mild form or some of the features may be seen in premonitory stage of morbid thirst. (verse 8)
+
+## General clinical signs and symptoms
+
+Dryness of mouth, hoarseness of voice, giddiness, burning sensation all over body, delirium, rigidity, dryness and roughness of palate, lip, throat and tongue, stupefaction, loss of concentration, protrusion of the tongue, anorexia, auditory impairment, burning sensation in vital organs and exhaustion are the symptoms of morbid thirst. Now listen carefully the symptoms of each of the five varieties of morbid thirst separately. (verse 9-10)
+
+## Vata dominant trishna
+
+Vitiated vata absorbs the watery elements in the body. As a result of absorption of these fluids, the weak person gets dehydrated and consequently suffers from morbid thirst. (verse 11)
+
+Lack of sleep, giddiness, dry mouth, distaste, and occlusion of the channels are the symptoms of the vataja morbid thirst. (verse 12)
+
+## Pitta dominant trishna
+
+The pitta is regarded as the thermal elements in the body which on vitiation, heats the watery elements to cause morbid thirst and person suffers from excessive burning sensation.
+
+Bitter taste in the mouth, burning sensation in the head, cravings for cold things, fainting and yellowish discoloration of eyes, urine and feces, are the clinical features of pittaja morbid thirst. (verse 13-14)
+
+## Trishna due to ama vitiation
+
+Morbid thirst, which originates from incomplete transformation or metabolism of food, is also a pittaja type as it originates from ama and pitta (pitta obstructed due to vitiated ama). Its clinical features are anorexia, flatulence and excessive salivation. (verse 15)
+
+## Trishna due to depletion of body elements
+
+The body is composed of watery elements and the colloidal fluids of the body are in turn composed of the aqueous elements. The loss of these watery elements induces thirst, low voice (altered voice), fainting, dryness of throat and palate. (verse 16)
+
+## Trishna due to complications of other diseases
+
+Morbid thirst which occurs in a person as a complication of fever, urinary disorders in which abnormal and increased quantity of urine is passed, emaciation, consumption, dyspnea and similar other disorders, cause severe dehydration and such type of trishna is very difficult to treat. (verse 17)
+
+## Serious consequence of trishna
+
+All varieties of diseases which are chronic in nature, which occur in the patients emaciated by diseases and afflicted with perpetual vomiting which occurs along with grave complications to be known as being indicative of approaching death. (verse 18)
+
+## Role of vata and pitta in trishna
+
+Thirst can‘t occur without pitta (heat) and vata; the excessive increase in these two elements results in absorption of the watery element, and loss of water in body leads to thirst.
+
+In a condition where person after indulging in heavy food, milk and unctuous articles, which during the digestive process cause thirst by obstructing the channels, in such condition vata and the thermal elements act as the causative factors.
+
+Alcohol by its quality being tikshna (the property which causes sharp action and quick penetration), salty, sultry and dry, provokes pitta and vata. These two factors (pitta and vata) dry up the watery elements of the body in alcohol addicts. Just as hot sand absorbs and dries up the water poured on it, similarly relief is obtained by pouring of the cold water. (verse 19-22)
+
+The body heat of the person is obstructed in the peripheral region by a cold bath and it passes to the internal organs and produces thirst. Therefore, the person who is fatigued by excessive heat should not take cold water immediately. (verse 23)
+
+# Chikitsasthana 27: Stiff thighs (Urustambha): causes, early signs and outlook
+
+Now we shall expound the chapter "Urustambha chiktsa (Management of diseases of thigh and hip). Thus said Lord Atreya. (verse 1-2)
+
+Note: The word "Urustambha" literally means immobility of thigh.
+
+## Agnivesha’s query
+
+Once Agnivesha asked about a doubt to the mentor Lord Punarvasu, who was having infallible intellect of true knowledge and penance, who was like the Sumeru mountain with unblemished like sun and moon and was abode of wisdom, self realization, memory, glory and patience.
+
+“Oh Lord, all the five therapies (Panchakarma) are explained together as well as separately as therapeutic measure for all the diseases. Is there any curable disease caused by dosha for the cure of which these five therapies are contraindicated?” (verse 3-6)
+
+## Atreya’s reply
+
+To the above mentioned doubt of Agnivesha, the preceptor replied “The disease named urusthambha is there for which Panchakarma is contraindicated. Agnivesha again enquired about the etiology, symptoms and treatment of this ailment. The Preceptor again replied. (verse 7)
+
+## Etiopathology
+
+- Intake of foods of contradictory properties like snigdha(unctuous), ushna(hot), laghu(light to digest), sheeta(cold), drava(liquid), shushka(dry) food (altogether or alternating) when the previous food is partially digested only or completely digested.
+
+- Intake of food having opposite qualities like yogurt and milk, meat of animals which are gramya (from urban area), anupa (marshy places) and audaka (aquatic).
+
+- Intake of pastries and denatured alcohol.
+
+- Excessive daytime sleep and awakening during night. Excessive fasting or taking food while the previous meal has not been digested.
+
+- Over exertion, continuous fear, suppression of urges
+
+- Due to excess unctuousness, accumulation of ama in koshtha takes place.
+
+- Due to above mentioned causes and due to ama, vitiation of tridosha takes place.
+
+- Ama with deranged medas obstructs prakupita tridosha and due to heaviness, they move downward through siras to reach lower limbs. Dosha, get accentuated by the strength of themeda dhatu to fill calves and thighs of the lower limbs causing involuntary movements and immobility.
+
+The kapha filled lower limbs become like a lake which is large, deep and fully filled with water which remains, still, stable and undisturbed.
+
+This disease when gets associated with heaviness, strain, contracture, burning sensation, pain, numbness, tremor, splitting, twitching and pricking types of pain, then it becomes lethal.
+
+Kapha with its sthira(stable) and sheeta (cold) properties associated with meda dhatusubdues vata and pitta and causes immobility of uru (thighs). Hence the disease is termed as urusthambha. (verse 8-14)
+
+## Prodromal symptoms
+
+Thinking or concentrating on something, excessive sleep, indolence (decreased emotion), anorexia, fever, horripilation, vomiting and reduced movements of calves and thighs (due to loss of strength) are the prodromal symptoms of urusthambha. (verse 15)
+
+## Contraindication of snehana (oleation therapy)
+
+If oleation therapy is administered due to misunderstanding, that this disease as vata disorder or due to ignorance, it results in loss of strength in legs, loss of sensation in the legs and difficulty in raising the legs. (verse 16)
+
+## Clinical features
+
+- Excessive fatigue of calf muscles and thighs,
+
+- Constant pain with slight burning sensation,
+
+- Pain in feet on stepping on the ground,
+
+- Insensitivity to cold touch,
+
+- Loss of muscle power on standing, resisting the movement, walking and on moving the lower limbs,
+
+- Unable to move the upper and lower parts of the lower limbs due to the feeling that they are fractured. (verse 17-18)
+
+## Prognosis
+
+If the patient develops burning sensation, pricking pain and tremors, urusthambha is fatal. If such symptoms are absent and is of recent origin, then it is curable. (verse 19)
+
+# Chikitsasthana 28: Vata disorders (Vatavyadhi): vata in each dhatu, and covered vata (Avarana)
+
+Now we shall expound the chapter Vata vyadhi chikitsa (Management of diseases caused by vata dosha). Thus said Lord Atreya. (verse 1-2)
+
+## Significance of vayu
+
+Vayu is life, vayu is strength, vayu mainstays living organism, the same vayu is verily the universe, and hence the Lord Vayu is praised. (verse 3)
+
+## Important role of vayu in health
+
+When normal (non vitiated) vayu is at its abode with unobstructed (free) movement, is responsible for long lifespan of hundred years devoid of diseases. (verse 4)
+
+## Types of vayu and their functions
+
+Vayu is of five types namely prana, udana, samana, vyana and apana and they mechanize the body optimally occupying their sites without any irregular movement.
+
+The location of prana is vertex, thorax, trachea, tongue, mouth and nose and it performs functions of spitting, sneezing, eructation, respiration, deglutition etc.
+
+The site of udana is umbilicus, thorax and trachea and is responsible for vocalization, drive, energy, strength, complexion etc. Samana is located in channels of sweat, humors and water and lateral to the seat of agni (digestive enzymes (agni) and yield strength to the digestive fire.
+
+Vyana has swift movement and spreads all over the body and is responsible for gait, flexion, extension, twinkling etc. Apana is told to be located in testicles, urinary bladder, penis, umbilicus, thighs, inguinal region and anus and performs ejaculation, micturition, defecation, expulsion of menstrual blood and fetus.
+
+When these five are located in respective sites optimally, perform their functions, supports life without any morbidity. (verse 5-11)
+
+## Role of vata/vayu in causing diseases
+
+When dislodged or impaired, dosha harm the body by diseases according to their respective site and function, and may even lead to instantaneous death.
+
+Even though the diseases caused by them are innumerable, starting from nakhabheda (nail splitting), the major eighty diseases enlisted in Sutra Sthana are important.
+
+Now the aforesaid synonymous diseases with etiology and therapeutics are about to explain here, the absolute vata as per different locations as well as that got obstructed. (verse 12-14)
+
+## Etiopathology
+
+Due to intake of dry, cold, deficient and light food; excessive sex and sleeplessness; improper treatments; expelling of dosha or blood letting; by excessive fasting, swimming, walking, exercising, and physical activity; depletion of tissue elements; worrying, grief, debilitating diseases; usage of uncomfortable beds or seats; anger, day sleep or even with fright; suppression of natural urges, indigestion, trauma, abstaining from food; injury to vital areas, falling from swift moving elephant, camel or horse etc. vata is aggravated. This gets filled in the vacuous channels in the body and leads to various generalized or localized disorders. (verse 15-19)
+
+## Premonitory symptoms
+
+Indistinct manifestation of the diseases are considered as prodromal symptoms.When the cardinal feature is clearly manifested, it is called as symptom, while the lessening of features are indicative of cure. (verse 19-20)
+
+## General signs and symptoms of vata vitiation
+
+Vitiated vata causes various symptoms like contractures, joint stiffness, splitting of bones and joints, horripilation, delirium, spasticity of hands, back and neck; limping, paraplegia, hunch back; organ atrophy, insomnia, intrauterine death of embryo and fetus, diminishing sperms and menstruation fasciculation, generalized numbness, benumbing or paralysis of muscles of head, nose, eyes, supraclavicular part and neck; splitting, pricking or aching type of pains; convulsions, loss of consciousness, fatigue etc. Different specific diseases of vata are caused by specificity in etiological factors and site of affliction. (verse 20-24)
+
+## Koshthashrita vata (vitiation at gastrointestinal tract)
+
+When vitiated vata is located in gastrointestinal tract or in abdomen it leads to urinary retention and constipation, intestinal and epigastric discomforts, gulma, piles and pain in flanks. (verse 24)
+
+## Sarvanga kupita vata (vitiation all over body)
+
+When vitiated vata is located all over the body, it produces generalized fasciculation and breaking pain; different types of pain and the generalized joint crepitus. (verse 25)
+
+## Guda sthita vata (vitiation at anus)
+
+When vitiated vata is located in anus, it leads to retention of feces, urine and flatus; colicky pain, flatulence, renal calculi, micro-calculi; diseases with atrophy in calf, thigh, pelvis, and the back. (verse 26)
+
+## Amashaya sthita vata (vitiation at stomach)
+
+When vitiated vata is located in stomach, symptoms manifest as pain in epigastrium, umbilicus, flanks and abdomen; morbid thirst, eructation, acute gastroenteritis, cough, dryness of throat and mouth and breathing difficulty. (verse 27)
+
+## Pakwashaya sthita vata (vitiation at colon)
+
+When vitiated vata is located in colon it causes gurgling, colicky pain, tympanites, difficulty in defecation and urination, flatulence and lumbar/ sacroiliac pain. (verse 28)
+
+## Indriya gata vata (vitiation in sense organs)
+
+When vitiated vata is located in ear like sense organs leads to sensorial loss in the respective organs. (verse 29)
+
+## Twaksthita vata (vitiation at skin)
+
+When vitiated vata is located in skin it becomes dry, fissured, numb, thin, blackish. It causes pain along with erythema and strain and leads to pain in distal end of bones. (verse 30)
+
+## Raktagata vata(vitiation at blood)
+
+When vitiated vata is located in blood it manifests as severe pain with warmth and discoloration; weight loss, anorexia, specific raised rashes in body and esophageal spasm. (verse 31)
+
+## Mamsa medogata vata (vitiation in muscles and fats)
+
+When vitiated vata is located in muscles and fat, it manifest as heaviness of body, pricking pain and as if beaten by a strong rod or fist cuff and painful severe fatigue. (verse 32)
+
+## Majja-asthigata vata (vitiation in bones and marrow)
+
+When vitiated vata is located in bones and marrow it leads to splitting pain of bones and joints, arthralgia, loss of muscle strength, insomnia and continuous pain. (verse 33)
+
+## Shukra gata vata (vitiation in semen)
+
+When vitiated vata is located in semen, it causes premature ejaculation or anejaculation. It may also lead to preterm or delayed labor. It may also cause deformity in fetus. (verse 34)
+
+## Snayugata vata (vitiation in tendons)
+
+When vitiated vata is located in neural tissue or tendons, it leads to ophisthotonus or emprosthotonus, radiculopathy, kyphosis, quadriplegia or hemiplegia. (verse 35)
+
+## Siragata vata (vitiation in vascular tissue)
+
+When vitiated vata is located in vascular tissue it leads to mildly painful edema in the body, emaciation, twitching, loss of pulsation along with dilation or coarctation of vessels. (verse 36)
+
+## Sandhigata vata (vitiation in joints)
+
+When vitiated vata is located in joints, it leads to palpatory feeling of air in joints(crepitus), swelling along with painful flexion and extension. (verse 38)
+
+Thus the symptomatology of vata according to various site are explained. (verse 38)
+
+## Ardita (facial paralysis)
+
+If the excessively increased vata affects one half of the body, as it diminishes the blood there, leads to contracture of arm, leg and knee of the affected half, and causes distortion of one side of the face and produces asymmetry of the nose, eye brow, fore head, eye and jaw.
+
+The food goes into one side of the mouth; while speaking the nose gets curved, the eye remains rigid and without blink; the sneeze gets suppressed. His speech is feeble, distorted, strenuous and indistinct. His teeth get rickety, hearing affected and voice is hoarse. There is pain in his feet, hand, eyes, calves, thighs, temples, ears and cheek. This condition, may affect half the body or half of the face only, is called ardita (facial paralysis). (verse 38-42)
+
+## Antarayama (Emprosthotonous)
+
+When vata get localised in the manya (neck), lateral aspect of the neck and gets spread into the internal vessels, it causes manyastambha otherwise named as antarayam (Emprosthotonus). So the neck becomes convulsed inward and the lateral aspect becomes very stiff, the teeth get clenched with salivation, contraction of the back muscles and the head is stiff; yawning and lock jaw; these are the symptoms of antarayam. Thus antarayam is explained. (verse 43-45)
+
+## Bahirayama(ophisthotonous)
+
+Bahirayama, will now be described. The potently provoked vata, on getting localized in the posterior and lateral of the neck and constricting external vessels, causes bow leg like rigidity of the body which is called as bahirayama (ophisthotonous).
+
+As the body being bent like a bow, the head gets retracted almost touching his back and his chest is thrown forward, the sides of the neck become rigid and the neck in total get compressed along with clenching of teeth, salivation and aphasia. The attack may lead to death of the patient or deformity. (verse 46-48)
+
+## Hanugraha (lock jaw)
+
+When the vata gets localized at the root of the jaws causes dislocation of the jaws and produces either a condition of stiff gaping of mouth without any pain; or by causing spasticity of the jaw, the mouth becomes fixed and cannot be opened. This is called as hanugraha (lock jaw)
+
+## Aakshepaka (episodic contractions)
+
+In akshepaka (..), the provoked vata contracts vessels, tendons and ligaments of the hands and feet cause episodic contraction in different parts of the body. (verse 50-51)
+
+## Dandaka (stiffness of body)
+
+When vata causes rigidity of muscles of the hands, feet, head, back and hips, so that the body becomes stiff as a stick, is called as dandaka, the condition is irremediable. (verse 51-52)
+
+## Episodic nature of vata disorders
+
+In diseases like ardita etc. when the episodic convulsions are gone, the patient returns to normal. Later as the episodes return the patient gets severely afflicted with characteristic features; the physicians should regard this condition as incurable. (verse 52-53)
+
+## Pakshaghata (paralysis)
+
+When vata paralyze one side of the body either right or left, leads to motor deficit, pain and aphasia on the affected side. [This is called as pakshaghata (hemiplegia)]. By afflicting one side of the body,vata causes diminution of the vessels and nerves lead to contraction of either one leg or one arm with aching and piercing pain. That condition is to be known ekangaroga (monoplegia). If it affects whole body it is called sarvangaroga (quadriplegia). (verse 53-55)
+
+## Gridhrasi (sciatica) and khalli (radiculopathy)
+
+Gridhrasi due to vata is manifested as; stiffness, ache and pricking pain in the course of gluteal region, hip and posterior aspect of thigh, knee, calf and soles and twitching infrequently. If it is due to combined vata and kapha, there will be additional symptoms of listlessness, heaviness and anorexia. The condition is known as khalli where there is kneading pain referable to feet, calf, thigh and shoulder. (verse 56-57)
+
+## Other local disorders
+
+The rest of the disorders should be diagnosed according to the symptoms characteristic of the seat of affection. (verse 58)
+
+## Pathological factors
+
+In all these disorders, the association of other dosha like pitta etc. is to be considered.
+
+The provocation of vata is either due to dhatukshaya, means diminution of tissue elements and/ or due to avarana means obstruction to its pathway. The vata, pitta and kapha, always circulate through all the body channels. The vata, owing to its subtle characteristics is really the impeller of the other two. When the vata is provoked, it propels the other two dosha and dislodges them about here and there, causing various diseases. Due to avarana (obstruction in its path), it further causes diminution of the body nutrient fluid and other body elements. (verse 59-61)
+
+## Vata occluded by pitta
+
+The symptoms of vata occluded by pitta are burning sensation, morbid thirst, colic, giddiness, darkness of vision; heart burn on eating pungent, sour, salt and hot things and craving for cold things. (verse 61)
+
+## Vata occluded by kapha
+
+If the vata is occluded by kapha, there will be excess feeling of cold, heaviness, pain, pacification by pungent and similar other articles, craving for fasting, exertion, dry and hot things. (verse 62)
+
+## Vata occluded by blood
+
+When it is occluded by the blood, there will be severe burning pain in the area between the skin and the flesh, along with edema and reddish tinge and round patches. (verse 63)
+
+## Vata occluded by mamsa dhatu
+
+In the flesh, it causes hard, discolored boils, and swellings, horripilation and tingling. (verse 64)
+
+## Vata occluded by meda dhatu
+
+When the vata is occluded in the adipose tissue, it causes movable, smooth, soft and cold swellings in the body, as well as anorexia. This condition is known as adhyavata and is difficult to cure. (verse 65)
+
+## Vata occluded by asthi dhatu
+
+When the vata is occluded in the osseous tissue, the patient likes hot touch (local sudation) and pressing . He has splitting pain and feels as though his body is being pricked with needles. (verse 66)
+
+## Vata occluded by majja dhatu
+
+When the vata is occluded in the marrow, there will be flexure/bending/curving of the body, /pandiculation (stretching and stiffening of the trunk and extremities), excess yawning, twisting and colicky pain. The patient gets relief on pressing with the hand (gentle massage). (verse 67)
+
+## Vata occluded by shukra dhatu
+
+If the vata is occluded in semen, it results in ejaculation or premature ejaculation or sterility. (verse 68)
+
+## Vata occluded by food
+
+If the vata is occluded by food, there will be pain in the stomach on ingestion of food and disappearance of pain after digestion. (verse 68)
+
+## Vata occluded by urine
+
+If the vata is occluded by urine leads to urinary retention and distension of bladder. (verse 69)
+
+## Vata occluded by feces
+
+If the vata is occluded by the fecal matter; it leads to obstinate constipation, scissoring type pain in anal region, all unctuous matter ingested is immediately digested (due to excess dryness in colon), after food intake the person suffers from increased distension of abdomen and owing to the pressure of the food ingested the patient passes dry feces with difficulty and after long delay. He is afflicted with pain in the hips, groins and back; as the vata moves in a reverse direction causes epigastric discomfort. (verse 70-71)
+
+## Prognosis
+
+Joint dislocation, lock jaw, contracture, hunch back(kyphosis), facial paralysis, hemiplegia, atrophy of a part, paraplegia, arthritis, stiffness, rheumatic conditions and disorders due to affliction of vāta in the marrow; all these on account of their seriousness of the seat affected , may or may not be cured even after deliberate treatment. These can be cured when they are of recent origin in strong patient and without any complications. (verse 72-74)
+
+# Chikitsasthana 29: Gout-like joint disease (Vatarakta): causes, early signs and outlook
+
+Now we shall expound the chapter "Vatashonita (or vatarakta) Chikitsa" (Management of diseases involving vata and rakta). Thus said Lord Atreya. (verse 1–2)
+
+## Agnivesha's query
+
+After finishing his daily worship and yagna (religious sacrifice), Punarvasu was sitting admidst the sages.
+
+Then with concentrated mind, looking like a flame of fire, Agnivesha asked him, “Sir, please explain the etiology, symptomatology and treatment of disease (vatashonita) which is a combination of vata and rakta, and is like that of fire and wind. The teacher (Punarvasu) explained. (verse 3–4)
+
+## Etiological factors
+
+Excess intake of salty, sour, pungent, alkalies and fatty substances, hot food, consumption of rotten and dried flesh, fleshes of aquatic animals like fish, animals living in the area where there are dense forest and heavy rainfall, cake of oil seeds after extraction of oil (pindyaka), radish (Raphanus sativus), red gram, black gram, green vegetables, palala (grated flesh), sugarcane, curd, sour gruel, sauvira and shukta (vinegar), butter milk, sura and asava (alcohol and medicinal preparations having high concentration of alcohol), intake of food inspite of indigestion (ajirna), incompatible food (viruddhahara), eating food before proper digestion of previous one (adhyashana), anger, sleeping in daytime and vigil during the night; in general the delicate persons who are indulged in sweet and delicious food substances and are not in habit of physical activities, the vata and shonita vitiates.
+
+Due to injuries, not purifying the body (by shodhana karma) and indulged in consuming astringent, pungent, bitter, ruksha food items (grains of low nutritional content), starvation, traveling by horses, camels and carts, sporting in water, jumping, leaping, excessive walking in hot season, excessive sexual intercourse and suppression of natural urges are responsible for vitiation of vata.
+
+Due to etiological factors described earlier and obstruction in passage by vitiated rakta the vata aggravates, which again vitiates the rakta and known as vatashonita, having synonyms as khuda, vatabalasa and adhyavata. (verse 5-11)
+
+## Sites of affliction
+
+Its sites are hands, feet, fingers and all other joints. At first it settles its root (initial involvement) in hands and feet and then spread all over the body. (verse 12)
+
+Due to subtleness and pervasiveness of vata, and liquidity and flowing property of rakta, they travel all over the body through blood vessels.
+
+Near the parva sandhis (small joints of fingers), as blood vessels are in slanting pattern, the vitiated blood is stagnated there and thereafter the vitiated vata and rakta along with pitta etc. produce different types of vedana (unpleasant sensation like pain etc.) so that there are dukha (pain and other abnormal sensation) in the joints. The vedana (pain) is so severe, which is difficult to tolerate. (verse 13–15)
+
+## Premonitory symptoms
+
+There is excessive or absence of perspiration, blackishness of the body, poor or lack of tactile sensation, high intensity of pain on trauma, laxity of joints, lassitude, malaise, appearance of boils, feeling of heaviness, numbness and itching in knee, thigh, waist, shoulder, hands, legs and other joints of the body, appearance of pain in the joints and abatement (without treatment), discoloration of body, appearance of mandala (circular skin lesions) are the premonitory symptoms of vatashonita. (verse 16–18)
+
+## Types of vatarakta
+
+As this is said there are two types of vatashonita - uttana (superficial) and gambhira (deep). The uttana is located in twaka(skin) and mamsa dhatu (muscles) while the gambhira is located in the deep tissues. (verse 19)
+
+## Clinical features of uttana vatarakta (superficial type)
+
+Symptoms of uttana vatashonita are itching, burning sensation, pain, stretching sensation, piercing pain, fasciculation, feeling of constricting and the color of skin becomes blackish, red or coppery. (verse 20)
+
+## Clinical features of gambhira vatarakta (deep type)
+
+Symptoms of gambhira vatashonita are – edema in the involved parts of the body, stiffness of joints, hardness of the part, severe pain inside, the color of the part involved becomes either blackish or coppery. There is burning sensation, pricking pain, fasciculation and finally the part become inflamed and ulcerated. When vata reaches sandhi, asthi dhatu and majja dhatu (joints, bones and bone marrow) it causes severe pain and burning sensation. The forcefully moving vayu having reached the joints causes cutting nature of pain whereby making them crooked, produces limping or lameness while moving all over the body. When the symptoms of both types – uttana and gambhira are present in a patient, it should be considered as ubhayashrita (superficial and deep both). (verse 21–23)
+
+## Differential features as per dosha dominance
+
+Now listen the clinical features found in predominance of vata, rakta, pitta, kapha or in combination of two or all three dosha. If vata is predominant, there is sirayama (stretching sensation in sira or veins), pain, fasciculation, pricking pain, swollen part becomes blackish , dry , increasing and decreasing grayish hue, constrictions of dhamani (arteries, ligaments) of fingers, stiffness of body parts and intense pain, constriction, stiffness and hatred to cold by the patient. These are the symptoms of vata predominance.
+
+If rakta is predominant, there is swelling, severe pain of pricking nature, tingling sensation, colour of part of skin becomes coppery, not diminished by application of either unctuous or dry substances associated with itching and moistening over the part. If pitta is predominant, there is burning sensation over the part, pain, fainting, perspiration, thirst, narcosis, giddiness, redness of the part affected, pain of tearing nature, inflammation and atrophy of the part.
+
+If kapha is predominant there is feeling of wetness of the skin, heaviness, unctuousness, numbness and mild pain. When there is predominance of two dosha or all three dosha there will be combination of symptoms and etiological factors as well. (verse 24–29)
+
+## Prognosis
+
+When there is recent onset and predominance of single dosha, vatashonita is sadhya (curable). The disease arising from predominance of two dosha is yapya (palliable). The disease arising from predominance of all three dosha and has developed upadrava (complications) as well, is asadhya (incurable). (verse 30)
+
+## Complications
+
+Insomnia, anorexia, dyspnea, gangrene, stiffness in the head, fainting, narcosis, pain, thirst, fever, mental confusion, shivering, hiccup, lameness, eryseplas, inflammation and ulceration, pricking pain, giddiness, exhaustion, crook like deformity of fingers, appearance of blisters, burning sensation, stiffness in marma (vital part of the body), appearance of tumors, if these symptoms have appeared the disease is incurable. Even if there is mental confusion alone, then also the disease is incurable. The patient should not be treated if there is profuse discharge from the ulcer, discoloration, stiffness, the lesion has become like tumor, constriction of the part and damage to the senses.
+
+If all the above complications are not present, then the disease is yapya (palliable). If the complications are not present, then it is curable. (verse 31–34)
+
+Vitiated vata having reached the joints of extremities obstruct the way of the rakta and vitiated rakta obstructs the way of vata, thus causes the unbearable pain and leads to death. (verse 35)

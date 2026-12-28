@@ -1,5 +1,5 @@
 {
- "_comment": "Chapters on principles, causes and signs of disease, the body and prevention. Treatment, preparations and procedures (Chikitsa, Kalpa, Siddhi) are left out on purpose. 'page' is the page name on carakasamhitaonline.com.",
+ "_comment": "Chapters on principles, causes and signs of disease, the body and prevention. From the chapters on treatment (Chikitsasthana) only the opening part is taken, up to the heading in 'until': causes, early signs, signs, course and outlook. Treatments, preparations and procedures are left out on purpose, and so is Indriyasthana (signs of approaching death), which nobody should read about themselves in a chat. 'page' is the page name on carakasamhitaonline.com.",
  "chapters": [
   {
    "page": "Matrashiteeya_Adhyaya",
@@ -270,6 +270,167 @@
    "section": "Sharirasthana",
    "number": 8,
    "title": "Pregnancy, birth and the newborn"
+  },
+  {
+   "page": "Jwara_Chikitsa",
+   "section": "Chikitsasthana",
+   "number": 3,
+   "title": "Fever (Jwara): kinds, stages and dhatus involved",
+   "until": "Precaution at initial stage"
+  },
+  {
+   "page": "Raktapitta_Chikitsa",
+   "section": "Chikitsasthana",
+   "number": 4,
+   "title": "Bleeding disorders (Raktapitta): causes, course and outlook",
+   "until": "Consequneces of styptic"
+  },
+  {
+   "page": "Gulma_Chikitsa",
+   "section": "Chikitsasthana",
+   "number": 5,
+   "title": "Abdominal lumps (Gulma): causes and signs",
+   "until": "Snehana for vata-gulma"
+  },
+  {
+   "page": "Prameha_Chikitsa",
+   "section": "Chikitsasthana",
+   "number": 6,
+   "title": "Urinary disorders and diabetes (Prameha): causes, kinds and early signs",
+   "until": "Principles of management"
+  },
+  {
+   "page": "Kushtha_Chikitsa",
+   "section": "Chikitsasthana",
+   "number": 7,
+   "title": "Skin diseases (Kushtha): causes, early signs and eighteen kinds",
+   "until": "Principles of management"
+  },
+  {
+   "page": "Rajayakshma_Chikitsa",
+   "section": "Chikitsasthana",
+   "number": 8,
+   "title": "Wasting disease (Rajayakshma): four causes, early signs and course",
+   "until": "Management of rajayakshma"
+  },
+  {
+   "page": "Unmada_Chikitsa",
+   "section": "Chikitsasthana",
+   "number": 9,
+   "title": "Mental illness (Unmada): causes, course and signs",
+   "until": "Agantu unmada"
+  },
+  {
+   "page": "Apasmara_Chikitsa",
+   "section": "Chikitsasthana",
+   "number": 10,
+   "title": "Seizures (Apasmara): course, kinds and outlook",
+   "until": "Management of apasmara"
+  },
+  {
+   "page": "Kshatakshina_Chikitsa",
+   "section": "Chikitsasthana",
+   "number": 11,
+   "title": "Chest injury and wasting (Kshatakshina): causes and signs",
+   "until": "Management"
+  },
+  {
+   "page": "Shvayathu_Chikitsa",
+   "section": "Chikitsasthana",
+   "number": 12,
+   "title": "Swelling (Shvayathu, Shotha): causes, course and signs",
+   "until": "Principles of treatment"
+  },
+  {
+   "page": "Udara_Chikitsa",
+   "section": "Chikitsasthana",
+   "number": 13,
+   "title": "Enlarged abdomen (Udara): causes, course and signs of eight kinds",
+   "until": "Treatment of vatodara"
+  },
+  {
+   "page": "Arsha_Chikitsa",
+   "section": "Chikitsasthana",
+   "number": 14,
+   "title": "Haemorrhoids (Arsha): causes, early signs and kinds",
+   "until": "Treatment of hemorrhoids"
+  },
+  {
+   "page": "Grahani_Chikitsa",
+   "section": "Chikitsasthana",
+   "number": 15,
+   "title": "Digestion, Agni, formation of the dhatus, and Grahani disease",
+   "until": "Panchakoladi"
+  },
+  {
+   "page": "Pandu_Chikitsa",
+   "section": "Chikitsasthana",
+   "number": 16,
+   "title": "Pallor and jaundice (Pandu, Kamala): causes, early signs and kinds",
+   "until": "Principles of treatment"
+  },
+  {
+   "page": "Hikka_Shwasa_Chikitsa",
+   "section": "Chikitsasthana",
+   "number": 17,
+   "title": "Hiccups and breathlessness (Hikka, Shwasa): causes, early signs and kinds",
+   "until": "Necessity of quick management"
+  },
+  {
+   "page": "Kasa_Chikitsa",
+   "section": "Chikitsasthana",
+   "number": 18,
+   "title": "Cough (Kasa): early signs, causes and kinds",
+   "until": "Management of vata"
+  },
+  {
+   "page": "Atisara_Chikitsa",
+   "section": "Chikitsasthana",
+   "number": 19,
+   "title": "Diarrhoea (Atisara): origin, causes and signs",
+   "until": "Guidelines for starting treatment"
+  },
+  {
+   "page": "Chhardi_Chikitsa",
+   "section": "Chikitsasthana",
+   "number": 20,
+   "title": "Vomiting (Chhardi): early signs and kinds",
+   "until": "Principles of treatment"
+  },
+  {
+   "page": "Visarpa_Chikitsa",
+   "section": "Chikitsasthana",
+   "number": 21,
+   "title": "Spreading skin infection (Visarpa): causes, spread and outlook",
+   "until": "Principles of treatment"
+  },
+  {
+   "page": "Trishna_Chikitsa",
+   "section": "Chikitsasthana",
+   "number": 22,
+   "title": "Thirst (Trishna): causes, early signs and kinds",
+   "until": "Management of trishna"
+  },
+  {
+   "page": "Urustambha_Chikitsa",
+   "section": "Chikitsasthana",
+   "number": 27,
+   "title": "Stiff thighs (Urustambha): causes, early signs and outlook",
+   "until": "Contraindications of Panchakarma"
+  },
+  {
+   "page": "Vatavyadhi_Chikitsa",
+   "section": "Chikitsasthana",
+   "number": 28,
+   "title": "Vata disorders (Vatavyadhi): vata in each dhatu, and covered vata (Avarana)",
+   "until": "Importance of snehana"
+  },
+  {
+   "page": "Vatarakta_Chikitsa",
+   "section": "Chikitsasthana",
+   "number": 29,
+   "title": "Gout-like joint disease (Vatarakta): causes, early signs and outlook",
+   "until": "Treatment principles"
   }
  ]
 }

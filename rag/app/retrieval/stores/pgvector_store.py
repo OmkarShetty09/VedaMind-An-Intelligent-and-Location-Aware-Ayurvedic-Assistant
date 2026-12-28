@@ -248,6 +248,12 @@ def _where_clause(filters: dict | None) -> tuple[str, list]:
     if filters.get("corpus_id"):
         conds.append("corpus_id = %s")
         params.append(filters["corpus_id"])
+    if filters.get("corpus_ids"):
+        conds.append("corpus_id = ANY(%s)")
+        params.append(list(filters["corpus_ids"]))
+    if filters.get("without_source_types"):
+        conds.append("COALESCE(source_type, '') <> ALL(%s)")
+        params.append(list(filters["without_source_types"]))
     if filters.get("embedding_model"):
         # Vectors of two models are not comparable. Rows from before the model was recorded are kept.
         conds.append("COALESCE(metadata->>'embedding_model', %s) = %s")

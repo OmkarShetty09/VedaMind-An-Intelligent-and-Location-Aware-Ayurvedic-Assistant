@@ -26,8 +26,8 @@ location/weather/season-aware Dinacharya (daily routine) engine, and dosha-perso
 ## Features
 
 - **Dosha assessment** — 11-question Prakriti quiz (+ informed-consent screen) before the first chat; result chart and dosha badge.
-- **Grounded RAG chat** — hybrid retrieval (pgvector dense + Postgres full-text) over 2,624 passages: 46 chapters of the
-  Charaka Samhita and 69 of the Sushruta Samhita in translation, Ayurwiki, 157 Ayurveda journal articles, a separate layer
+- **Grounded RAG chat** — hybrid retrieval (pgvector dense + Postgres full-text) over 4,461 passages: 69 chapters of the
+  Charaka Samhita and 69 of the Sushruta Samhita in translation, Ayurwiki, 429 Ayurveda journal articles, a separate layer
   of 24 modern medical reviews, and three short summaries that are labelled as unreferenced. Citations `[S#]` can be clicked; answers stream token-by-token.
 - **Herb–drug interaction guardrail** — deterministic rules engine (backend) checks the question, the finished answer,
   and the user's medications/conditions — whether saved on the profile or just mentioned in the chat — before anything
@@ -79,7 +79,7 @@ notepad .env
 # 3. Start everything: PostgreSQL + pgvector, Redis, migrations, demo data, backend, RAG, frontend
 powershell -ExecutionPolicy Bypass -File scripts\windows\start.ps1
 
-# 4. ONE TIME ONLY: build the knowledge base (~5 min on the free Gemini tier; it retries automatically)
+# 4. ONE TIME ONLY: build the knowledge base (the free Gemini tier may need several days, see SETUP.md; it resumes)
 powershell -ExecutionPolicy Bypass -File scripts\windows\ingest.ps1
 ```
 
@@ -243,7 +243,7 @@ Measuring answers rather than code (all need a running stack):
 
 | Command (from `rag/`) | Measures |
 |---|---|
-| `python -m app.evaluation.retrieval` | Whether the right source is found for the 149 questions in `data/evaluation/cases.json`. **Run it once after ingesting with a Gemini key**: it shows whether `MIN_SIMILARITY` suits Gemini embeddings |
+| `python -m app.evaluation.retrieval` | Whether the right source is found for the 173 questions in `data/evaluation/cases.json`. **Run it once after ingesting with a Gemini key**: it shows whether `MIN_SIMILARITY` suits Gemini embeddings |
 | `python -m app.evaluation.end_to_end` | The same questions through the whole app: safety decisions, citations, speed |
 | `python -m app.evaluation.coverage` | Which Ayurvedic topics (`data/taxonomy.json`) have few sources |
 | `python -m app.evaluation.load` | How it holds up with many people at once. Never against the live site |

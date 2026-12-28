@@ -121,8 +121,10 @@ Do this **while the app is running** (after step 4).
    powershell -ExecutionPolicy Bypass -File scripts\windows\ingest.ps1
    ```
 
-3. Wait about **10 to 20 minutes**. Messages like *"Gemini rate limited, waiting 10s"* are normal (free tier); it retries
-   automatically. It finishes with a report ending in **Total chunks: 2624**.
+3. Wait. With a paid Gemini key it takes roughly half an hour. **The free tier may stop it for the day**: users report a limit
+   of about 1,000 texts a day (yours is on <https://aistudio.google.com/rate-limit>), and there are 4,461. Run it again the
+   next day; finished passages are kept. To have the classics first, run `python -m app.ingestion ingest --corpus charaka_csne`. Messages like *"Gemini rate limited, waiting 10s"* are normal (free tier); it retries
+   automatically. It finishes with a report ending in **Total chunks: 4461**.
 
 You never need to do this again on this laptop (the data is kept in the `.localdev` folder).
 

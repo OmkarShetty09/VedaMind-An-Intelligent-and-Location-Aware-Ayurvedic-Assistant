@@ -3,7 +3,7 @@
 Measured on one 4-core, 15 GB machine that ran everything, including the load generator. The AI was a **stand-in** that
 starts writing after 0.4 s and needs about 1.5 s in all. Real answers will take longer, by however much slower Gemini is.
 The load test ran
-with 1,850 passages, before the last sources were added. Repeat with `python -m app.evaluation.load`.
+with 1,850 passages, before the last sources and the second vote in the ranking were added, so search now takes about 50 ms longer. Repeat with `python -m app.evaluation.load`.
 
 ## Many people at once
 
@@ -32,8 +32,8 @@ being replaced after 2,000 requests; that now happens every 20,000.
 
 | Step | Time |
 |---|---|
-| Search in 2,624 passages, meaning + words | 47 ms median, without the call to Gemini for the question's embedding |
-| Search by words only | 27 ms median |
+| Search in 4,461 passages, meaning + words | 97 ms median, without the call to Gemini for the question's embedding |
+| Search by words only | 59 ms median |
 | Safety check | about 20 to 55 ms |
 | Repeated question, from the cache | about 0.1 s to the end |
 

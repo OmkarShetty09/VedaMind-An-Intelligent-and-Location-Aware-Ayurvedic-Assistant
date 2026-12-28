@@ -31,3 +31,11 @@ def test_a_page_without_the_licence_or_translation_is_refused():
         charaka.chapter_text(PAGE.replace("by-nc-sa", "by-nd"))
     with pytest.raises(ValueError, match="no translation"):
         charaka.chapter_text(PAGE.replace("Sanskrit Text, Transliteration and English Translation", "Notes"))
+
+
+def test_a_treatment_chapter_is_kept_only_up_to_its_treatments():
+    page = PAGE.replace("<h2>Tattva Vimarsha (Fundamental principles)</h2>", "<h3>Management of fever</h3>")
+    text = charaka.chapter_text(page, "Management of")
+    assert "Nidana is the cause" in text and "A cause can be near" not in text and "Management" not in text
+    with pytest.raises(ValueError, match="no heading starts with"):
+        charaka.chapter_text(PAGE, "Management of")
