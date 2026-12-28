@@ -8,7 +8,8 @@ class MessageSerializer(serializers.ModelSerializer):
         model = Message
         fields = [
             "id", "role", "content", "source_citations", "cautions",
-            "guardrail_decision", "llm_model", "tokens", "block_reason", "created_at",
+            "guardrail_decision", "llm_model", "tokens", "block_reason",
+            "low_confidence", "interrupted", "created_at",
         ]
 
 
@@ -19,10 +20,10 @@ class ConversationSerializer(serializers.ModelSerializer):
 
 
 class LocationPayloadSerializer(serializers.Serializer):
-    lat = serializers.FloatField(required=False)
-    lon = serializers.FloatField(required=False)
-    season = serializers.CharField(required=False, allow_blank=True, allow_null=True)
-    current_weather = serializers.DictField(required=False)
+    """Only a position is accepted. Season and weather come from the server: this text reaches the AI prompt."""
+
+    lat = serializers.FloatField(required=False, min_value=-90, max_value=90)
+    lon = serializers.FloatField(required=False, min_value=-180, max_value=180)
 
 
 class ChatRequestSerializer(serializers.Serializer):

@@ -6,15 +6,34 @@ internal RAG service, translating its stream events 1:1 to the client.
 
 import json
 import logging
+import time
 
 import httpx
 from django.conf import settings
 from django.http import StreamingHttpResponse
+from django.utils.crypto import salted_hmac
+
+from apps.core.metrics import CHAT_SECONDS, CHAT_TURNS, EMERGENCIES
 
 logger = logging.getLogger(__name__)
 
 # Turns that are not an answer about Ayurveda: no "what not to take it with" panel.
 _NO_CAUTIONS_REASONS = {"greeting", "empty_kb"}
+
+# What the user reads for each failure. The service's own text can name providers and models; it stays in the log.
+_ERROR_MESSAGES = {
+    "generation_failed": "The AI service is not answering right now. Please try again in a few minutes.",
+    "answer_incomplete": "The answer stopped before it was finished, so don't rely on it. Please ask again.",
+    "retrieval_failed": "The knowledge base is not reachable right now. Please try again in a few minutes.",
+    "budget_exceeded": "You have reached today's limit for AI answers. It resets within 24 hours.",
+}
+_DEFAULT_ERROR = "Something went wrong while answering. Please try again."
+
+
+class _RagError(Exception):
+    def __init__(self, code: str):
+        super().__init__(code)
+        self.code = code
 
 
 def sse(event: str, data: dict) -> str:
@@ -32,19 +51,159 @@ def turn_cautions(user_message: str, answer: str, medications: list[str]) -> dic
         return {"herbs": [], "items": [], "general": GENERAL_NOTE, "note": ""}
 
 
-def stream_chat(user_id, user_message, context_bundle, session_id, correlation_id, user_message_id=None):
+class _Turn:
+    """What has been received for one answer so far."""
+
+    def __init__(self):
+        self.parts: list[str] = []
+        self.citations: list = []
+        self.guardrail = None
+        self.context_chip = None
+        self.clarifying_question = None
+        self.low_confidence = False
+        self.blocked = False
+        self.reason = ""
+        self.model = ""
+        self.tokens = 0
+
+    @property
+    def answer(self) -> str:
+        return "".join(self.parts)
+
+    @property
+    def block_reason(self) -> str:
+        # reason_code is also set on normal turns (greeting, empty_kb); only `blocked` means refused.
+        return (self.reason or (self.guardrail or {}).get("reason_code", "")) if self.blocked else ""
+
+    def save(self, conversation, *, cautions=None, interrupted=False):
+        from .models import Message
+
+        message = Message.objects.create(
+            conversation=conversation,
+            role="assistant",
+            content=self.answer or self.clarifying_question or None,
+            source_citations=self.citations,
+            cautions=cautions or {},
+            llm_model=self.model,
+            tokens=self.tokens,
+            block_reason=self.block_reason[:48],
+            low_confidence=self.low_confidence,
+            interrupted=interrupted,
+        )
+        conversation.save(update_fields=["updated_at"])
+        return message
+
+
+def _event_stream_response(events) -> StreamingHttpResponse:
+    return StreamingHttpResponse(
+        events,
+        content_type="text/event-stream",
+        headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+    )
+
+
+def stream_triage(conversation, user_message, result):
+    """The fixed reply for an emergency, self-harm or stopping medicine (guardrails/triage.py)."""
+    from apps.interactions_log.models import GuardrailDecision
+
+    turn = _Turn()
+    turn.parts, turn.blocked, turn.reason, turn.model = [result.message], True, result.kind, "safety-rules"
+    turn.guardrail = {"decision": "block", "severity": "severe", "reason_code": result.kind, "source": "triage",
+                      "matches": []}
+    message = turn.save(conversation)
+    EMERGENCIES.labels(result.kind).inc()
+    CHAT_TURNS.labels("triage").inc()
+    try:
+        GuardrailDecision.objects.create(
+            user=conversation.user, conversation=conversation, message=user_message, severity="severe",
+            decision="block", reason_code=result.kind, engine_version="triage-1",
+        )
+    except Exception:
+        logger.exception("Failed to write the triage audit row")
+    return _event_stream_response(
+        iter(
+            [
+                sse("guardrail", turn.guardrail),
+                sse("token", {"delta": result.message}),
+                sse("done", _done_payload(turn, message, conversation)),
+            ]
+        )
+    )
+
+
+def _done_payload(turn: _Turn, message, conversation) -> dict:
+    payload = {
+        "message_id": str(message.id),
+        "session_id": str(conversation.id),
+        "tokens": turn.tokens,
+        "model": turn.model,
+        "blocked": turn.blocked,
+    }
+    optional = {
+        "reason_code": turn.block_reason,
+        "low_confidence": turn.low_confidence,
+        "guardrail": turn.guardrail,
+        "context_chip": turn.context_chip,
+        "clarifying_question": turn.clarifying_question,
+        "cautions": message.cautions,
+    }
+    return payload | {k: v for k, v in optional.items() if v}
+
+
+def _relay(resp, turn: _Turn):
+    """Forward RAG events to the client and record them. Raises _RagError unless the RAG service said "done"."""
+    for line in resp.iter_lines():
+        if not line.startswith("data:"):
+            continue
+        try:
+            event = json.loads(line[5:].strip())
+        except json.JSONDecodeError:
+            continue
+        etype = event.get("type")
+        if etype == "token":
+            turn.parts.append(event["delta"])
+            yield sse("token", {"delta": event["delta"]})
+        elif etype == "guardrail":
+            turn.guardrail = event
+            yield sse("guardrail", event)
+        elif etype == "citation":
+            turn.citations = event.get("sources", [])
+            yield sse("citation", event)
+        elif etype == "context_chip":
+            turn.context_chip = event.get("chip", "")
+            yield sse("context_chip", event)
+        elif etype == "low_confidence":
+            turn.low_confidence = True
+            yield sse("low_confidence", event)
+        elif etype == "clarifying_question":
+            turn.clarifying_question = event.get("question", "")
+            yield sse("clarifying_question", event)
+        elif etype == "done":
+            turn.model = event.get("model", "")
+            turn.tokens = event.get("tokens", 0)
+            turn.blocked = bool(event.get("blocked"))
+            turn.reason = event.get("reason_code", "") or ""
+            turn.low_confidence = turn.low_confidence or bool(event.get("low_confidence"))
+            return
+        elif etype == "error":
+            logger.warning("RAG error %s: %s", event.get("code"), event.get("message"))
+            raise _RagError(event.get("code", "rag_error"))
+    raise _RagError("answer_incomplete")
+
+
+def stream_chat(user_id, user_message, context_bundle, conversation, correlation_id, user_message_id=None):
     """Returns a StreamingHttpResponse that proxies the RAG stream."""
 
     def event_stream():
-        from .models import Conversation, Message
-
-        conversation = Conversation.objects.get(pk=session_id)
-        assistant = None
-
+        turn = _Turn()
+        started = time.monotonic()
+        outcome = "error"
+        finished = False
         payload = {
             "message": user_message,
-            "session_id": str(session_id),
+            "session_id": str(conversation.id),
             "message_id": str(user_message_id) if user_message_id else None,
+            "user_ref": user_reference(user_id),
             "context": context_bundle,
         }
         try:
@@ -56,114 +215,44 @@ def stream_chat(user_id, user_message, context_bundle, session_id, correlation_i
                 timeout=httpx.Timeout(90.0, connect=10.0),
             ) as resp:
                 if resp.status_code != 200:
-                    yield sse(
-                        "error",
-                        {"code": "rag_unavailable", "message": f"RAG service returned {resp.status_code}"},
-                    )
-                    return
-                content_parts = []
-                citations = []
-                model = ""
-                tokens = 0
-                blocked = False
-                block_reason = ""
-                rag_reason = ""
-                guardrail_data = None
-                low_confidence = False
-                context_chip = None
-                clarifying_question = None
-                for line in resp.iter_lines():
-                    if not line:
-                        continue
-                    if not line.startswith("data:"):
-                        continue
-                    try:
-                        event = json.loads(line[5:].strip())
-                    except json.JSONDecodeError:
-                        continue
-                    etype = event.get("type")
-                    if etype == "token":
-                        content_parts.append(event["delta"])
-                        yield sse("token", {"delta": event["delta"]})
-                    elif etype == "guardrail":
-                        guardrail_data = event
-                        yield sse("guardrail", event)
-                    elif etype == "citation":
-                        citations = event.get("sources", [])
-                        yield sse("citation", event)
-                    elif etype == "context_chip":
-                        context_chip = event.get("chip", "")
-                        yield sse("context_chip", event)
-                    elif etype == "low_confidence":
-                        low_confidence = True
-                        yield sse("low_confidence", event)
-                    elif etype == "clarifying_question":
-                        clarifying_question = event.get("question", "")
-                        yield sse("clarifying_question", event)
-                    elif etype == "done":
-                        model = event.get("model", "")
-                        tokens = event.get("tokens", 0)
-                        # reason_code is also set on normal turns (greeting, empty_kb); only `blocked` means refused.
-                        blocked = bool(event.get("blocked"))
-                        rag_reason = event.get("reason_code", "") or ""
-                        if blocked:
-                            block_reason = event.get("reason_code", "") or (guardrail_data or {}).get("reason_code", "")
-                        low_confidence = low_confidence or bool(event.get("low_confidence"))
-                        break
-                    elif etype == "error":
-                        yield sse(
-                            "error",
-                            {"code": event.get("code", "rag_error"), "message": event.get("message", "")},
-                        )
-                        return
-
-                answer = "".join(content_parts)
-                cautions = {}
-                if answer and not blocked and not clarifying_question and rag_reason not in _NO_CAUTIONS_REASONS:
-                    cautions = turn_cautions(user_message, answer, context_bundle.get("medications") or [])
-                assistant = Message.objects.create(
-                    conversation=conversation,
-                    role="assistant",
-                    content=answer or clarifying_question or None,
-                    source_citations=citations,
-                    cautions=cautions,
-                    llm_model=model,
-                    tokens=tokens,
-                    block_reason=block_reason[:48],
-                )
-                conversation.save(update_fields=["updated_at"])
-                done_payload = {
-                    "message_id": str(assistant.id),
-                    "session_id": str(session_id),
-                    "tokens": tokens,
-                    "model": model,
-                    "blocked": blocked,
-                }
-                if block_reason:
-                    done_payload["reason_code"] = block_reason
-                if low_confidence:
-                    done_payload["low_confidence"] = True
-                if guardrail_data:
-                    done_payload["guardrail"] = guardrail_data
-                if context_chip:
-                    done_payload["context_chip"] = context_chip
-                if clarifying_question:
-                    done_payload["clarifying_question"] = clarifying_question
-                if cautions:
-                    done_payload["cautions"] = cautions
-                yield sse("done", done_payload)
+                    logger.error("RAG service returned %s", resp.status_code)
+                    raise _RagError("rag_unavailable")
+                yield from _relay(resp, turn)
+            answered = turn.answer and not turn.blocked and not turn.clarifying_question
+            cautions = {}
+            if answered and turn.reason not in _NO_CAUTIONS_REASONS:
+                cautions = turn_cautions(user_message, turn.answer, context_bundle.get("medications") or [])
+            message = turn.save(conversation, cautions=cautions)
+            finished = True
+            outcome = "blocked" if turn.blocked else "low_confidence" if turn.low_confidence else "answered"
+            yield sse("done", _done_payload(turn, message, conversation))
+        except _RagError as exc:
+            code = "answer_incomplete" if turn.answer else exc.code
+            yield sse("error", {"code": code, "message": _ERROR_MESSAGES.get(code, _DEFAULT_ERROR)})
         except httpx.HTTPError as exc:
-            logger.warning("RAG stream failed for %s: %s", correlation_id, exc)
-            yield sse("error", {"code": "rag_unavailable", "message": "Could not reach the answer engine."})
+            logger.warning("RAG stream failed: %s", type(exc).__name__)
+            code = "answer_incomplete" if turn.answer else "rag_unavailable"
+            message = _ERROR_MESSAGES.get(code, "Could not reach the answer engine. Please try again.")
+            yield sse("error", {"code": code, "message": message})
+        except GeneratorExit:
+            outcome = "client_left"
+            raise
         except Exception:
             logger.exception("Unexpected chat stream error")
-            yield sse("error", {"code": "internal", "message": "An unexpected error occurred."})
+            yield sse("error", {"code": "internal", "message": _DEFAULT_ERROR})
+        finally:
+            CHAT_TURNS.labels(outcome).inc()
+            CHAT_SECONDS.observe(time.monotonic() - started)
+            # Whatever the user already read must reopen marked as unfinished, not vanish or look complete.
+            if turn.answer and not finished:
+                try:
+                    turn.save(conversation, interrupted=True)
+                except Exception:
+                    logger.exception("Could not save an interrupted answer")
 
-    return StreamingHttpResponse(
-        event_stream(),
-        content_type="text/event-stream",
-        headers={
-            "Cache-Control": "no-cache",
-            "X-Accel-Buffering": "no",
-        },
-    )
+    return _event_stream_response(event_stream())
+
+
+def user_reference(user_id) -> str:
+    """A stable pseudonym for the RAG service's daily budget, so it never holds our user ids."""
+    return salted_hmac("rag-budget", str(user_id)).hexdigest()[:32]

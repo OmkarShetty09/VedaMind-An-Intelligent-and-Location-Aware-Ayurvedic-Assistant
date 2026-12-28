@@ -16,7 +16,7 @@ LOGGING["formatters"]["plain"]["format"] = "%(asctime)s %(levelname)s %(name)s %
 LOGGING["handlers"]["console"]["formatter"] = "plain"  # noqa: F405
 LOGGING["root"]["level"] = "DEBUG"  # noqa: F405
 # Per-query SQL and HTTP-client wire logs drown out the useful lines at DEBUG.
-for _noisy in ("django.db.backends", "django.utils.autoreload", "httpcore", "httpx", "urllib3"):
+for _noisy in ("django.db.backends", "django.utils.autoreload", "urllib3"):
     LOGGING["loggers"][_noisy] = {"level": "INFO"}  # noqa: F405
 
 # Weather: Open-Meteo requires no API key.

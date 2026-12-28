@@ -1,8 +1,14 @@
+from zoneinfo import available_timezones
+
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
+from django.db import transaction
 from rest_framework import serializers
 
 from .models import User, UserCondition, UserMedication
+
+# About 1 km: enough for sunrise, weather and season, and never the user's exact address.
+LOCATION_DECIMALS = 2
 
 
 def validate_password_strength(value):
@@ -95,6 +101,7 @@ class MedsUpdateSerializer(serializers.Serializer):
 
     medications = serializers.ListField(child=serializers.CharField(max_length=255, allow_blank=True), max_length=50)
 
+    @transaction.atomic  # never leave the safety check with an emptied list if a write fails
     def update_user(self, user):
         user.medications.filter(active=True).update(active=False)
         for text in self.validated_data["medications"]:
@@ -108,6 +115,7 @@ class ConditionsUpdateSerializer(serializers.Serializer):
 
     conditions = serializers.ListField(child=serializers.CharField(max_length=120, allow_blank=True), max_length=50)
 
+    @transaction.atomic
     def update_user(self, user):
         user.conditions.filter(active=True).update(active=False)
         for text in self.validated_data["conditions"]:
@@ -120,7 +128,35 @@ class LocationSerializer(serializers.Serializer):
     lat = serializers.FloatField(min_value=-90, max_value=90)
     lon = serializers.FloatField(min_value=-180, max_value=180)
     accuracy = serializers.FloatField(required=False, default=0.0, min_value=0)
-    source = serializers.CharField(required=False, default="gps", max_length=16)
+    source = serializers.ChoiceField(choices=["gps", "user"], required=False, default="gps")
     confidence = serializers.FloatField(required=False, default=1.0, min_value=0, max_value=1)
     # Sent when the user picked a city by name (no need to reverse-geocode it again).
     place_name = serializers.CharField(required=False, allow_blank=True, max_length=255, default="")
+    timezone = serializers.CharField(required=False, allow_blank=True, max_length=64, default="")
+
+    def validate_lat(self, value):
+        return round(value, LOCATION_DECIMALS)
+
+    def validate_lon(self, value):
+        return round(value, LOCATION_DECIMALS)
+
+    def validate_timezone(self, value):
+        return value if value in available_timezones() else ""
+
+
+class LoginSerializer(serializers.Serializer):
+    email = serializers.CharField(max_length=254)
+    password = serializers.CharField(max_length=128, trim_whitespace=False)
+
+
+class ConsentSerializer(serializers.Serializer):
+    disclaimer_version = serializers.RegexField(r"^\d{1,3}(\.\d{1,3}){0,2}$", required=False, default="1.0")
+
+
+class DeleteAccountSerializer(serializers.Serializer):
+    password = serializers.CharField(max_length=128, trim_whitespace=False)
+
+    def validate_password(self, value):
+        if not self.context["request"].user.check_password(value):
+            raise serializers.ValidationError("That password is not correct.")
+        return value

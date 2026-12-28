@@ -1,4 +1,3 @@
-from django.conf import settings
 from django.core.cache import cache
 from rest_framework.permissions import BasePermission
 
@@ -24,11 +23,3 @@ class HasAcceptedDisclaimer(BasePermission):
             cached = request.user.consent_accepted
             cache.set(f"consent:{request.user.id}", cached, 60)
         return cached
-
-
-class HasRAGAdminToken(BasePermission):
-    """Internal RAG service -> Django. Not used for user endpoints."""
-
-    def has_permission(self, request, view):
-        token = request.headers.get("X-RAG-Admin-Token")
-        return bool(token and token == settings.RAG_ADMIN_TOKEN)

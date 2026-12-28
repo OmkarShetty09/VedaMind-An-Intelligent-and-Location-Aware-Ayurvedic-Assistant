@@ -34,6 +34,9 @@ class Message(TimestampedModel):
     llm_model = models.CharField(max_length=64, blank=True)
     tokens = models.PositiveIntegerField(default=0)
     block_reason = models.CharField(max_length=48, blank=True)
+    # Kept so a reopened chat shows the same warnings as the live one.
+    low_confidence = models.BooleanField(default=False)
+    interrupted = models.BooleanField(default=False)  # the answer stopped before it was finished
 
     class Meta:
         ordering = ["created_at"]

@@ -1,6 +1,6 @@
 from rest_framework import serializers
 
-from .models import DoshaAssessment, DoshaInfo, DoshaProfile, QuizQuestion
+from .models import DOSHAS, DoshaAssessment, DoshaInfo, DoshaProfile, QuizQuestion
 
 
 class DoshaProfileSerializer(serializers.ModelSerializer):
@@ -8,6 +8,25 @@ class DoshaProfileSerializer(serializers.ModelSerializer):
         model = DoshaProfile
         fields = ["id", "prakriti_scores", "vikriti_scores", "dominant_dosha", "secondary_dosha", "updated_at"]
         read_only_fields = ["id", "updated_at"]
+
+    # These values reach the routine engine and the AI prompt, so free-form content is refused.
+    dominant_dosha = serializers.ChoiceField(choices=DOSHAS, required=False, allow_blank=True)
+    secondary_dosha = serializers.ChoiceField(choices=DOSHAS, required=False, allow_blank=True)
+
+    def validate_prakriti_scores(self, value):
+        return _valid_scores(value)
+
+    def validate_vikriti_scores(self, value):
+        return _valid_scores(value)
+
+
+def _valid_scores(value):
+    ok = isinstance(value, dict) and set(value) <= set(DOSHAS) and all(
+        isinstance(v, int | float) and not isinstance(v, bool) and 0 <= v <= 100 for v in value.values()
+    )
+    if not ok:
+        raise serializers.ValidationError("Scores must map vata, pitta and kapha to numbers from 0 to 100.")
+    return value
 
 
 class DoshaAssessmentSerializer(serializers.ModelSerializer):

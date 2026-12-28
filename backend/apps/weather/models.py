@@ -1,7 +1,9 @@
 import uuid
+from datetime import timedelta
 
 from django.conf import settings
 from django.db import models
+from django.utils import timezone
 
 
 class WeatherSnapshot(models.Model):
@@ -25,12 +27,16 @@ class WeatherSnapshot(models.Model):
 
     @property
     def is_stale(self) -> bool:
-        from datetime import timedelta
+        return self.age > timedelta(minutes=settings.WEATHER_CACHE_TTL_MINUTES)
 
-        from django.utils import timezone
+    @property
+    def is_expired(self) -> bool:
+        """Too old to show at all, even when the provider is down."""
+        return self.age > timedelta(minutes=settings.WEATHER_MAX_STALE_MINUTES)
 
-        age = timezone.now() - self.fetched_at
-        return age > timedelta(minutes=settings.WEATHER_CACHE_TTL_MINUTES)
+    @property
+    def age(self) -> timedelta:
+        return timezone.now() - self.fetched_at
 
 
 class GeoLocation(models.Model):
@@ -42,6 +48,7 @@ class GeoLocation(models.Model):
     source = models.CharField(max_length=16, default="gps")  # gps | ip | user | default
     confidence = models.FloatField(default=1.0)
     place_name = models.CharField(max_length=255, blank=True, default="")
+    timezone = models.CharField(max_length=64, blank=True, default="")  # zone of the place; "" = not known yet
     updated_at = models.DateTimeField(auto_now=True)
 
     def __str__(self):

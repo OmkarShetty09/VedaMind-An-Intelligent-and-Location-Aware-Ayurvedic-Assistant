@@ -1,5 +1,6 @@
 from django.conf import settings
 from django.contrib.auth import authenticate
+from django.contrib.auth.models import update_last_login
 from django.core.cache import cache
 from rest_framework import generics, permissions, status
 from rest_framework.response import Response
@@ -8,9 +9,14 @@ from rest_framework_simplejwt.exceptions import TokenError
 from rest_framework_simplejwt.tokens import RefreshToken
 from rest_framework_simplejwt.views import TokenRefreshView
 
+from apps.core.throttling import AuthedRateThrottle, LoginAccountThrottle, LoginIPThrottle, RegisterThrottle
+
 from .serializers import (
     ConditionsUpdateSerializer,
+    ConsentSerializer,
+    DeleteAccountSerializer,
     LocationSerializer,
+    LoginSerializer,
     MedsUpdateSerializer,
     MeSerializer,
     RegisterSerializer,
@@ -25,6 +31,7 @@ class RegisterView(generics.CreateAPIView):
 
     serializer_class = RegisterSerializer
     permission_classes = [permissions.AllowAny]
+    throttle_classes = [RegisterThrottle]
 
     def post(self, request, *args, **kwargs):
         serializer = self.get_serializer(data=request.data)
@@ -41,16 +48,20 @@ class LoginView(APIView):
     """POST /api/v1/auth/login."""
 
     permission_classes = [permissions.AllowAny]
+    throttle_classes = [LoginIPThrottle, LoginAccountThrottle]
 
     def post(self, request):
-        email = request.data.get("email", "").lower().strip()
-        password = request.data.get("password", "")
+        serializer = LoginSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        email = serializer.validated_data["email"].lower().strip()
+        password = serializer.validated_data["password"]
         user = authenticate(request, email=email, password=password)
         if user is None or not user.is_active:
             return Response(
                 {"error": {"code": "invalid_credentials", "message": "Invalid email or password."}},
                 status=status.HTTP_401_UNAUTHORIZED,
             )
+        update_last_login(None, user)
         access, refresh = issue_tokens(user)
         response = Response({"access": access, "user": MeSerializer(user).data})
         return set_refresh_cookie(response, refresh)
@@ -108,9 +119,24 @@ class LogoutView(APIView):
 
 
 class MeView(generics.RetrieveUpdateAPIView):
-    """GET/PATCH /api/v1/users/me."""
+    """GET/PATCH /api/v1/users/me; DELETE with the password erases the account and everything tied to it.
+
+    Safety decisions and their herb/medicine names stay for audit, but no longer point to a person.
+    """
 
     serializer_class = MeSerializer
+    throttle_classes = [AuthedRateThrottle]
+
+    def get_throttles(self):
+        # A stolen access token must not become a way to guess the password.
+        return [LoginIPThrottle()] if self.request.method == "DELETE" else super().get_throttles()
+
+    def delete(self, request):
+        serializer = DeleteAccountSerializer(data=request.data, context={"request": request})
+        serializer.is_valid(raise_exception=True)
+        cache.delete(f"consent:{request.user.id}")
+        request.user.delete()
+        return clear_refresh_cookie(Response(status=status.HTTP_204_NO_CONTENT))
 
     def get_object(self):
         return self.request.user
@@ -150,7 +176,9 @@ class ConsentView(APIView):
     def post(self, request):
         from apps.interactions_log.models import ConsentRecord
 
-        version = request.data.get("disclaimer_version", "1.0")
+        serializer = ConsentSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        version = serializer.validated_data["disclaimer_version"]
         ConsentRecord.objects.create(user=request.user, disclaimer_version=version)
         request.user.consent_accepted = True
         request.user.consent_version = version
@@ -160,7 +188,13 @@ class ConsentView(APIView):
 
 
 class LocationView(APIView):
-    """POST /api/v1/users/me/location - stores geolocation with provenance."""
+    """POST /api/v1/users/me/location stores the approximate location; DELETE forgets it."""
+
+    def delete(self, request):
+        from apps.weather.models import GeoLocation
+
+        GeoLocation.objects.filter(user=request.user).delete()
+        return Response(status=status.HTTP_204_NO_CONTENT)
 
     def post(self, request):
         from apps.weather.models import GeoLocation
@@ -185,6 +219,8 @@ class LocationView(APIView):
                 "source": data["source"],
                 "confidence": data["confidence"],
                 **({"place_name": data["place_name"]} if (moved or data["place_name"]) else {}),
+                # Cleared after a move; the next weather lookup fills in the zone of the new place.
+                **({"timezone": data["timezone"]} if (moved or data["timezone"]) else {}),
             },
         )
         if not geo.place_name:

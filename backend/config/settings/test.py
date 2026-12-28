@@ -20,6 +20,9 @@ REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"] = {  # noqa: F405
     "authed": "1000/min",
     "chat": "1000/min",
     "guardrail": "1000/min",
+    "login_ip": "1000/min",
+    "login_account": "1000/min",
+    "register": "1000/min",
 }
 
 # A real-length key: PyJWT warns on short HMAC keys such as the "change-me" placeholder.
